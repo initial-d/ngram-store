@@ -5,6 +5,7 @@ import io
 import json
 from pathlib import Path
 import platform
+import shlex
 import struct
 import subprocess
 import tempfile
@@ -130,6 +131,34 @@ class EngineTest(unittest.TestCase):
             with contextlib.redirect_stdout(captured):main(['plan','--input',str(root/'dup.f32'),'--dim','6'])
             self.assertEqual(json.loads(captured.getvalue())['recommended'],'dedup')
             with self.assertRaises(ValueError):plan_layout(root/'dup.f32',11)
+            with self.assertRaises(ValueError):plan_layout(root/'dup.f32',0)
+
+    def test_plan_command_packs_and_queries_paths_with_spaces(self):
+        try:
+            import numpy
+        except ImportError:
+            self.skipTest('optional numpy dependency')
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root = Path(tmp)
+            source = root / "model's vectors.f32"
+            output = root / "my $memory.native"
+            first = struct.pack('<6f', 1, 2, 3, 4, 5, 6)
+            last = struct.pack('<6f', 7, 8, 9, 10, 11, 12)
+            source.write_bytes(first * 15 + last)
+            captured = io.StringIO()
+            with contextlib.redirect_stdout(captured):
+                main(['plan', '--input', str(source), '--dim', '6', '--output', str(output)])
+            plan = json.loads(captured.getvalue())
+            self.assertEqual(plan['recommended'], 'dedup')
+            candidate = next(item for item in plan['candidates'] if item['layout'] == plan['recommended'])
+            self.assertFalse(output.exists())
+            command = shlex.split(candidate['command'])
+            self.assertEqual(command[0], 'ngram-store')
+            with contextlib.redirect_stdout(io.StringIO()):
+                main([*command[1:], '--native-library', str(self.library)])
+            self.assertEqual((output / 'table.men').stat().st_size, candidate['bytes'])
+            with ngram_store.NativeRows(output / 'table.men', self.library) as table:
+                self.assertEqual(table.rows([15, 0, 15]), last + first + last)
 
     def test_packed_engine_store_opens_existing_torch_adapter(self):
         try:import torch

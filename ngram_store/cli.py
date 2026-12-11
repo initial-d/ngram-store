@@ -150,6 +150,7 @@ def main(argv=None):
     bounds.add_argument('--chunk-rows',type=int,default=1024)
     plan=commands.add_parser('plan',help='Count duplicate rows and recommend a native layout with a pack command.')
     plan.add_argument('--input',type=Path,required=True); plan.add_argument('--dim',type=int,required=True)
+    plan.add_argument('--output',type=Path,default='OUTPUT',help='Store directory to use in the generated pack command.')
     plan.add_argument('--prefer',choices=('speed','size'),default='speed',
         help='speed (default): only layouts whose lookups copy rows; size: also estimate compressed layouts.')
     plan.add_argument('--codec',choices=('zstd','zlib'),default='zstd')
@@ -214,7 +215,8 @@ def main(argv=None):
                 raise
         elif args.command=='plan':
             from .plan import plan_layout
-            result=plan_layout(args.input,args.dim,prefer=args.prefer,codec=args.codec,sample_blocks=args.sample_blocks)
+            result=plan_layout(args.input,args.dim,output=args.output,prefer=args.prefer,
+                codec=args.codec,sample_blocks=args.sample_blocks)
         elif args.command=='demo-bags':
             module=import_module('meft_memory._runtime.demo_certified_store')
             result=module.demo(args.output,native_library=args.native_library)

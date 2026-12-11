@@ -7,6 +7,7 @@ duplicates, which save space without any decoding, and only suggests block
 compression when the caller asks to optimize for size.
 """
 import math
+import shlex
 from pathlib import Path
 
 HEADER_BYTES = 56          # MEFTNAT1 header
@@ -100,27 +101,30 @@ def _compression_ratio(table, hashes, row_bytes, codec, sample_blocks, distinct,
     return stored / raw if raw else 1.0
 
 
-def plan_layout(source, dim, *, dtype_bytes=4, prefer="speed", codec="zstd",
+def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec="zstd",
                 sample_blocks=64, chunk_rows=1 << 18, seed=0):
     """Return size estimates for candidate layouts and a recommendation."""
     if prefer not in ("speed", "size"):
         raise ValueError("prefer must be speed or size")
+    if type(dim) is not int or dim <= 0:
+        raise ValueError("dim must be a positive integer")
     source = Path(source)
     row_bytes = dim * dtype_bytes
     rows, tail = divmod(source.stat().st_size, row_bytes)
-    if type(dim) is not int or dim <= 0 or not rows or tail:
+    if not rows or tail:
         raise ValueError("input must contain nonempty complete rows of dim values")
     import numpy as np
     table, hashes = _row_hashes(source, row_bytes, chunk_rows)
     unique = int(np.unique(hashes).size)
     raw_bytes = rows * row_bytes
     block_bytes = UNCOMPRESSED_BLOCK_ROWS * row_bytes
-    base = f"ngram-store pack --input {source} --dim {dim} --output OUTPUT --no-compress --max-block-bytes {block_bytes}"
+    base = ["ngram-store", "pack", f"--input={source}", "--dim", str(dim),
+            f"--output={output}", "--no-compress", "--max-block-bytes", str(block_bytes)]
     candidates = [
         {"layout": "raw", "lookup": "copy", "bytes": _uncompressed_bytes(rows, rows, row_bytes, False),
-         "command": base},
+         "command": shlex.join(base)},
         {"layout": "dedup", "lookup": "copy", "bytes": _uncompressed_bytes(rows, unique, row_bytes, True),
-         "command": base + " --deduplicate"},
+         "command": shlex.join([*base, "--deduplicate"])},
     ]
     if prefer == "size":
         try:
