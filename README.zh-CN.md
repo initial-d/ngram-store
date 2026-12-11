@@ -10,6 +10,8 @@ NGramStore 是 [Memory-Efficient FastText](https://arxiv.org/abs/2506.01254)（m
 
 [三行向量示例](README.md#quick-start)用 Python 标准库生成测试表，再用 `ngram-store pack` 打包、`inspect` 查看、`query` 查询。例子按原始行 ID `2 0 2` 读取，返回的向量保留请求顺序和重复项，随后用 Python API 验证同一批向量。运行示例无需模型权重、GPU、NumPy 或 PyTorch。
 
+安装后可用 `python examples/reproduce_quickstart.py` 一次运行全部检查。安装 NumPy 扩展后，加上 `--bags` 可同时验证原生池化。[复现脚本](examples/reproduce_quickstart.py)
+
 接入已有向量表时，可先运行 `ngram-store plan` 比较原始布局和去重布局的大小。普通 `pack` 保留原始行字节。需要按已登记的字符串键查询时，可在 Linux x86-64 上使用 DATrie 结构层。[引擎使用指南](docs/guides/evaluator_quickstart.md)
 
 ## 应用与实验

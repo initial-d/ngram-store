@@ -81,6 +81,9 @@ with NativeRows("memory.native/table.men", cache_bytes=4 * 1024**2) as memory:
     assert unpack("<6f", memory.rows([2, 0, 2])) == (5, 6, 1, 2, 5, 6)
 ```
 
+Run the same checks automatically with [`reproduce_quickstart.py`](examples/reproduce_quickstart.py).
+Pass `--bags` after installing the NumPy extra to also verify native pooling.
+
 To choose a layout for your own table, pass its width to `ngram-store plan`.
 By default it counts duplicate rows and prints a `pack` command for the smaller
 of the raw and deduplicated uncompressed layouts.
