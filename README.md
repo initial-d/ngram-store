@@ -84,9 +84,9 @@ with NativeRows("memory.native/table.men", cache_bytes=4 * 1024**2) as memory:
 Run the same checks automatically with [`reproduce_quickstart.py`](examples/reproduce_quickstart.py).
 Pass `--bags` after installing the NumPy extra to also verify native pooling.
 
-To choose a layout for your own table, pass its width to `ngram-store plan`.
-By default it counts duplicate rows and prints a `pack` command for the smaller
-of the raw and deduplicated uncompressed layouts.
+With NumPy installed, use `ngram-store plan --input vectors.f32 --dim 2 --output planned.native`
+to compare the raw and deduplicated uncompressed layouts. Copy the recommended
+candidate's `command` to pack the table into the specified directory.
 
 With NumPy installed (`python -m pip install numpy`),
 `ngram-store demo-bags --output demo` trains a small model on bundled text and
