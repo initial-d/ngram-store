@@ -248,6 +248,32 @@ from sums and counts; empty bags return zeros. No max mode, training or CUDA.
 Dense in-memory lookup was faster in our tests
 ([report](../../evidence/embedding_bag_evidence_20261025/README.md)).
 
+### Pool on the host before GPU inference
+
+When the downstream model needs one vector per bag, use
+`NativeRows.embedding_bag_array` on the host and transfer only the pooled
+vectors. `ids` and `offsets` stay in host memory. Offsets include the terminal
+ID count and retain empty bags.
+
+```python
+import torch
+from ngram_store import NativeRows
+
+head = head.to(device="cuda", dtype=torch.float64).eval()
+with NativeRows("memory.native/table.men") as table, torch.inference_mode():
+    pooled = table.embedding_bag_array(ids, offsets, dtype="float32", mode="mean")
+    gpu_features = torch.from_numpy(pooled).to("cuda")
+    logits = head(gpu_features.to(torch.float64)).float()
+```
+
+This example uses the benchmark's precision convention: accumulate in FP64,
+round pooled features to FP32, then evaluate a FP64 head. Check this rounding
+point and the resulting outputs against your model's reference path. Open a
+single native handle per serving worker and reuse it across calls. The
+[AG News benchmark](../../evidence/gpu_host_pooling_20261211/README.md) compares
+host and CUDA pooling on both raw mmap and an uncompressed deduplicated store,
+with end-to-end timings and host-to-device tensor payloads.
+
 ## Quantized rows
 
 `tools.quantized_memory.pack_quantized_file` streams a headerless FP32 file,
