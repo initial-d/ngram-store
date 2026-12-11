@@ -207,7 +207,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        os: [ubuntu-22.04, macos-26]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -221,13 +221,20 @@ jobs:
         run: |
           cd /tmp
           python "$GITHUB_WORKSPACE/tools/check_memory_wheel.py"
+          python "$GITHUB_WORKSPACE/examples/reproduce_quickstart.py" > /tmp/meft-wheels/quickstart.json
       - name: Verify installed NumPy-only incidence extra
         run: |
-          python -m pip install 'ngram-store[incidence]' --find-links /tmp/meft-wheels
+          set -- /tmp/meft-wheels/*.whl
+          python -m pip install "$1[incidence]"
           cd /tmp
           python "$GITHUB_WORKSPACE/tools/check_incidence_wheel.py"
+          python "$GITHUB_WORKSPACE/examples/reproduce_quickstart.py" --bags > /tmp/meft-wheels/quickstart-bags.json
           python "$GITHUB_WORKSPACE/examples/reproduce_certified_demo.py" --output /tmp/ngram-store-reproduction
       - uses: actions/upload-artifact@v4
         with:
           name: ngram-store-${{ matrix.os }}
-          path: /tmp/meft-wheels/*.whl
+          path: |
+            /tmp/meft-wheels/*.whl
+            /tmp/meft-wheels/quickstart.json
+            /tmp/meft-wheels/quickstart-bags.json
+          if-no-files-found: error
