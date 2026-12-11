@@ -1,5 +1,7 @@
 # NGramStore
 
+[中文介绍](README.zh-CN.md) · [Quick start](#quick-start) · [Experiments](evidence/README.md) · [Cite](docs/guides/citation_guide.md)
+
 The continuation of me_fasttext,
 [Memory-Efficient FastText](https://arxiv.org/abs/2506.01254): exact n-gram
 identities, compact tables, fast lookup.
@@ -40,33 +42,52 @@ opt-in.
 
 ## Quick start
 
-Needs a C compiler and zlib headers, on Linux or macOS. PyTorch is optional.
+From a checkout, build and install with Python 3.10+, a C compiler and zlib
+headers on Linux or macOS. Prebuilt wheels for supported platforms are listed
+under [Releases](https://github.com/initial-d/ngram-store/releases/latest).
 
 ```bash
 python -m pip install .
 ```
 
-Pack an existing table (row-major little-endian float32) and query it:
+Try a three-row table in a fresh directory. This example uses only the Python
+standard library to write the row-major, little-endian float32 input.
 
 ```bash
-ngram-store pack    --input vectors.f32 --dim 256 --output memory.native
+workdir=$(mktemp -d)
+cd "$workdir"
+python - <<'PY'
+from pathlib import Path
+from struct import pack
+
+Path("vectors.f32").write_bytes(pack("<6f", 1, 2, 3, 4, 5, 6))
+PY
+
+ngram-store pack --input vectors.f32 --dim 2 --output memory.native
 ngram-store inspect --store memory.native
-ngram-store query   --store memory.native --ids 0 42 0
+ngram-store query --store memory.native --ids 2 0 2
 ```
 
+The query reports `original_bytes_preserved: true` and returns
+`[[5.0, 6.0], [1.0, 2.0], [5.0, 6.0]]` in request order, including the repeated ID.
+Python can read the same rows as bytes:
+
 ```python
+from struct import unpack
+
 from ngram_store import NativeRows
 
 with NativeRows("memory.native/table.men", cache_bytes=4 * 1024**2) as memory:
-    original_bytes = memory.rows([0, 42, 0])
+    assert unpack("<6f", memory.rows([2, 0, 2])) == (5, 6, 1, 2, 5, 6)
 ```
 
-`ngram-store plan --input vectors.f32 --dim 256` counts duplicate rows and
-prints the `pack` command for the smallest layout that still serves lookups at
-near raw speed.
+To choose a layout for your own table, pass its width to `ngram-store plan`.
+By default it counts duplicate rows and prints a `pack` command for the smaller
+of the raw and deduplicated uncompressed layouts.
 
+With NumPy installed (`python -m pip install numpy`),
 `ngram-store demo-bags --output demo` trains a small model on bundled text and
-builds a [certified bag table](docs/guides/try_certified_memory.md) end to end.
+builds a [certified bag table](docs/guides/try_certified_memory.md).
 The [engine guide](docs/guides/evaluator_quickstart.md) walks through a complete
 example, and [concepts](docs/concepts.md) explains the terms.
 
@@ -85,8 +106,9 @@ example, and [concepts](docs/concepts.md) explains the terms.
    29–79× slower in the deployment grids
    ([report](evidence/controlled_deployment_results_20261112.md)). Profiling
    showed the cost is block decompression. Dedup without compression saves
-   85.0–85.8% (vs 85.7–86.6% with Zstd), and the same GPU host path runs
-   1.09–1.23× raw with identical logits
+   85.0–85.8% (vs 85.7–86.6% with Zstd). On those zero-initialized tables,
+   median end-to-end latency on the GPU inference path was 1.14–1.23× the raw
+   mmap baseline, with identical logits
    ([profile](evidence/host_query_profile_20261112/README.md)). Without
    duplicates (uniform initialization) compression saves only 8–9%; raw is better.
    This is a property of word tables over documents, not of n-gram memories in
