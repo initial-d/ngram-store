@@ -12,7 +12,7 @@ NGramStore 是 [Memory-Efficient FastText](https://arxiv.org/abs/2506.01254)（m
 
 安装后可用 `python examples/reproduce_quickstart.py` 一次运行全部检查。安装 NumPy 扩展后，加上 `--bags` 可同时验证原生池化。[复现脚本](examples/reproduce_quickstart.py)
 
-接入已有向量表时，可先运行 `ngram-store plan` 比较原始布局和去重布局的大小。普通 `pack` 保留原始行字节。需要按已登记的字符串键查询时，可在 Linux x86-64 上使用 DATrie 结构层。[引擎使用指南](docs/guides/evaluator_quickstart.md)
+接入已有向量表时，安装 NumPy 后可用 `ngram-store plan` 比较原始布局和去重布局的大小。用 `--output` 指定目录，再运行推荐布局的 `command` 即可打包。普通 `pack` 保留原始行字节。需要按已登记的字符串键查询时，可在 Linux x86-64 上使用 DATrie 结构层。[引擎使用指南](docs/guides/evaluator_quickstart.md)
 
 ## 应用与实验
 

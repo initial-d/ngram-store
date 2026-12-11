@@ -28,13 +28,17 @@ code. The wheel contains only the runtime modules, not the experiment scripts in
 
 ## Choose a layout
 
+`plan` requires NumPy (`python -m pip install numpy`).
+
 ```bash
-ngram-store plan --input vectors.f32 --dim 256
+ngram-store plan --input vectors.f32 --dim 256 --output memory.native
 ```
 
 `plan` hashes every row, counts duplicates, and prints the exact size of two
-layouts whose lookups only copy rows: raw, and deduplicated. It recommends the
-smaller one and prints the `pack` command for it. Add `--prefer size` to also
+layouts whose lookups only copy rows: raw, and deduplicated. Find the candidate
+whose `layout` matches `recommended` and run its `command` to pack the table.
+If you omit `--output`, replace `OUTPUT` in the command with a fresh directory.
+Add `--prefer size` to also
 estimate block-compressed layouts from a sample; those are smaller when rows
 compress, but every lookup decodes whole blocks and can be hundreds of times
 slower on scattered IDs.
