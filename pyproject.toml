@@ -5,12 +5,17 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "ngram-store"
 version = "0.6.0"
-description = "NGramStore: a general-purpose backend for learned n-gram embeddings, with compression, storage and exact lookup"
+description = "Storage for frozen n-gram embeddings with lossless deduplication, original-ID lookups, and batched pooling"
+keywords = ["ngram", "embeddings", "fasttext", "engram", "deduplication", "mmap"]
 requires-python = ">=3.10"
 license = {text = "MIT"}
 
 [project.urls]
 Repository = "https://github.com/initial-d/ngram-store"
+Documentation = "https://github.com/initial-d/ngram-store#quick-start"
+Issues = "https://github.com/initial-d/ngram-store/issues"
+Releases = "https://github.com/initial-d/ngram-store/releases"
+Benchmarks = "https://github.com/initial-d/ngram-store/tree/main/evidence"
 
 [project.optional-dependencies]
 incidence = ["numpy"]
