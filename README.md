@@ -1,32 +1,18 @@
 # NGramStore
 
-[中文介绍](README.zh-CN.md) · [Quick start](#quick-start) · [Experiments](evidence/README.md) · [Cite](docs/guides/citation_guide.md)
+[中文介绍](README.zh-CN.md) · [Try the released wheel](#quick-start) · [Reproducible benchmarks](#deployment-benchmarks) · [Cite](docs/guides/citation_guide.md)
 
-The continuation of me_fasttext,
-[Memory-Efficient FastText](https://arxiv.org/abs/2506.01254): exact n-gram
-identities, compact tables, fast lookup.
-
-me_fasttext（[Memory-Efficient FastText](https://arxiv.org/abs/2506.01254)）的后续项目：
-n-gram 精确身份、紧凑存储、快速查询。
+NGramStore is a C and Python storage engine for frozen n-gram embeddings. It
+deduplicates identical rows, reads by the model's original IDs, and supports
+batched gathers and embedding-bag pooling. Use it with FastText subword tables,
+Engram-style token memory, or your own frozen vectors.
 
 [![CI](https://github.com/initial-d/ngram-store/actions/workflows/ci.yml/badge.svg)](https://github.com/initial-d/ngram-store/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/initial-d/ngram-store?label=release)](https://github.com/initial-d/ngram-store/releases/latest)
 
-FastText builds word vectors from subword n-gram rows. Engram-style LLM memory
-looks up token n-gram rows and mixes them into hidden states. In both cases the
-model ends up owning a large frozen table that has to be indexed, stored and
-queried. NGramStore takes care of that table; training, addressing and
-aggregation stay in the model.
-
-The paper's idea is to give every n-gram an exact identity, then compact the
-table after training. The paper describes the idea; this repository has the
-rebuilt engine and everything measured since
-([from the paper to now](#from-the-paper-to-now)).
-
-The research questions are the paper's, asked again with full experiments: when
-is it worth giving every n-gram its own row instead of hashing into buckets, what
-redundancy does training leave in the table, and how should it be served? The
-experiments are in [`evidence/`](evidence/README.md).
+The project builds on [Memory-Efficient FastText](https://arxiv.org/abs/2506.01254).
+Training, ID generation, and the choice of aggregation stay with the model.
+[Research questions and experiment archive](evidence/README.md)
 
 ## Components
 
@@ -42,13 +28,32 @@ opt-in.
 
 ## Quick start
 
-From a checkout, build and install with Python 3.10+, a C compiler and zlib
-headers on Linux or macOS. Prebuilt wheels for supported platforms are listed
-under [Releases](https://github.com/initial-d/ngram-store/releases/latest).
+**Try v0.6.0 without a source checkout.** Use Python 3.10+ and the wheel for
+your platform. The three-row check runs without a GPU, model weights, NumPy
+or PyTorch. [Release downloads and SHA-256 checksums](https://github.com/initial-d/ngram-store/releases/tag/v0.6.0)
 
 ```bash
-python -m pip install .
+workdir=$(mktemp -d)
+cd "$workdir"
+base=https://github.com/initial-d/ngram-store/releases/download/v0.6.0
+wheel=ngram_store-0.6.0-py3-none-linux_x86_64.whl
+# macOS 26+ ARM64:
+# wheel=ngram_store-0.6.0-py3-none-macosx_26_0_arm64.whl
+curl -fsSLO "$base/$wheel"
+curl -fsSLO "$base/reproduce_quickstart.py"
+python3 -m venv .venv
+.venv/bin/python -m pip install "./$wheel"
+.venv/bin/python reproduce_quickstart.py
 ```
+
+The check reports `"status": "passed"` and returns
+`[[5.0, 6.0], [1.0, 2.0], [5.0, 6.0]]` for original IDs `2 0 2`.
+Install the `incidence` extra and pass `--bags` to also verify native pooling.
+
+### From source
+
+From a checkout on Linux or macOS, use Python 3.10+, a C compiler and zlib
+headers, then run `python -m pip install .`.
 
 Try a three-row table in a fresh directory. This example uses only the Python
 standard library to write the row-major, little-endian float32 input.
@@ -93,6 +98,14 @@ With NumPy installed (`python -m pip install numpy`),
 builds a [certified bag table](docs/guides/try_certified_memory.md).
 The [engine guide](docs/guides/evaluator_quickstart.md) walks through a complete
 example, and [concepts](docs/concepts.md) explains the terms.
+
+## Deployment benchmarks
+
+| Workload | v0.6.0 measurement |
+| --- | --- |
+| Deduplicated, uncompressed FP32 CPU gather | 1.57–1.65× the previous gather path on fixed AG News and DBpedia traces. [Report](evidence/native_direct_gather_20261115/README.md) |
+| AG News text-to-logits on A800, batch 32 | Native host pooling reduced p50 by 7.9–10.4% versus raw mmap with CUDA pooling, with byte-identical logits. [Report and replay](evidence/gpu_host_pooling_20261211/README.md) |
+| Warm-page CPU gathers from zlib tables | Training co-occurrence order reduced batch-1 p50 by 2.3–2.4% versus first-occurrence order. At batch 32, its p50 was 5.6–5.8% higher than frequency order. [Report and raw timings](evidence/physical_row_cooccurrence_20261212/README.md) |
 
 ## Results
 
