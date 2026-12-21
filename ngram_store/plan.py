@@ -8,13 +8,15 @@ compression when the caller asks to optimize for size.
 """
 import math
 import shlex
+import tempfile
+import time
+from contextlib import ExitStack
 from pathlib import Path
 
 HEADER_BYTES = 56          # MEFTNAT1 header
 DESCRIPTOR_BYTES = 32      # per block
 MAP_BYTES_PER_ROW = 8      # forwarding map, present when deduplicating
 UNCOMPRESSED_BLOCK_ROWS = 256
-COMPRESSED_BLOCK_ROWS = 256
 
 
 def _row_hashes(source, row_bytes, chunk_rows):
@@ -72,33 +74,24 @@ def _duplicate_groups(representatives):
     }
 
 
-def _uncompressed_bytes(rows, unique, row_bytes, deduplicate):
-    blocks = math.ceil(unique / UNCOMPRESSED_BLOCK_ROWS)
+def _uncompressed_bytes(rows, unique, row_bytes, deduplicate, block_rows):
+    blocks = math.ceil(unique / block_rows)
     return (HEADER_BYTES + (MAP_BYTES_PER_ROW * rows if deduplicate else 0)
             + DESCRIPTOR_BYTES * blocks + unique * row_bytes)
 
 
-def _compression_ratio(table, hashes, row_bytes, codec, sample_blocks, distinct, seed):
-    """Estimated compressed/raw ratio of 256-row blocks, from a sample."""
+def _compression_ratio(table, order, block_rows, encode, sample_blocks, seed):
+    """Sample aligned physical blocks, including the partial final block."""
     import numpy as np
-    from meft_memory._runtime.block_compression import compressor
-    encode = compressor(codec)
-    rng = np.random.default_rng(seed)
-    rows = len(hashes)
-    if distinct:   # blocks of distinct rows, as stored after deduplication
-        picked = rng.choice(rows, size=min(rows, sample_blocks * COMPRESSED_BLOCK_ROWS * 2), replace=False)
-        _, first = np.unique(hashes[picked], return_index=True)
-        picked = np.sort(picked[first])[:sample_blocks * COMPRESSED_BLOCK_ROWS]
-        groups = [picked[i:i + COMPRESSED_BLOCK_ROWS] for i in range(0, len(picked), COMPRESSED_BLOCK_ROWS)]
-    else:          # contiguous blocks, as stored without deduplication
-        starts = rng.choice(max(1, rows - COMPRESSED_BLOCK_ROWS + 1), size=min(sample_blocks, rows), replace=False)
-        groups = [np.arange(s, min(s + COMPRESSED_BLOCK_ROWS, rows)) for s in starts]
+    count = math.ceil(len(order) / block_rows)
+    picked = np.random.default_rng(seed).choice(count, min(count, sample_blocks), replace=False)
     raw = stored = 0
-    for group in groups:
-        block = np.ascontiguousarray(table[group]).tobytes()
+    for index in picked:
+        start = int(index) * block_rows
+        block = table[order[start:start + block_rows]].tobytes()
         raw += len(block)
         stored += min(len(block), len(encode(block)))
-    return stored / raw if raw else 1.0
+    return stored / raw
 
 
 def _read_trace(trace, rows):
@@ -152,15 +145,20 @@ def _trace_metrics(trace_ids, representatives, block_rows=UNCOMPRESSED_BLOCK_ROW
     }
 
 
+def _batch_counts(batch, mapping, block_rows):
+    physical = {int(mapping[row]) for row in batch}
+    return len(physical), len({row // block_rows for row in physical})
+
+
 def _batch_trace_metrics(batches, representatives, block_rows):
     """Measure the physical working set of each query batch."""
     import numpy as np
     blocks_per_batch = []
     rows_per_batch = []
     for batch in batches:
-        physical = {int(representatives[row]) for row in batch}
-        rows_per_batch.append(len(physical))
-        blocks_per_batch.append(len({row // block_rows for row in physical}))
+        physical, blocks = _batch_counts(batch, representatives, block_rows)
+        rows_per_batch.append(physical)
+        blocks_per_batch.append(blocks)
     percentiles = np.percentile(np.asarray(blocks_per_batch, dtype=np.float64), [50, 95])
     return {
         "batch_queries": len(batches),
@@ -210,81 +208,87 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
                 sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None, trace_bags=None,
                 max_block_bytes=None):
     """Return size estimates for candidate layouts and a recommendation."""
+    report, _, _, _ = _plan(source, dim, output=output, dtype_bytes=dtype_bytes, prefer=prefer,
+                            codec=codec, sample_blocks=sample_blocks, chunk_rows=chunk_rows,
+                            seed=seed, trace=trace, trace_bags=trace_bags, max_block_bytes=max_block_bytes)
+    return report
+
+
+def _plan(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec="zstd",
+                sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None, trace_bags=None,
+                max_block_bytes=None):
+    from meft_memory._runtime.native_row_store import resolve_block_rows
     if prefer not in ("speed", "size", "latency"):
         raise ValueError("prefer must be speed, size or latency")
     if type(dim) is not int or dim <= 0:
         raise ValueError("dim must be a positive integer")
-    if max_block_bytes is not None and (type(max_block_bytes) is not int or max_block_bytes <= 0):
-        raise ValueError("max_block_bytes must be a positive integer")
+    for name, value in (("dtype_bytes", dtype_bytes), ("sample_blocks", sample_blocks),
+                        ("chunk_rows", chunk_rows)):
+        if type(value) is not int or value <= 0:
+            raise ValueError(name + " must be a positive integer")
+    block_rows = resolve_block_rows(dim * dtype_bytes, UNCOMPRESSED_BLOCK_ROWS, max_block_bytes)
     source = Path(source)
     row_bytes = dim * dtype_bytes
     rows, tail = divmod(source.stat().st_size, row_bytes)
     if not rows or tail:
         raise ValueError("input must contain nonempty complete rows of dim values")
     import numpy as np
-    table, hashes = _row_hashes(source, row_bytes, chunk_rows)
-    representatives, unique = _exact_representatives(table, hashes)
     if trace is not None and trace_bags is not None:
         raise ValueError("trace and trace_bags are mutually exclusive")
     trace_ids = _read_trace(trace, rows)
     trace_batches = _read_trace_bags(trace_bags, rows)
+    if prefer == "latency" and trace_ids is None and trace_batches is None:
+        raise ValueError("latency preference requires --trace or --trace-bags")
+    table, hashes = _row_hashes(source, row_bytes, chunk_rows)
+    representatives, unique = _exact_representatives(table, hashes)
     raw_bytes = rows * row_bytes
-    block_rows = min(UNCOMPRESSED_BLOCK_ROWS,
-                     max(1, max_block_bytes // row_bytes)) if max_block_bytes else UNCOMPRESSED_BLOCK_ROWS
     block_bytes = block_rows * row_bytes
     base = ["ngram-store", "pack", f"--input={source}", "--dim", str(dim),
             f"--output={output}", "--no-compress", "--max-block-bytes", str(block_bytes)]
     candidates = [
-        {"layout": "raw", "lookup": "copy", "bytes": _uncompressed_bytes(rows, rows, row_bytes, False),
+        {"layout": "raw", "lookup": "copy", "bytes": _uncompressed_bytes(rows, rows, row_bytes, False, block_rows),
          "block_rows": block_rows,
          "command": shlex.join(base)},
-        {"layout": "dedup", "lookup": "copy", "bytes": _uncompressed_bytes(rows, unique, row_bytes, True),
+        {"layout": "dedup", "lookup": "copy", "bytes": _uncompressed_bytes(rows, unique, row_bytes, True, block_rows),
          "block_rows": block_rows,
          "command": shlex.join([*base, "--deduplicate"])},
     ]
     if trace_ids is not None:
-        for candidate, mapping in ((candidates[0], np.arange(rows, dtype=np.int64)),
+        for candidate, mapping in ((candidates[0], range(rows)),
                                    (candidates[1], representatives)):
             candidate.update(_trace_metrics(trace_ids, mapping, block_rows))
             candidate["trace_layout"] = "original" if candidate["layout"] == "raw" else "deduplicated"
     if trace_batches is not None:
-        for candidate, mapping in ((candidates[0], np.arange(rows, dtype=np.int64)),
+        for candidate, mapping in ((candidates[0], range(rows)),
                                    (candidates[1], representatives)):
             candidate.update(_batch_trace_metrics(trace_batches, mapping, block_rows))
             candidate["trace_layout"] = "original" if candidate["layout"] == "raw" else "deduplicated"
     if prefer == "size":
+        from meft_memory._runtime.block_compression import compressor
         try:
-            generic = _compression_ratio(table, hashes, row_bytes, codec, sample_blocks, False, seed)
-            distinct = _compression_ratio(table, hashes, row_bytes, codec, sample_blocks, True, seed)
+            encode = compressor(codec)
         except ValueError:
             codec = "zlib"
-            generic = _compression_ratio(table, hashes, row_bytes, codec, sample_blocks, False, seed)
-            distinct = _compression_ratio(table, hashes, row_bytes, codec, sample_blocks, True, seed)
-        blocks = lambda n: DESCRIPTOR_BYTES * math.ceil(n / COMPRESSED_BLOCK_ROWS)
+            encode = compressor(codec)
+        first = np.sort(np.unique(representatives, return_index=True)[1])
+        generic = _compression_ratio(table, range(rows), block_rows, encode, sample_blocks, seed)
+        distinct = _compression_ratio(table, first, block_rows, encode, sample_blocks, seed)
+        blocks = lambda n: DESCRIPTOR_BYTES * math.ceil(n / block_rows)
         candidates += [
             {"layout": codec, "lookup": "decode", "estimated": True,
              "bytes": int(HEADER_BYTES + blocks(rows) + rows * row_bytes * generic),
-             "note": "Python API only: pack_native(..., deduplicate=False, codec='%s')" % codec},
+             "note": "Python API only: pack_native(..., deduplicate=False, codec='%s', block_rows=%d)" % (codec, block_rows)},
             {"layout": "dedup+" + codec, "lookup": "decode", "estimated": True,
              "bytes": int(HEADER_BYTES + MAP_BYTES_PER_ROW * rows + blocks(unique) + unique * row_bytes * distinct),
-             "note": "Python API only: pack_native(..., deduplicate=True, codec='%s')" % codec},
+             "note": "Python API only: pack_native(..., deduplicate=True, codec='%s', block_rows=%d)" % (codec, block_rows)},
         ]
+        # Compression preserves physical order and block boundaries.
+        for plain, compressed in zip(candidates[:2], candidates[2:]):
+            compressed.update({k: v for k, v in plain.items()
+                               if k.startswith(("trace_", "batch_")) or k == "block_rows"})
     for c in candidates:
         c["saving_vs_source"] = round(1 - c["bytes"] / raw_bytes, 6)
-    if trace_ids is not None and prefer == "size":
-        for candidate in candidates[-2:]:
-            candidate.update(_trace_metrics(
-                trace_ids,
-                representatives if candidate["layout"].startswith("dedup+") else np.arange(rows, dtype=np.int64)))
-            candidate["trace_layout"] = "deduplicated" if candidate["layout"].startswith("dedup+") else "original"
-    if prefer == "size":
-        pool = candidates
-    elif prefer == "latency" and trace_ids is not None:
-        pool = [c for c in candidates if c["lookup"] == "copy"]
-    else:
-        pool = [c for c in candidates if c["lookup"] == "copy"]
-    if prefer == "latency" and trace_ids is None and trace_batches is None:
-        raise ValueError("latency preference requires --trace or --trace-bags")
+    pool = candidates if prefer == "size" else candidates[:2]
     if prefer == "latency":
         metric = "batch_p95_blocks" if trace_batches is not None else "trace_blocks_touched"
         best = min(pool, key=lambda c: (c[metric], c["bytes"]))
@@ -308,11 +312,96 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
     else:
         reason = ("Smallest estimated size. Lookups decode whole blocks and can be much "
                   "slower than raw on scattered IDs; measure on your trace.")
-    return {"rows": rows, "row_bytes": row_bytes, "source_bytes": raw_bytes, "unique_rows": unique,
+    report = {"rows": rows, "row_bytes": row_bytes, "source_bytes": raw_bytes, "unique_rows": unique,
             "duplicate_fraction": round(1 - unique / rows, 6), "prefer": prefer,
             "duplicates": _duplicate_groups(representatives),
             "candidates": candidates, "recommended": best["layout"], "reason": reason,
             "trace": str(trace) if trace is not None else None,
             "trace_bags": str(trace_bags) if trace_bags is not None else None,
-            "note": "Unique rows are counted with a 64-bit row hash; pack verifies every row. "
+            "note": "Row identity is verified bytewise within hash buckets. "
                     "Trace metrics estimate physical blocks before packing."}
+    return report, table, trace_batches, representatives
+
+
+def calibrate_layouts(source, dim, trace_bags, native_library=None, *, repeats=3,
+                      max_block_bytes=None):
+    """Check the plan and time paired, warmed NativeRows.rows calls."""
+    import numpy as np
+    from . import NativeRows
+    from .cli import pack_store, sha256
+
+    if type(repeats) is not int or repeats <= 0:
+        raise ValueError("repeats must be a positive integer")
+    if trace_bags is None:
+        raise ValueError("calibration requires trace_bags")
+    source_hash = sha256(source)
+    trace_hash = sha256(trace_bags)
+    plan, table, batches, representatives = _plan(
+        source, dim, prefer="latency", trace_bags=trace_bags, max_block_bytes=max_block_bytes)
+    if sha256(trace_bags) != trace_hash:
+        raise ValueError("trace changed during planning")
+    mappings = {"raw": range(len(table)), "dedup": representatives}
+    order = tuple(mappings)
+    timings = {name: [] for name in order}
+    reads = {name: [] for name in order}
+    layouts = {}
+    with tempfile.TemporaryDirectory(prefix="ngram-calibrate-") as tmp, ExitStack() as stack:
+        handles = {}
+        for candidate in plan["candidates"]:
+            name = candidate["layout"]
+            bundle = Path(tmp) / name
+            width = candidate["block_rows"]
+            metadata = pack_store(source, bundle, dim, native_library=native_library,
+                                  deduplicate=name == "dedup", compress=False,
+                                  max_block_bytes=width * plan["row_bytes"])
+            storage = metadata["storage"]
+            if (metadata["source_sha256"] != source_hash or storage["block_rows"] != width
+                    or storage["artifact_bytes"] != candidate["bytes"]):
+                raise ValueError(f"{name} artifact differs from plan")
+            handles[name] = stack.enter_context(NativeRows(bundle / "table.men", native_library,
+                                                           cache_bytes=0))
+            layouts[name] = {"artifact_bytes": storage["artifact_bytes"], "block_rows": width,
+                             "predicted_p95_blocks": candidate["batch_p95_blocks"]}
+
+        # One untimed pass warms both mappings. Alternate first position across
+        # batches and rounds. Check both results outside the timed intervals.
+        for run in range(-1, repeats):
+            for index, batch in enumerate(batches):
+                outputs = {}
+                for name in (order if (run + index) % 2 == 0 else order[::-1]):
+                    handle = handles[name]
+                    start = time.perf_counter_ns()
+                    result = handle.rows(batch)
+                    elapsed = time.perf_counter_ns() - start
+                    outputs[name] = result
+                    del result
+                    if run >= 0:
+                        timings[name].append(elapsed)
+                expected = table[batch].tobytes()
+                for name, handle in handles.items():
+                    predicted = _batch_counts(batch, mappings[name], layouts[name]["block_rows"])[1]
+                    actual = handle.last_block_reads
+                    if outputs[name] != expected:
+                        raise ValueError(f"{name} batch {index} changed row bytes")
+                    if actual != predicted or handle.last_decompressions:
+                        raise ValueError(f"{name} batch {index} expected {predicted} block reads, "
+                                         f"observed {actual} with {handle.last_decompressions} decodes")
+                    if run == 0:
+                        reads[name].append(actual)
+    if sha256(source) != source_hash:
+        raise ValueError("source changed during calibration")
+    total_ids = sum(map(len, batches)) * repeats
+    for name in order:
+        ns = np.asarray(timings[name], dtype=np.float64)
+        p50, p95 = np.percentile(ns, [50, 95]) / 1e6
+        layouts[name].update(samples=len(ns), p50_ms=float(p50), p95_ms=float(p95),
+                             ids_per_second=float(total_ids * 1e9 / ns.sum()) if ns.sum() else None,
+                             p95_blocks=float(np.percentile(reads[name], 95)),
+                             block_reads_per_pass=sum(reads[name]), byte_exact=True)
+    lowest = min(layout["p95_ms"] for layout in layouts.values())
+    winners = [name for name in order if layouts[name]["p95_ms"] == lowest]
+    return {"source_sha256": source_hash, "trace_sha256": trace_hash, "dim": dim,
+            "rows": len(table), "batches": len(batches), "repeats": repeats,
+            "timing": "NativeRows.rows including Python overhead, one warmup pass, zero native cache",
+            "predicted_layout": plan["recommended"], "layouts": layouts,
+            "lowest_observed_p95": winners[0] if len(winners) == 1 else "tie"}

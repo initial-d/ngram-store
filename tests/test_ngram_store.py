@@ -228,6 +228,56 @@ class EngineTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan_layout(source, 2, trace=root / 'missing.ids', trace_bags=trace)
 
+    def test_calibration_checks_dense_ids_block_caps_and_native_bytes(self):
+        try: import numpy as np
+        except ImportError: self.skipTest("optional numpy dependency")
+        from ngram_store.plan import plan_layout, calibrate_layouts
+        from unittest.mock import patch, PropertyMock
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root = Path(tmp)
+            source = root / "bits.f32"
+            # First occurrences at 0, 2, 3, 5, 6 map to dense IDs 0..4.
+            bits = [0, 0, 0x80000000, 0x7fc00001, 0, 0x7fc00002, 1]
+            np.asarray(bits, dtype="<u4").tofile(source)
+            trace = root / "queries.json"
+            trace.write_text(json.dumps([[0, 2, 0], [3, 5, 6], [4, 1], [6]]))
+            captured = io.StringIO()
+            with contextlib.redirect_stdout(captured):
+                main(["calibrate", "--input", str(source), "--dim", "1", "--trace-bags",
+                      str(trace), "--native-library", str(self.library), "--repeats", "2",
+                      "--max-block-bytes", "9"])
+            result = json.loads(captured.getvalue())
+            self.assertEqual(result["predicted_layout"], "dedup")
+            self.assertEqual(result["trace_sha256"], hashlib.sha256(trace.read_bytes()).hexdigest())
+            for name, counts, size in (("raw", [2, 3, 2, 1], 56+4*32+28),
+                                       ("dedup", [1, 2, 1, 1], 56+3*32+56+20)):
+                item = result["layouts"][name]
+                self.assertEqual(item["samples"], 8)
+                self.assertEqual(item["artifact_bytes"], size)
+                self.assertEqual(item["block_reads_per_pass"], sum(counts))
+                self.assertEqual(item["predicted_p95_blocks"], item["p95_blocks"])
+                self.assertAlmostEqual(item["p95_blocks"], np.percentile(counts, 95))
+                self.assertGreaterEqual(item["p95_ms"], item["p50_ms"])
+                self.assertTrue(item["byte_exact"])
+            report = plan_layout(source, 1, prefer="size", codec="zlib", trace_bags=trace,
+                                 max_block_bytes=9)
+            for candidate in report["candidates"]:
+                actual = result["layouts"]["dedup" if "dedup" in candidate["layout"] else "raw"]
+                self.assertEqual(candidate["block_rows"], 2)
+                self.assertEqual(candidate["batch_p95_blocks"], actual["p95_blocks"])
+                self.assertEqual(candidate["bytes"], actual["artifact_bytes"])
+            with patch.object(ngram_store.NativeRows, "last_block_reads",
+                              new_callable=PropertyMock, return_value=42):
+                with self.assertRaisesRegex(ValueError, "raw batch 0"):
+                    calibrate_layouts(source, 1, trace, self.library)
+            for options in ({"repeats": 0}, {"max_block_bytes": 0}):
+                with self.assertRaises(ValueError):
+                    calibrate_layouts(source, 1, trace, self.library, **options)
+            for invalid in ([], [[]], [[True]], [[-1]], [[7]], [[1.0]]):
+                trace.write_text(json.dumps(invalid))
+                with self.assertRaises(ValueError):
+                    calibrate_layouts(source, 1, trace, self.library)
+
     def test_packed_engine_store_opens_existing_torch_adapter(self):
         try:import torch
         except ImportError:self.skipTest('optional torch dependency')

@@ -158,6 +158,10 @@ def main(argv=None):
     plan.add_argument('--max-block-bytes',type=int,help='Cap decoded block bytes for the trace model and generated pack command.')
     plan.add_argument('--codec',choices=('zstd','zlib'),default='zstd')
     plan.add_argument('--sample-blocks',type=int,default=64)
+    calibrate=commands.add_parser('calibrate',help='Replay query batches against raw and deduplicated native layouts.')
+    calibrate.add_argument('--input',type=Path,required=True); calibrate.add_argument('--dim',type=int,required=True)
+    calibrate.add_argument('--trace-bags',type=Path,required=True); calibrate.add_argument('--native-library',type=Path)
+    calibrate.add_argument('--repeats',type=int,default=3); calibrate.add_argument('--max-block-bytes',type=int)
     demo_bags=commands.add_parser('demo-bags',help='Train an offline NumPy example and verify native certified queries.')
     demo_bags.add_argument('--output',type=Path,required=True)
     demo_bags.add_argument('--native-library',type=Path)
@@ -221,6 +225,10 @@ def main(argv=None):
             result=plan_layout(args.input,args.dim,output=args.output,prefer=args.prefer,
                 codec=args.codec,sample_blocks=args.sample_blocks,trace=args.trace,trace_bags=args.trace_bags,
                 max_block_bytes=args.max_block_bytes)
+        elif args.command=='calibrate':
+            from .plan import calibrate_layouts
+            result=calibrate_layouts(args.input,args.dim,args.trace_bags,args.native_library,
+                repeats=args.repeats,max_block_bytes=args.max_block_bytes)
         elif args.command=='demo-bags':
             module=import_module('meft_memory._runtime.demo_certified_store')
             result=module.demo(args.output,native_library=args.native_library)
