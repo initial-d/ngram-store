@@ -5,14 +5,29 @@ type: software
 authors:
   - family-names: "Du"
     given-names: "Yimin"
-url: "https://github.com/initial-d/me_fasttext"
-repository-code: "https://github.com/initial-d/me_fasttext"
+url: "https://github.com/initial-d/ngram-store"
+repository-code: "https://github.com/initial-d/ngram-store"
 version: "0.1.0"
 date-released: 2026-12-21
 abstract: "A memory-efficient FastText implementation using exact double-array trie indexing and structure-aware row compression."
+identifiers:
+  - type: doi
+    value: "10.48550/arXiv.2506.01254"
+    description: "arXiv-issued DOI for the technical report"
 keywords:
   - fastText
   - word embeddings
   - subword embeddings
   - double-array trie
   - model compression
+preferred-citation:
+  type: article
+  title: "Memory-Efficient FastText: A Comprehensive Approach Using Double-Array Trie Structures and Mark-Compact Memory Management"
+  authors:
+    - family-names: "Du"
+      given-names: "Yimin"
+  year: 2026
+  journal: "arXiv"
+  volume: "arXiv:2506.01254"
+  doi: "10.48550/arXiv.2506.01254"
+  url: "https://arxiv.org/abs/2506.01254"
