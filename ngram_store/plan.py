@@ -119,6 +119,25 @@ def _read_trace(trace, rows):
     return values
 
 
+def _read_trace_bags(trace, rows):
+    """Read a JSON list of query batches, preserving batch boundaries."""
+    import json
+    if trace is None:
+        return None
+    value = json.loads(Path(trace).read_text())
+    if not isinstance(value, list) or not value or any(not isinstance(batch, list) or not batch for batch in value):
+        raise ValueError("trace-bags must be a nonempty JSON list of nonempty ID lists")
+    result = []
+    for batch in value:
+        checked = []
+        for row in batch:
+            if type(row) is not int or row < 0 or row >= rows:
+                raise ValueError("trace-bags contains an out-of-range row ID")
+            checked.append(row)
+        result.append(checked)
+    return result
+
+
 def _trace_metrics(trace_ids, representatives, block_rows=UNCOMPRESSED_BLOCK_ROWS):
     """Estimate row and block reuse for a layout under one query trace."""
     original = set(trace_ids)
@@ -130,6 +149,27 @@ def _trace_metrics(trace_ids, representatives, block_rows=UNCOMPRESSED_BLOCK_ROW
         "trace_physical_rows": len(physical),
         "trace_blocks_touched": len(blocks),
         "trace_rows_per_block": round(len(physical) / len(blocks), 6) if blocks else 0.0,
+    }
+
+
+def _batch_trace_metrics(batches, representatives, block_rows):
+    """Measure the physical working set of each query batch."""
+    import numpy as np
+    blocks_per_batch = []
+    rows_per_batch = []
+    for batch in batches:
+        physical = {int(representatives[row]) for row in batch}
+        rows_per_batch.append(len(physical))
+        blocks_per_batch.append(len({row // block_rows for row in physical}))
+    percentiles = np.percentile(np.asarray(blocks_per_batch, dtype=np.float64), [50, 95])
+    return {
+        "batch_queries": len(batches),
+        "batch_p50_blocks": float(percentiles[0]),
+        "batch_p95_blocks": float(percentiles[1]),
+        "batch_mean_blocks": round(float(np.mean(blocks_per_batch)), 6),
+        "batch_max_blocks": max(blocks_per_batch),
+        "batch_mean_unique_rows": round(float(np.mean(rows_per_batch)), 6),
+        "batch_total_unique_rows": len({row for batch in batches for row in batch}),
     }
 
 
@@ -167,7 +207,8 @@ def _exact_representatives(table, hashes):
 
 
 def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec="zstd",
-                sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None, max_block_bytes=None):
+                sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None, trace_bags=None,
+                max_block_bytes=None):
     """Return size estimates for candidate layouts and a recommendation."""
     if prefer not in ("speed", "size", "latency"):
         raise ValueError("prefer must be speed, size or latency")
@@ -183,7 +224,10 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
     import numpy as np
     table, hashes = _row_hashes(source, row_bytes, chunk_rows)
     representatives, unique = _exact_representatives(table, hashes)
+    if trace is not None and trace_bags is not None:
+        raise ValueError("trace and trace_bags are mutually exclusive")
     trace_ids = _read_trace(trace, rows)
+    trace_batches = _read_trace_bags(trace_bags, rows)
     raw_bytes = rows * row_bytes
     block_rows = min(UNCOMPRESSED_BLOCK_ROWS,
                      max(1, max_block_bytes // row_bytes)) if max_block_bytes else UNCOMPRESSED_BLOCK_ROWS
@@ -202,6 +246,11 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
         for candidate, mapping in ((candidates[0], np.arange(rows, dtype=np.int64)),
                                    (candidates[1], representatives)):
             candidate.update(_trace_metrics(trace_ids, mapping, block_rows))
+            candidate["trace_layout"] = "original" if candidate["layout"] == "raw" else "deduplicated"
+    if trace_batches is not None:
+        for candidate, mapping in ((candidates[0], np.arange(rows, dtype=np.int64)),
+                                   (candidates[1], representatives)):
+            candidate.update(_batch_trace_metrics(trace_batches, mapping, block_rows))
             candidate["trace_layout"] = "original" if candidate["layout"] == "raw" else "deduplicated"
     if prefer == "size":
         try:
@@ -234,16 +283,22 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
         pool = [c for c in candidates if c["lookup"] == "copy"]
     else:
         pool = [c for c in candidates if c["lookup"] == "copy"]
-    if prefer == "latency" and trace_ids is None:
-        raise ValueError("latency preference requires a query trace")
+    if prefer == "latency" and trace_ids is None and trace_batches is None:
+        raise ValueError("latency preference requires --trace or --trace-bags")
     if prefer == "latency":
-        best = min(pool, key=lambda c: (c["trace_blocks_touched"], c["bytes"]))
+        metric = "batch_p95_blocks" if trace_batches is not None else "trace_blocks_touched"
+        best = min(pool, key=lambda c: (c[metric], c["bytes"]))
     else:
         best = min(pool, key=lambda c: c["bytes"])
     if prefer == "latency":
-        reason = ("The query trace touches %d physical blocks in the selected layout. "
-                  "This is a workload estimate for uncompressed copy-only layouts; "
-                  "validate p50/p95 latency on the target runtime." % best["trace_blocks_touched"])
+        if trace_batches is not None:
+            reason = ("The selected layout has a batch p95 of %.1f physical blocks. "
+                      "This is a workload estimate for uncompressed copy-only layouts; "
+                      "validate p50/p95 latency on the target runtime." % best["batch_p95_blocks"])
+        else:
+            reason = ("The query trace touches %d physical blocks in the selected layout. "
+                      "This is a workload estimate for uncompressed copy-only layouts; "
+                      "validate p50/p95 latency on the target runtime." % best["trace_blocks_touched"])
     elif best["layout"] == "raw":
         reason = ("Few duplicate rows: deduplication would not pay for its row map. "
                   "Keep the table uncompressed (or serve the float file with mmap).")
@@ -258,5 +313,6 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
             "duplicates": _duplicate_groups(representatives),
             "candidates": candidates, "recommended": best["layout"], "reason": reason,
             "trace": str(trace) if trace is not None else None,
+            "trace_bags": str(trace_bags) if trace_bags is not None else None,
             "note": "Unique rows are counted with a 64-bit row hash; pack verifies every row. "
                     "Trace metrics estimate physical blocks before packing."}

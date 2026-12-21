@@ -206,6 +206,28 @@ class EngineTest(unittest.TestCase):
         self.assertEqual(unique, 2)
         self.assertEqual(representatives.tolist(), [0, 1, 0])
 
+    def test_batch_trace_preserves_query_boundaries_and_optimizes_p95_blocks(self):
+        try:import numpy as np
+        except ImportError:self.skipTest('optional numpy dependency')
+        from ngram_store.plan import plan_layout
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root = Path(tmp)
+            first = np.arange(256 * 2, dtype='<f4').reshape(256, 2)
+            source = root / 'batch.f32'; np.concatenate([first, first]).tofile(source)
+            trace = root / 'batches.json'
+            trace.write_text(json.dumps([[0, 256, 1], [2, 258], [3, 259]]))
+            report = plan_layout(source, 2, prefer='latency', trace_bags=trace)
+            self.assertEqual(report['recommended'], 'dedup')
+            raw = next(c for c in report['candidates'] if c['layout'] == 'raw')
+            dedup = next(c for c in report['candidates'] if c['layout'] == 'dedup')
+            self.assertEqual(raw['batch_queries'], 3)
+            self.assertEqual(raw['batch_p50_blocks'], 2.0)
+            self.assertEqual(raw['batch_p95_blocks'], 2.0)
+            self.assertEqual(dedup['batch_p95_blocks'], 1.0)
+            self.assertIn('batch p95', report['reason'])
+            with self.assertRaises(ValueError):
+                plan_layout(source, 2, trace=root / 'missing.ids', trace_bags=trace)
+
     def test_packed_engine_store_opens_existing_torch_adapter(self):
         try:import torch
         except ImportError:self.skipTest('optional torch dependency')

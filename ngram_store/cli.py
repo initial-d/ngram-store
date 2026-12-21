@@ -154,6 +154,7 @@ def main(argv=None):
     plan.add_argument('--prefer',choices=('speed','size','latency'),default='speed',
         help='speed: smallest copy-only layout; size: include compressed layouts; latency: use --trace and minimize touched blocks.')
     plan.add_argument('--trace',type=Path,help='Whitespace-separated original row IDs from a representative query trace.')
+    plan.add_argument('--trace-bags',type=Path,help='JSON list of query batches, preserving batch boundaries for p50/p95 block estimates.')
     plan.add_argument('--max-block-bytes',type=int,help='Cap decoded block bytes for the trace model and generated pack command.')
     plan.add_argument('--codec',choices=('zstd','zlib'),default='zstd')
     plan.add_argument('--sample-blocks',type=int,default=64)
@@ -218,7 +219,7 @@ def main(argv=None):
         elif args.command=='plan':
             from .plan import plan_layout
             result=plan_layout(args.input,args.dim,output=args.output,prefer=args.prefer,
-                codec=args.codec,sample_blocks=args.sample_blocks,trace=args.trace,
+                codec=args.codec,sample_blocks=args.sample_blocks,trace=args.trace,trace_bags=args.trace_bags,
                 max_block_bytes=args.max_block_bytes)
         elif args.command=='demo-bags':
             module=import_module('meft_memory._runtime.demo_certified_store')
