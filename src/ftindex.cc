@@ -223,12 +223,13 @@ int getWordVectorCnt(FTIndex* fti, const std::string& word, real* o_vec)
     
 	if (dastrie_search_exact_match(fti->words2id, word.c_str(), &id) == 0)
 	{
-		memcpy(o_vec, fti->data + fti->dim * id, fti->dim * sizeof(*o_vec));
 		if(word.find("p#") == 0) {
+			memcpy(o_vec, fti->data + fti->dim * id, fti->dim * sizeof(*o_vec));
 			return 1;
 		}
+		cur = fti->data + (size_t)fti->dim * id;
 		for(int k = 0; k < fti->dim; k++) {
-			o_vec[k] *= (ids.size() + 1);
+			o_vec[k] += cur[k];
 		}
 		return ids.size() + 1;
 	}
@@ -259,7 +260,8 @@ void getSentenceVector(FTIndex* fti, const std::string& sentence, real* o_vec)
 	istringstream iss(sentence);
 	string word;
 	int32_t count = 0, i = 0;
-	real norm = 0, vec[128] = {0};
+	real norm = 0;
+	vector<real> vec(fti->dim, 0);
 	//real norm = 0, *vec = NULL;
 
 
@@ -267,8 +269,8 @@ void getSentenceVector(FTIndex* fti, const std::string& sentence, real* o_vec)
 	//if (!(vec = (real*)pub_calloc(fti->dim, sizeof(*vec)))) return;
 	while (iss >> word)
 	{
-		getWordVector(fti, word, vec);
-		norm = get_vector_norm(vec, fti->dim);
+		getWordVector(fti, word, vec.data());
+		norm = get_vector_norm(vec.data(), fti->dim);
 		//norm = 1;
 		if (norm <= 0) continue;
 		for (i = 0; i < fti->dim; ++ i)
@@ -292,7 +294,8 @@ void getSentenceVector(FTIndex* fti, const std::string& sentence, real* o_vec, f
 	istringstream iss(sentence);
 	string word;
 	int32_t count = 0, i = 0;
-	real norm = 0, vec[128] = {0};
+	real norm = 0;
+	vector<real> vec(fti->dim, 0);
 	//real norm = 0, *vec = NULL;
 
 	memset(o_vec, 0, fti->dim * sizeof(*o_vec));
@@ -301,9 +304,9 @@ void getSentenceVector(FTIndex* fti, const std::string& sentence, real* o_vec, f
 	{
 		bool flag = false;
 		if(word.find("p#") == 0) {flag = true;}
-		getWordVector(fti, word, vec);
+		getWordVector(fti, word, vec.data());
 
-		norm = get_vector_norm(vec, fti->dim);
+		norm = get_vector_norm(vec.data(), fti->dim);
 		//norm = 1;
 		if (norm <= 0) continue;
 		for (i = 0; i < fti->dim; ++ i)
@@ -333,7 +336,8 @@ void getPosBiasVector(FTIndex* fti, const std::string& sentence, real* o_vec, fl
 	istringstream iss(sentence);
 	string word;
 	int32_t count = 0, i = 0;
-	real norm = 0, vec[128] = {0};
+	real norm = 0;
+	vector<real> vec(fti->dim, 0);
 	//real norm = 0, *vec = NULL;
 
 	memset(o_vec, 0, fti->dim * sizeof(*o_vec));
@@ -343,7 +347,7 @@ void getPosBiasVector(FTIndex* fti, const std::string& sentence, real* o_vec, fl
 	{
 		bool flag = false;
 		if(word.find("p#") == 0) {flag = true;}
-		int n_size = getWordVectorCnt(fti, word, vec);
+		int n_size = getWordVectorCnt(fti, word, vec.data());
 		cnt += n_size;
 
 		//norm = get_vector_norm(vec, fti->dim);
