@@ -13,7 +13,11 @@ void		ftindex_delete_unsafe(FTIndex* fti);
 int32_t		getWordId(FTIndex* fti, const std::string& word);
 int32_t		getNgramId(FTIndex* fti, const std::string& word);
 void		getWordVector(FTIndex* fti, const std::string& word, real* o_vec);
+int		getWordVectorsBatch(FTIndex* fti, const std::vector<std::string>& words,
+					real* o_vecs, int32_t workers);
 int		getWordVectorCnt(FTIndex* fti, const std::string& word, real* o_vec);
+real		dotProduct(const real* lhs, const real* rhs, int32_t dim);
+real		cosineSimilarity(const real* lhs, const real* rhs, int32_t dim);
 void		getNgramVector(FTIndex* fti, const std::string& word, real* o_vec);
 void		getSentenceVector(FTIndex* fti, const std::string& sentence, real* o_vec);
 void		getSentenceVector(FTIndex* fti, const std::string& sentence, real* o_vec, float weight);

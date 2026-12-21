@@ -15,7 +15,10 @@
 #include <iostream>
 #include <sstream>
 #include <string>
+#include <thread>
 #include <vector>
+#include <algorithm>
+#include <cmath>
 #include "ftindex.h"
 
 using namespace std;
@@ -199,6 +202,53 @@ void getWordVector(FTIndex* fti, const std::string& word, real* o_vec)
 	{
 		for (i = 0; i < fti->dim; ++ i) o_vec[i] /= ids.size();
 	}
+}
+
+int getWordVectorsBatch(FTIndex* fti, const std::vector<std::string>& words,
+					real* o_vecs, int32_t workers)
+{
+	if (!fti || !o_vecs || words.empty() || fti->dim <= 0) return 0;
+	const int32_t count = static_cast<int32_t>(words.size());
+	workers = std::max<int32_t>(1, std::min<int32_t>(workers, count));
+	const int32_t chunk = (count + workers - 1) / workers;
+	std::vector<std::thread> threads;
+	threads.reserve(workers);
+	for (int32_t worker = 0; worker < workers; ++worker) {
+		const int32_t begin = worker * chunk;
+		const int32_t end = std::min<int32_t>(count, begin + chunk);
+		if (begin >= end) break;
+		threads.emplace_back([&words, o_vecs, fti, begin, end]() {
+			for (int32_t i = begin; i < end; ++i) {
+				getWordVector(fti, words[i], o_vecs +
+					static_cast<size_t>(i) * fti->dim);
+			}
+		});
+	}
+	for (std::thread& thread : threads) thread.join();
+	return count;
+}
+
+real dotProduct(const real* lhs, const real* rhs, int32_t dim)
+{
+	if (!lhs || !rhs || dim <= 0) return 0;
+	real result = 0;
+	for (int32_t i = 0; i < dim; ++i) result += lhs[i] * rhs[i];
+	return result;
+}
+
+real cosineSimilarity(const real* lhs, const real* rhs, int32_t dim)
+{
+	if (!lhs || !rhs || dim <= 0) return 0;
+	real lhs_norm = 0;
+	real rhs_norm = 0;
+	real product = 0;
+	for (int32_t i = 0; i < dim; ++i) {
+		product += lhs[i] * rhs[i];
+		lhs_norm += lhs[i] * lhs[i];
+		rhs_norm += rhs[i] * rhs[i];
+	}
+	if (lhs_norm <= 0 || rhs_norm <= 0) return 0;
+	return product / (std::sqrt(lhs_norm) * std::sqrt(rhs_norm));
 }
 
 int getWordVectorCnt(FTIndex* fti, const std::string& word, real* o_vec)
