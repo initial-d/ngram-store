@@ -151,8 +151,9 @@ def main(argv=None):
     plan=commands.add_parser('plan',help='Count duplicate rows and recommend a native layout with a pack command.')
     plan.add_argument('--input',type=Path,required=True); plan.add_argument('--dim',type=int,required=True)
     plan.add_argument('--output',type=Path,default='OUTPUT',help='Store directory to use in the generated pack command.')
-    plan.add_argument('--prefer',choices=('speed','size'),default='speed',
-        help='speed (default): only layouts whose lookups copy rows; size: also estimate compressed layouts.')
+    plan.add_argument('--prefer',choices=('speed','size','latency'),default='speed',
+        help='speed: smallest copy-only layout; size: include compressed layouts; latency: use --trace and minimize touched blocks.')
+    plan.add_argument('--trace',type=Path,help='Whitespace-separated original row IDs from a representative query trace.')
     plan.add_argument('--codec',choices=('zstd','zlib'),default='zstd')
     plan.add_argument('--sample-blocks',type=int,default=64)
     demo_bags=commands.add_parser('demo-bags',help='Train an offline NumPy example and verify native certified queries.')
@@ -216,7 +217,7 @@ def main(argv=None):
         elif args.command=='plan':
             from .plan import plan_layout
             result=plan_layout(args.input,args.dim,output=args.output,prefer=args.prefer,
-                codec=args.codec,sample_blocks=args.sample_blocks)
+                codec=args.codec,sample_blocks=args.sample_blocks,trace=args.trace)
         elif args.command=='demo-bags':
             module=import_module('meft_memory._runtime.demo_certified_store')
             result=module.demo(args.output,native_library=args.native_library)

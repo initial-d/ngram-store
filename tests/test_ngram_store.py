@@ -160,6 +160,31 @@ class EngineTest(unittest.TestCase):
             with ngram_store.NativeRows(output / 'table.men', self.library) as table:
                 self.assertEqual(table.rows([15, 0, 15]), last + first + last)
 
+    def test_workload_aware_plan_prefers_layout_with_fewer_physical_blocks(self):
+        try:import numpy as np
+        except ImportError:self.skipTest('optional numpy dependency')
+        from ngram_store.plan import plan_layout
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root = Path(tmp)
+            first = np.arange(256 * 2, dtype='<f4').reshape(256, 2)
+            source = root / 'trace.f32'; np.concatenate([first, first]).tofile(source)
+            trace = root / 'trace.ids'; trace.write_text('0 256 1 257\n')
+            report = plan_layout(source, 2, prefer='latency', trace=trace)
+            self.assertEqual(report['recommended'], 'dedup')
+            raw = next(c for c in report['candidates'] if c['layout'] == 'raw')
+            dedup = next(c for c in report['candidates'] if c['layout'] == 'dedup')
+            self.assertEqual(raw['trace_queries'], 4)
+            self.assertEqual(raw['trace_unique_rows'], 4)
+            self.assertEqual(raw['trace_blocks_touched'], 2)
+            self.assertEqual(dedup['trace_physical_rows'], 2)
+            self.assertEqual(dedup['trace_blocks_touched'], 1)
+            self.assertIn('physical blocks', report['reason'])
+            with self.assertRaises(ValueError):
+                plan_layout(source, 2, prefer='latency')
+            bad = root / 'bad.ids'; bad.write_text('not-an-id')
+            with self.assertRaises(ValueError):
+                plan_layout(source, 2, trace=bad)
+
     def test_packed_engine_store_opens_existing_torch_adapter(self):
         try:import torch
         except ImportError:self.skipTest('optional torch dependency')

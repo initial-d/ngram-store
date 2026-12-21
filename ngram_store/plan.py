@@ -101,11 +101,43 @@ def _compression_ratio(table, hashes, row_bytes, codec, sample_blocks, distinct,
     return stored / raw if raw else 1.0
 
 
+def _read_trace(trace, rows):
+    """Read original row IDs from a whitespace-separated query trace."""
+    if trace is None:
+        return None
+    values = []
+    for token in Path(trace).read_text().split():
+        try:
+            value = int(token)
+        except ValueError as exc:
+            raise ValueError("query trace must contain integer row IDs") from exc
+        if value < 0 or value >= rows:
+            raise ValueError("query trace contains an out-of-range row ID")
+        values.append(value)
+    if not values:
+        raise ValueError("query trace must contain at least one row ID")
+    return values
+
+
+def _trace_metrics(trace_ids, representatives, block_rows=UNCOMPRESSED_BLOCK_ROWS):
+    """Estimate row and block reuse for a layout under one query trace."""
+    original = set(trace_ids)
+    physical = {int(representatives[row]) for row in trace_ids}
+    blocks = {row // block_rows for row in physical}
+    return {
+        "trace_queries": len(trace_ids),
+        "trace_unique_rows": len(original),
+        "trace_physical_rows": len(physical),
+        "trace_blocks_touched": len(blocks),
+        "trace_rows_per_block": round(len(physical) / len(blocks), 6) if blocks else 0.0,
+    }
+
+
 def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec="zstd",
-                sample_blocks=64, chunk_rows=1 << 18, seed=0):
+                sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None):
     """Return size estimates for candidate layouts and a recommendation."""
-    if prefer not in ("speed", "size"):
-        raise ValueError("prefer must be speed or size")
+    if prefer not in ("speed", "size", "latency"):
+        raise ValueError("prefer must be speed, size or latency")
     if type(dim) is not int or dim <= 0:
         raise ValueError("dim must be a positive integer")
     source = Path(source)
@@ -116,6 +148,14 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
     import numpy as np
     table, hashes = _row_hashes(source, row_bytes, chunk_rows)
     unique = int(np.unique(hashes).size)
+    trace_ids = _read_trace(trace, rows)
+    representatives = None
+    if trace_ids is not None:
+        representatives = np.empty(rows, dtype=np.int64)
+        by_hash = {}
+        for row, value in enumerate(hashes.tolist()):
+            representative = by_hash.setdefault(value, len(by_hash))
+            representatives[row] = representative
     raw_bytes = rows * row_bytes
     block_bytes = UNCOMPRESSED_BLOCK_ROWS * row_bytes
     base = ["ngram-store", "pack", f"--input={source}", "--dim", str(dim),
@@ -126,6 +166,11 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
         {"layout": "dedup", "lookup": "copy", "bytes": _uncompressed_bytes(rows, unique, row_bytes, True),
          "command": shlex.join([*base, "--deduplicate"])},
     ]
+    if trace_ids is not None:
+        for candidate, mapping in ((candidates[0], np.arange(rows, dtype=np.int64)),
+                                   (candidates[1], representatives)):
+            candidate.update(_trace_metrics(trace_ids, mapping))
+            candidate["trace_layout"] = "original" if candidate["layout"] == "raw" else "deduplicated"
     if prefer == "size":
         try:
             generic = _compression_ratio(table, hashes, row_bytes, codec, sample_blocks, False, seed)
@@ -145,9 +190,29 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
         ]
     for c in candidates:
         c["saving_vs_source"] = round(1 - c["bytes"] / raw_bytes, 6)
-    pool = candidates if prefer == "size" else [c for c in candidates if c["lookup"] == "copy"]
-    best = min(pool, key=lambda c: c["bytes"])
-    if best["layout"] == "raw":
+    if trace_ids is not None and prefer == "size":
+        for candidate in candidates[-2:]:
+            candidate.update(_trace_metrics(
+                trace_ids,
+                representatives if candidate["layout"].startswith("dedup+") else np.arange(rows, dtype=np.int64)))
+            candidate["trace_layout"] = "deduplicated" if candidate["layout"].startswith("dedup+") else "original"
+    if prefer == "size":
+        pool = candidates
+    elif prefer == "latency" and trace_ids is not None:
+        pool = [c for c in candidates if c["lookup"] == "copy"]
+    else:
+        pool = [c for c in candidates if c["lookup"] == "copy"]
+    if prefer == "latency" and trace_ids is None:
+        raise ValueError("latency preference requires a query trace")
+    if prefer == "latency":
+        best = min(pool, key=lambda c: (c["trace_blocks_touched"], c["bytes"]))
+    else:
+        best = min(pool, key=lambda c: c["bytes"])
+    if prefer == "latency":
+        reason = ("The query trace touches %d physical blocks in the selected layout. "
+                  "This is a workload estimate for uncompressed copy-only layouts; "
+                  "validate p50/p95 latency on the target runtime." % best["trace_blocks_touched"])
+    elif best["layout"] == "raw":
         reason = ("Few duplicate rows: deduplication would not pay for its row map. "
                   "Keep the table uncompressed (or serve the float file with mmap).")
     elif best["layout"] == "dedup":
@@ -160,4 +225,6 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
             "duplicate_fraction": round(1 - unique / rows, 6), "prefer": prefer,
             "duplicates": _duplicate_groups(hashes),
             "candidates": candidates, "recommended": best["layout"], "reason": reason,
-            "note": "Unique rows are counted with a 64-bit row hash; pack verifies every row."}
+            "trace": str(trace) if trace is not None else None,
+            "note": "Unique rows are counted with a 64-bit row hash; pack verifies every row. "
+                    "Trace metrics estimate physical blocks before packing."}
