@@ -179,11 +179,32 @@ class EngineTest(unittest.TestCase):
             self.assertEqual(dedup['trace_physical_rows'], 2)
             self.assertEqual(dedup['trace_blocks_touched'], 1)
             self.assertIn('physical blocks', report['reason'])
+            raw_store = root / 'raw.native'
+            dedup_store = root / 'dedup.native'
+            pack_store(source, raw_store, 2, native_library=self.library,
+                       deduplicate=False, compress=False)
+            pack_store(source, dedup_store, 2, native_library=self.library,
+                       deduplicate=True, compress=False)
+            with ngram_store.NativeRows(raw_store / 'table.men', self.library) as table:
+                table.rows([0, 256, 1, 257])
+                self.assertEqual(table.last_block_reads, raw['trace_blocks_touched'])
+            with ngram_store.NativeRows(dedup_store / 'table.men', self.library) as table:
+                table.rows([0, 256, 1, 257])
+                self.assertEqual(table.last_block_reads, dedup['trace_blocks_touched'])
             with self.assertRaises(ValueError):
                 plan_layout(source, 2, prefer='latency')
             bad = root / 'bad.ids'; bad.write_text('not-an-id')
             with self.assertRaises(ValueError):
                 plan_layout(source, 2, trace=bad)
+
+    def test_plan_resolves_hash_collisions_before_counting_rows(self):
+        try:import numpy as np
+        except ImportError:self.skipTest('optional numpy dependency')
+        from ngram_store.plan import _exact_representatives
+        table = np.asarray([[1, 2], [3, 4], [1, 2]], dtype='<u1')
+        representatives, unique = _exact_representatives(table, np.asarray([7, 7, 7], dtype='u8'))
+        self.assertEqual(unique, 2)
+        self.assertEqual(representatives.tolist(), [0, 1, 0])
 
     def test_packed_engine_store_opens_existing_torch_adapter(self):
         try:import torch

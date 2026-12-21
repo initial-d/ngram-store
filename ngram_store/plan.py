@@ -133,6 +133,39 @@ def _trace_metrics(trace_ids, representatives, block_rows=UNCOMPRESSED_BLOCK_ROW
     }
 
 
+def _exact_representatives(table, hashes):
+    """Assign first-occurrence physical IDs while resolving hash collisions."""
+    import numpy as np
+    representatives = np.empty(len(hashes), dtype=np.int64)
+    by_hash = {}
+    unique = 0
+    for row, value in enumerate(hashes.tolist()):
+        entry = by_hash.get(value)
+        if entry is None:
+            by_hash[value] = (row, unique)
+            representatives[row] = unique
+            unique += 1
+            continue
+        if isinstance(entry, tuple):
+            candidates = [entry]
+        else:
+            candidates = entry
+        match = None
+        for representative_row, physical in candidates:
+            if np.array_equal(table[row], table[representative_row]):
+                match = physical
+                break
+        if match is None:
+            match = unique
+            unique += 1
+            if isinstance(entry, tuple):
+                by_hash[value] = [entry, (row, match)]
+            else:
+                entry.append((row, match))
+        representatives[row] = match
+    return representatives, unique
+
+
 def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec="zstd",
                 sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None):
     """Return size estimates for candidate layouts and a recommendation."""
@@ -147,15 +180,8 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
         raise ValueError("input must contain nonempty complete rows of dim values")
     import numpy as np
     table, hashes = _row_hashes(source, row_bytes, chunk_rows)
-    unique = int(np.unique(hashes).size)
+    representatives, unique = _exact_representatives(table, hashes)
     trace_ids = _read_trace(trace, rows)
-    representatives = None
-    if trace_ids is not None:
-        representatives = np.empty(rows, dtype=np.int64)
-        by_hash = {}
-        for row, value in enumerate(hashes.tolist()):
-            representative = by_hash.setdefault(value, len(by_hash))
-            representatives[row] = representative
     raw_bytes = rows * row_bytes
     block_bytes = UNCOMPRESSED_BLOCK_ROWS * row_bytes
     base = ["ngram-store", "pack", f"--input={source}", "--dim", str(dim),
