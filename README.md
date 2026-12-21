@@ -14,6 +14,15 @@ The project builds on [Memory-Efficient FastText](https://arxiv.org/abs/2506.012
 Training, ID generation, and the choice of aggregation stay with the model.
 [Research questions and experiment archive](evidence/README.md)
 
+## Research identity
+
+The arXiv paper keeps its original title and is the historical source of the
+exact-identity-then-compact idea. NGramStore is the continuing systems artifact
+that generalizes that idea from FastText to frozen learned n-gram memory,
+embedding bags, and LLM memory tables. Cite the paper for the original method,
+and cite the software commit and its evidence report for implementation and
+measured systems results.
+
 ## Components
 
 | Layer | What it does |

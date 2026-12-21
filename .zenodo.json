@@ -26,6 +26,12 @@
   ],
   "related_identifiers": [
     {
+      "identifier": "10.48550/arXiv.2506.01254",
+      "relation": "isDerivedFrom",
+      "scheme": "doi",
+      "resource_type": "publication-preprint"
+    },
+    {
       "identifier": "https://arxiv.org/abs/2506.01254",
       "relation": "isDerivedFrom",
       "scheme": "url",

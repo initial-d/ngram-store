@@ -4,6 +4,10 @@
 
 NGramStore 是 [Memory-Efficient FastText](https://arxiv.org/abs/2506.01254)（me_fasttext）的后续项目，为训练后冻结的 n-gram 向量表提供紧凑存储和批量查询。FastText 的字符子词向量和 Engram 类模型的 token n-gram 记忆都可以用同一个存储引擎。模型继续负责训练、寻址和向量聚合。
 
+论文继续保留原始标题，作为 exact-identity-then-compact 思路的历史来源。
+NGramStore 是后续系统实现，将这一思路扩展到 FastText、embedding bag 和 LLM memory
+表。论文引用原始方法，软件引用具体 commit 和对应证据报告。
+
 ## 快速试用
 
 使用 Python 3.10+，可直接安装 v0.6.0 的 Linux x86-64 或 macOS 26+ ARM64 wheel，再运行三行向量校验。命令包含下载、创建虚拟环境和运行校验。[安装与试跑命令](README.md#quick-start) · [安装包与校验清单](https://github.com/initial-d/ngram-store/releases/tag/v0.6.0)
