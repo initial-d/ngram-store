@@ -4,6 +4,11 @@
 #include <fcntl.h>
 #include <unistd.h>
 #include <sys/mman.h>
+
+#ifndef MAP_POPULATE
+#define MAP_POPULATE 0
+#endif
+
 #include "pub/pub.h"
 #include "trie/trie.h"
 #include "fasttext.h"

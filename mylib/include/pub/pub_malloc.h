@@ -2,7 +2,11 @@
 #define PUB_MALLOC_H_
 
 #include <stdio.h>
+#include <stdlib.h>
+
+#if defined(__linux__) || defined(__GLIBC__)
 #include <malloc.h>
+#endif
 
 #ifndef _WIN32
 #include <alloca.h>
