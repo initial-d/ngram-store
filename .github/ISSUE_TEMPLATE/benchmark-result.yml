@@ -1,0 +1,183 @@
+name: Benchmark result
+description: Share a reproducible NGramStore benchmark, replication, or negative result
+title: "[Benchmark] "
+labels:
+  - benchmark
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for sharing a benchmark or replication. Please include enough
+        context for other users to compare results fairly.
+
+        Do not include private corpora, access tokens, internal hostnames, or
+        proprietary logs. Summaries and aggregate metrics are enough.
+  - type: dropdown
+    id: report_type
+    attributes:
+      label: Report type
+      description: What kind of evidence are you sharing?
+      options:
+        - First public corpus benchmark
+        - Reproduction of paper-style memory/load-time result
+        - New corpus or new language benchmark
+        - Serving latency or mmap deployment report
+        - Compact inference or cold-start report
+        - Retrieval, ranking, or classification downstream result
+        - Negative result or limitation report
+        - Other comparison
+    validations:
+      required: true
+  - type: textarea
+    id: claim
+    attributes:
+      label: Claim or question tested
+      description: State the specific claim, comparison, or deployment question this run evaluates.
+      placeholder: |
+        Example: Does trie-backed exact n-gram identity plus compact export
+        reduce memory for an OOV-heavy retrieval corpus without hurting recall?
+
+        For a first public-corpus benchmark, state the corpus, the query slice,
+        and whether the report includes both serving metrics and a task or
+        retrieval metric.
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: Git commit
+      description: The NGramStore commit used for the run.
+      placeholder: "abcdef1"
+    validations:
+      required: true
+  - type: textarea
+    id: corpus
+    attributes:
+      label: Corpus manifest
+      description: Language, document count, token count, split, preprocessing notes, and whether the corpus is public.
+      placeholder: |
+        language:
+        documents:
+        tokens:
+        train_split:
+        eval_split:
+        preprocessing:
+        public_or_private:
+    validations:
+      required: true
+  - type: textarea
+    id: model_config
+    attributes:
+      label: Model and compression settings
+      description: Training mode, vector dimension, n-gram range, vocabulary cutoff, thread count, and export/compression settings.
+      placeholder: |
+        mode:
+        dim:
+        minn:
+        maxn:
+        min_count:
+        epoch:
+        thread:
+        compact_index:
+        compression_threshold:
+    validations:
+      required: true
+  - type: textarea
+    id: baselines
+    attributes:
+      label: Baselines and controls
+      description: List the compared methods and explain any omitted baseline.
+      placeholder: |
+        - Original FastText:
+        - Hash-free uncompressed:
+        - Quantized FastText:
+        - Other:
+        omitted_baselines:
+    validations:
+      required: true
+  - type: textarea
+    id: hardware
+    attributes:
+      label: Hardware and OS
+      description: CPU, memory, storage, OS, compiler, and filesystem if relevant.
+      placeholder: |
+        cpu:
+        memory_gb:
+        storage:
+        os:
+        compiler:
+    validations:
+      required: true
+  - type: textarea
+    id: commands
+    attributes:
+      label: Commands
+      description: Build, train, export, and serving commands.
+      render: bash
+    validations:
+      required: true
+  - type: textarea
+    id: results
+    attributes:
+      label: Results
+      description: Memory, load time, storage, query latency, OOV coverage, and quality metrics.
+      placeholder: |
+        | Method | Memory | Load time | Storage | Query p50 | Query p95 | OOV coverage | Quality |
+        | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+        | Original FastText | | | | | | | |
+        | NGramStore | | | | | | | |
+    validations:
+      required: true
+  - type: textarea
+    id: bench_ftindex_output
+    attributes:
+      label: bench_ftindex output
+      description: If you used bench_ftindex, paste the Markdown table it prints. Redact only local paths or private names.
+      placeholder: |
+        | metric | value |
+        | --- | ---: |
+        | cold_mmap_load_ms | |
+        | mmap_bytes | |
+        | dim | |
+        | nwords | |
+        | nngrams | |
+        | queries | |
+        | total_tokens | |
+        | oov_tokens | |
+        | oov_rate | |
+        | oov_subword_coverage | |
+        | query_mean_us | |
+        | query_p50_us | |
+        | query_p95_us | |
+  - type: textarea
+    id: artifacts
+    attributes:
+      label: Reproducibility artifacts
+      description: Link public scripts, manifests, logs, or derived artifacts when available. Redact private paths or credentials.
+      placeholder: |
+        scripts:
+        logs:
+        model_or_index_artifacts:
+        notes_on_redactions:
+  - type: textarea
+    id: citation_fit
+    attributes:
+      label: Citation or reuse fit
+      description: If this result supports a paper, report, deployment note, or comparison table, describe how NGramStore is used.
+      placeholder: |
+        Example: used as a compact lexical embedding layer before dense reranking;
+        compared against hash-bucketed FastText for memory and OOV recall.
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes
+      description: Anything surprising, missing, hard to reproduce, or unfavorable to NGramStore.
+  - type: checkboxes
+    id: disclosure
+    attributes:
+      label: Disclosure
+      options:
+        - label: I have not included secrets, credentials, private corpora, or proprietary logs.
+          required: true
+        - label: I am comfortable with this report being referenced as public reproducibility evidence.
+          required: false

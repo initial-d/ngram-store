@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ngram-store"
+version = "0.6.0"
+description = "Storage for frozen n-gram embeddings with lossless deduplication, original-ID lookups, and batched pooling"
+keywords = ["ngram", "embeddings", "fasttext", "engram", "deduplication", "mmap"]
+requires-python = ">=3.10"
+license = {text = "MIT"}
+
+[project.urls]
+Repository = "https://github.com/initial-d/ngram-store"
+Documentation = "https://github.com/initial-d/ngram-store#quick-start"
+Issues = "https://github.com/initial-d/ngram-store/issues"
+Releases = "https://github.com/initial-d/ngram-store/releases"
+Benchmarks = "https://github.com/initial-d/ngram-store/tree/main/evidence"
+
+[project.optional-dependencies]
+incidence = ["numpy"]
+torch = ["torch", "numpy"]
+faiss-benchmark = ["torch", "numpy", "faiss-cpu>=1.8,<2"]
+tinyengram = ["torch", "numpy", "sympy", "loguru", "transformers==4.57.3", "tokenizers==0.22.2", "safetensors==0.7.0"]
+counterfact-research = ["torch", "numpy", "sympy", "loguru", "transformers==5.3.0", "safetensors>=0.7"]
+
+[project.scripts]
+ngram-store = "ngram_store.cli:main"
+meft-fasttext-export = "meft_memory._runtime.fasttext_native_bundle:main"
+meft-tiny-export = "meft_memory._runtime.tinyengram_checkpoint:main"
+meft-tiny-verify = "meft_memory._runtime.verify_tinyengram_checkpoint:main"
+meft-tiny-verify-device = "meft_memory._runtime.verify_tinyengram_device:main"
+meft-tiny-train-reference = "meft_memory._runtime.train_tinyengram_reference:main"
+
+[tool.setuptools]
+packages = ["ngram_store", "meft_memory", "meft_memory._runtime"]
+package-dir = {"meft_memory._runtime" = "tools"}
+
+[tool.setuptools.package-data]
+"meft_memory._runtime" = ["certified_sample.txt"]

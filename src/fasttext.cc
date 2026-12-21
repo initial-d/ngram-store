@@ -8,6 +8,7 @@
  */
 
 #include "fasttext.h"
+#include "legacy_merge.h"
 #include "pub/pub.h"
 
 #include <math.h>
@@ -23,6 +24,9 @@
 #include <algorithm>
 #include <stdexcept>
 #include <numeric>
+#ifdef MEFT_NATIVE_FASTTEXT
+#include <sys/stat.h>
+#endif
 
 
 namespace fasttext {
@@ -34,11 +38,20 @@ constexpr int32_t FASTTEXT_FILEFORMAT_MAGIC_INT32 = 793712314;
 FastText::FastText() : quant_(false) {}
 
 void FastText::addInputVector(Vector& vec, int32_t ind) const {
+  if (input_backend_) {
+    input_backend_->addRows(vec, std::vector<int32_t>{ind});
+    return;
+  }
   if (quant_) {
     vec.addRow(*qinput_, ind);
   } else {
     vec.addRow(*input_, ind);
   }
+}
+
+void FastText::addInputVectors(Vector& vec, const std::vector<int32_t>& ids) const {
+  if (input_backend_) input_backend_->addRows(vec, ids);
+  else for (int32_t id : ids) addInputVector(vec, id);
 }
 
 std::shared_ptr<const Dictionary> FastText::getDictionary() const {
@@ -50,6 +63,7 @@ const Args FastText::getArgs() const {
 }
 
 std::shared_ptr<const Matrix> FastText::getInputMatrix() const {
+  if (input_backend_) throw std::runtime_error("native input is not a resident Matrix");
   return input_;
 }
 
@@ -62,8 +76,7 @@ int32_t FastText::getWordId(const std::string& word) const {
 }
 
 int32_t FastText::getSubwordId(const std::string& word) const {
-  int32_t h = dict_->hash(word) % args_->bucket;
-  return dict_->nwords() + h;
+  return dict_->getNgramId(word);
 }
 
 void FastText::getVectorNorm(Vector& vec, const std::string& word) {
@@ -100,11 +113,14 @@ void FastText::sentenceVectors(const std::string& sentence, std::string& res) {
 	int32_t count = 0;
 	while(iss >> word) {
 		getWordVector(vec, word);
-		vec.mul(1.0 / vec.norm());
-		svec.addVector(vec);
-		count++;
+		real norm = vec.norm();
+		if (norm > 0) {
+			vec.mul(1.0 / norm);
+			svec.addVector(vec);
+			count++;
+		}
 	}
-	svec.mul(1.0 / count);
+	if (count > 0) svec.mul(1.0 / count);
 	std::ostringstream oss;
 	oss << svec;
 	res = oss.str();
@@ -118,7 +134,7 @@ void FastText::ngramVectors(std::string word, std::vector<std::string>& sub_vec)
 	for (int32_t i = 0; i < ngrams.size(); i++) {
 		vec.zero();
 		if (ngrams[i] >= 0) {
-			vec.addRow(*input_, ngrams[i]);
+			addInputVector(vec, ngrams[i]);
 		}
 		std::ostringstream oss;
 		oss << vec;
@@ -143,7 +159,7 @@ void FastText::ngramVectors(std::string word, std::string& res, std::string& sub
 	    }
 	}
 	if(ngrams.size() > 0 && max_pos < ngrams.size() && ngrams[max_pos] >= 0) {
-		vec.addRow(*input_, ngrams[max_pos]);
+		addInputVector(vec, ngrams[max_pos]);
 		sub = substrings[max_pos];
 		std::ostringstream oss;
 		oss << vec;
@@ -179,9 +195,7 @@ void FastText::getWordVector(Vector& vec, const std::string& word) const {
   end = pub_time_clock();
   std::cout << "getsubwords time: " << end - start << std::endl;*/
   vec.zero();
-  for (int i = 0; i < ngrams.size(); i ++) {
-    addInputVector(vec, ngrams[i]);
-  }
+  addInputVectors(vec, ngrams);
   if (ngrams.size() > 0) {
     vec.mul(1.0 / ngrams.size());
   }
@@ -199,9 +213,7 @@ void FastText::getInputVector(Vector& vec, const std::string& word) const {
   }
   else {
     vec.zero();
-    for (int i = 0; i < ngrams.size(); i ++) {
-      addInputVector(vec, ngrams[i]);
-    }
+    addInputVectors(vec, ngrams);
     if (ngrams.size() > 0) {
       vec.mul(1.0 / ngrams.size());
     }
@@ -215,9 +227,8 @@ void FastText::getVector(Vector& vec, const std::string& word) const {
 void FastText::getSubwordVector(Vector& vec, const std::string& subword)
     const {
   vec.zero();
-  int32_t h = dict_->hash(subword) % args_->bucket;
-  h = h + dict_->nwords();
-  addInputVector(vec, h);
+  int32_t id = getSubwordId(subword);
+  if (id >= 0) addInputVector(vec, id);
 }
 
 void FastText::saveVectors() {
@@ -275,79 +286,6 @@ void FastText::saveOutput() {
   ofs.close();
 }
 
-struct U {
-    string pq;
-    size_t pid;
-    float* cur;
-    DATrie* pngramdat;
-};
-
-string reverse(string word) {
-    string str;
-    std::string ngram;
-    if(word.size() == 0) return str;
-    //if((word[0] & 0xC0) == 0x80) return str;
-    for (size_t j = 0; j < word.size();) {
-        ngram.push_back(word[j++]);
-        while (j < word.size() && (word[j] & 0xC0) == 0x80) {
-            ngram.push_back(word[j++]);
-        }
-        str = ngram + str;
-        ngram = "";
-    }
-    return str;
-}
-
-int datrie_foreach_cal(const char* key, size_t value, void* udata) {
-    real* pos = ((U*)(udata))->cur;
-    //cout << key << " " << value << " " << ((U*)udata)->pq << " " << ((U*)udata)->pid << endl;
-    string pq = ((U*)udata)->pq;
-    size_t pid = ((U*)udata)->pid;
-    //cout << pq << " " << pid << endl;
-    DATrie* pngramdat = ((U*)udata)->pngramdat;
-    
-    real* pcur = pos + pid * 128;
-    real pnorm = 0.0;
-	for (int j = 0; j < 128; ++ j) {
-        //cout << j << " " << pcur[j] << endl;
-        pnorm += pcur[j] * pcur[j];
-    }
-    pnorm = sqrt(pnorm);
-    //cout << "pnorm " << pnorm << endl;
-
-    real* cur = (real*)(pos + value * 128);
-    real norm = 0.0;
-	for (int j = 0; j < 128; ++ j) {
-        //cout << j << " " << cur[j] << endl;
-        norm += cur[j] * cur[j];
-    }
-    norm = sqrt(norm);
-    //cout << "norm " << norm << endl;
-    
-    real sim = 0.0;
-    if(pnorm > norm)
-        sim = norm / pnorm;
-    else
-        sim = pnorm / norm;
-    
-    string rkey = reverse(key);
-    //cout << sim << endl;
-    //cout << rkey << " " << pid << endl;
-
-    if(sim >= 0.99) {
-        datrie_insert_key(pngramdat, rkey.c_str(), pid);
-        ((U*)udata)->pq = key;
-        ((U*)udata)->pid = pid;
-        //((U*)udata)->pngramdat = pngramdat;
-    } else {
-        datrie_insert_key(pngramdat, rkey.c_str(), value);
-        ((U*)udata)->pq = key;
-        ((U*)udata)->pid = value;
-        //((U*)udata)->pngramdat = pngramdat;
-    }
-    //std::cout << key << "\t" << norm << std::endl;
-    return 1;
-}
 
 struct ID {
     int32_t id;
@@ -373,6 +311,7 @@ int datrie_foreach_id(const char* key, size_t value, void* udata) {
 
 
 void FastText::saveIndex() {
+  if (input_backend_) throw std::runtime_error("operation requires the dense source input matrix");
     std::string path(args_->output + ".z");
 	std::ofstream ofs(path, std::ofstream::binary);
 	if (!ofs.is_open()) {
@@ -385,7 +324,10 @@ void FastText::saveIndex() {
     DATrie* pngramdat = datrie_new();
     DATrie* qngramdat = datrie_new();
     DATrie* ongramdat = datrie_new();
-    U s;
+    map<size_t, string> original_keys;
+    LegacyMergeState s;
+    s.dim = args_->dim;
+    s.original_keys = &original_keys;
     s.cur = rcur;
     s.pid = 0;
     s.pq = "";
@@ -400,7 +342,8 @@ void FastText::saveIndex() {
 	//datrie_delete(ngramdat);
 
     ngramdat = s.pngramdat;
-    U t;
+    LegacyMergeState t;
+    t.dim = args_->dim;
     t.cur = rcur;
     t.pid = 0;
     t.pq = "";
@@ -408,6 +351,8 @@ void FastText::saveIndex() {
     datrie_foreach_keys(ngramdat, datrie_foreach_cal, &t);
 	datrie_delete(ngramdat);
     ngramdat = t.pngramdat;
+    FinalMergeGuard guard{rcur, args_->dim, ngramdat, &original_keys};
+    datrie_foreach_keys(dict_->ngramdat, datrie_foreach_guard, &guard);
     
 
     ID o;
@@ -438,7 +383,7 @@ void FastText::saveIndex() {
     cout << (o.ids)->size() << endl;
     for(int32_t i = 0; i < (o.ids)->size(); i++) {
         Vector m_vec(args_->dim);
-        for(int32_t j = 0; j < 128; j++) {
+        for(int32_t j = 0; j < args_->dim; j++) {
             m_vec[j] = (rcur + (*(o.ids))[i] * args_->dim)[j];
         }
 	    ofs.write((char*)m_vec.data_, m_vec.size() * sizeof(*m_vec.data_));
@@ -464,6 +409,7 @@ void FastText::saveIndex() {
     std::cout << "nwords_size: " << (int32_t)dastrie_get_key_num(dasworddat) << std::endl;
 	datrie_delete(worddat);
 	dastrie_delete(dasworddat);
+	pub_free(buffer);
 
 	DASTrie* dasngramdat = dastrie_new();
 	dastrie_build_convert(dasngramdat, ngramdat);
@@ -489,6 +435,7 @@ void FastText::saveIndex() {
 
 
 void FastText::saveIndex(std::string path) {
+  if (input_backend_) throw std::runtime_error("operation requires the dense source input matrix");
     //std::string path(args_->output + ".z");
 	std::ofstream ofs(path, std::ofstream::binary);
 	if (!ofs.is_open()) {
@@ -501,7 +448,10 @@ void FastText::saveIndex(std::string path) {
     DATrie* pngramdat = datrie_new();
     DATrie* qngramdat = datrie_new();
     DATrie* ongramdat = datrie_new();
-    U s;
+    map<size_t, string> original_keys;
+    LegacyMergeState s;
+    s.dim = args_->dim;
+    s.original_keys = &original_keys;
     s.cur = rcur;
     s.pid = 0;
     s.pq = "";
@@ -517,7 +467,8 @@ void FastText::saveIndex(std::string path) {
 	//datrie_delete(ngramdat);
 
     ngramdat = s.pngramdat;
-    U t;
+    LegacyMergeState t;
+    t.dim = args_->dim;
     t.cur = rcur;
     t.pid = 0;
     t.pq = "";
@@ -525,6 +476,8 @@ void FastText::saveIndex(std::string path) {
     datrie_foreach_keys(ngramdat, datrie_foreach_cal, &t);
 	datrie_delete(ngramdat);
     ngramdat = t.pngramdat;
+    FinalMergeGuard guard{rcur, args_->dim, ngramdat, &original_keys};
+    datrie_foreach_keys(dict_->ngramdat, datrie_foreach_guard, &guard);
     
 
     ID o;
@@ -554,7 +507,7 @@ void FastText::saveIndex(std::string path) {
     cout << (o.ids)->size() << endl;
     for(int32_t i = 0; i < (o.ids)->size(); i++) {
         Vector m_vec(args_->dim);
-        for(int32_t j = 0; j < 128; j++) {
+        for(int32_t j = 0; j < args_->dim; j++) {
             m_vec[j] = (rcur + (*(o.ids))[i] * args_->dim)[j];
         }
 	    ofs.write((char*)m_vec.data_, m_vec.size() * sizeof(*m_vec.data_));
@@ -580,6 +533,7 @@ void FastText::saveIndex(std::string path) {
     std::cout << "nwords_size: " << (int32_t)dastrie_get_key_num(dasworddat) << std::endl;
 	datrie_delete(worddat);
 	dastrie_delete(dasworddat);
+	pub_free(buffer);
     
 	DASTrie* dasngramdat = dastrie_new();
     std::cout<< "2" << std::endl;
@@ -644,6 +598,7 @@ void FastText::saveModel() {
 }
 
 void FastText::saveModel(const std::string path) {
+  if (input_backend_) throw std::runtime_error("native bundles are immutable; save the original dense model before export");
   std::ofstream ofs(path, std::ofstream::binary);
   if (!ofs.is_open()) {
     throw std::invalid_argument(path + " cannot be opened for saving!");
@@ -670,6 +625,13 @@ void FastText::saveModel(const std::string path) {
 }
 
 void FastText::loadModel(const std::string& filename) {
+#ifdef MEFT_NATIVE_FASTTEXT
+  struct stat info;
+  if (stat(filename.c_str(), &info) == 0 && S_ISDIR(info.st_mode)) {
+    loadNativeBundle(filename);
+    return;
+  }
+#endif
   std::ifstream ifs(filename, std::ifstream::binary);
   if (!ifs.is_open()) {
     throw std::invalid_argument(filename + " cannot be opened for loading!");
@@ -682,6 +644,8 @@ void FastText::loadModel(const std::string& filename) {
 }
 
 void FastText::loadModel(std::istream& in) {
+  input_backend_.reset();
+  quant_ = false;
   args_ = std::make_shared<Args>();
   dict_ = std::make_shared<Dictionary>(args_);
   input_ = std::make_shared<Matrix>();
@@ -722,11 +686,11 @@ void FastText::loadModel(std::istream& in) {
   model_->quant_ = quant_;
   model_->setQuantizePointer(qinput_, qoutput_, args_->qout);
 
-  //if (args_->model == model_name::sup) {
-  //  model_->setTargetCounts(dict_->getCounts(entry_type::label));
-  //} else {
-  //  model_->setTargetCounts(dict_->getCounts(entry_type::word));
-  //}
+  // HS inference needs its output tree. NS inference does not need a training
+  // negative-sampling table; both dense and native loaders omit that table.
+  if (args_->loss == loss_name::hs)
+    model_->setTargetCounts(dict_->getCounts(args_->model == model_name::sup
+                                           ? entry_type::label : entry_type::word));
 }
 
 void FastText::printInfo(real progress, real loss) {
@@ -755,6 +719,7 @@ void FastText::printInfo(real progress, real loss) {
 }
 
 std::vector<int32_t> FastText::selectEmbeddings(int32_t cutoff) const {
+  if (input_backend_) throw std::runtime_error("operation requires the dense source input matrix");
   Vector norms(input_->m_);
   input_->l2NormRow(norms);
   std::vector<int32_t> idx(input_->m_, 0);
@@ -769,6 +734,7 @@ std::vector<int32_t> FastText::selectEmbeddings(int32_t cutoff) const {
 }
 
 void FastText::quantize(std::shared_ptr<Args> qargs) {
+  if (input_backend_) throw std::runtime_error("native bundles are immutable; quantize the dense source model");
   if (args_->model != model_name::sup) {
     throw std::invalid_argument(
         "For now we only support quantization of supervised models");
@@ -947,9 +913,7 @@ void FastText::getSentenceVector(
   if (args_->model == model_name::sup) {
     std::vector<int32_t> line, labels;
     dict_->getLine(in, line, labels, model_->rng);
-    for (int32_t i = 0; i < line.size(); i++) {
-      addInputVector(svec, line[i]);
-    }
+    addInputVectors(svec, line);
     if (!line.empty()) {
       svec.mul(1.0 / line.size());
     }
@@ -986,7 +950,7 @@ void FastText::ngramVectors(std::string word) {
       if (quant_) {
         vec.addRow(*qinput_, ngrams[i]);
       } else {
-        vec.addRow(*input_, ngrams[i]);
+        addInputVector(vec, ngrams[i]);
       }
     }
     std::cout << ngrams[i] << " " << substrings[i] << " " << vec << std::endl;
@@ -1158,6 +1122,10 @@ void FastText::loadVectors(std::string filename) {
 }
 
 void FastText::train(std::shared_ptr<Args> args) {
+  input_backend_.reset();
+  quant_ = false;
+  qinput_.reset();
+  qoutput_.reset();
   args_ = args;
   dict_ = std::make_shared<Dictionary>(args_);
   if (args_->input == "-") {

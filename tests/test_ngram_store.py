@@ -1,0 +1,174 @@
+"""Engine entry points and corpus-to-trainer protocol; fixtures are correctness only."""
+import contextlib
+import hashlib
+import io
+import json
+from pathlib import Path
+import platform
+import shlex
+import struct
+import subprocess
+import tempfile
+import unittest
+
+import meft_memory
+import ngram_store
+from ngram_store.cli import main,pack_store
+from tools.prepare_fasttext_corpus import prepare_corpus
+
+ROOT=Path(__file__).resolve().parents[1]
+
+
+class CorpusTest(unittest.TestCase):
+    def test_adjacent_pairs_utf8_order_line_boundaries_and_failure_publication(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            source=Path(tmp)/'plain.txt'; output=Path(tmp)/'pairs.txt'
+            source.write_text('Alpha beta gamma delta epsilon\n记忆 查询 向量\nalone\n')
+            report=prepare_corpus(source,output,words_per_line=3,lowercase=True)
+            self.assertEqual(output.read_text(),'p#0 alpha\x01beta beta\x01gamma\np#0 delta\x01epsilon\np#0 记忆\x01查询 查询\x01向量\n')
+            self.assertEqual((report['pair_tokens'],report['prepared_lines'],report['skipped_singletons']),(5,3,1))
+            before=output.read_bytes()
+            with self.assertRaises(FileExistsError):prepare_corpus(source,output)
+            self.assertEqual(output.read_bytes(),before)
+            bad=Path(tmp)/'bad.txt'; bad.write_text('valid words\ninvalid\x01token x\n')
+            failed=Path(tmp)/'failed.txt'
+            with self.assertRaises(ValueError):prepare_corpus(bad,failed)
+            self.assertFalse(failed.exists())
+            bad.write_text('singleton\n')
+            with self.assertRaises(ValueError):prepare_corpus(bad,failed)
+            self.assertFalse(failed.exists())
+
+
+class EngineTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp=tempfile.TemporaryDirectory(); cls.root=Path(cls.tmp.name)
+        cls.library=cls.root/('rows.dylib' if platform.system()=='Darwin' else 'rows.so')
+        subprocess.run(['cc','-std=c11','-O2','-fPIC','-dynamiclib' if platform.system()=='Darwin' else '-shared',
+                        str(ROOT/'native/meft_rows.c'),'-lz','-o',str(cls.library)],check=True)
+
+    @classmethod
+    def tearDownClass(cls):cls.tmp.cleanup()
+
+    def test_old_imports_share_objects_and_all_bits_survive_cli_and_adapter_metadata(self):
+        self.assertIs(ngram_store.NativeRows,meft_memory.NativeRows)
+        self.assertIs(ngram_store.StructuralPlan,meft_memory.StructuralPlan)
+        self.assertEqual(ngram_store.__all__,meft_memory.__all__)
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root=Path(tmp); source=root/'input.f32'; bundle=root/'store'
+            raw=struct.pack('<6I',0,0x80000000,0x7fc00042,0x3f800000,0,0x80000000)
+            source.write_bytes(raw)
+            result=pack_store(source,bundle,2,native_library=self.library,deduplicate=True,max_block_bytes=8)
+            self.assertTrue(result['original_bytes_preserved'])
+            self.assertEqual(result['source_sha256'],hashlib.sha256(raw).hexdigest())
+            self.assertEqual(result['reconstructed_sha256'],result['source_sha256'])
+            self.assertEqual(result['storage']['unique_rows'],2)
+            with ngram_store.NativeRows(bundle/'table.men',self.library) as table:
+                self.assertEqual(table.rows([2,1,0,2]),raw[16:24]+raw[8:16]+raw[:8]+raw[16:24])
+            captured=io.StringIO()
+            with contextlib.redirect_stdout(captured):main(['query','--store',str(bundle),'--ids','2','1','0','2','--hex','--native-library',str(self.library)])
+            self.assertEqual(json.loads(captured.getvalue())['rows_hex'],[raw[i*8:i*8+8].hex() for i in [2,1,0,2]])
+            metadata=json.loads((bundle/'embedding.json').read_text())
+            self.assertEqual(metadata['shape'],[3,2]); self.assertEqual(metadata['head_sizes'],[3])
+            self.assertEqual(metadata['weight_sha256'],result['source_sha256'])
+            with self.assertRaises(FileExistsError):pack_store(source,bundle,2,native_library=self.library)
+            bad=root/'partial.f32'; bad.write_bytes(b'123')
+            with self.assertRaises(ValueError):pack_store(bad,root/'failed',2,native_library=self.library)
+            self.assertFalse((root/'failed').exists())
+
+    def test_cli_no_compress_keeps_bytes_and_rejects_structural_mode(self):
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root=Path(tmp); source=root/'input.f32'
+            raw=struct.pack('<8f',1,2,0,0,1,2,3,4); source.write_bytes(raw)
+            result=pack_store(source,root/'plain',2,native_library=self.library,deduplicate=True,compress=False)
+            self.assertTrue(result['original_bytes_preserved'])
+            self.assertFalse(result['storage']['compression'])
+            self.assertEqual(result['storage']['compressed_blocks'],0)
+            self.assertEqual(result['storage']['unique_rows'],3)
+            with ngram_store.NativeRows(root/'plain'/'table.men',self.library) as table:
+                self.assertEqual(table.rows([3,0,2,1]),raw[24:32]+raw[:8]+raw[16:24]+raw[8:16])
+            with self.assertRaises(ValueError):
+                pack_store(source,root/'keyed',2,native_library=self.library,keys={0:'a'},compress=False)
+
+    def test_plan_predicts_exact_uncompressed_sizes_and_picks_fast_layout(self):
+        try:import numpy as np
+        except ImportError:self.skipTest('optional numpy dependency')
+        from ngram_store.plan import plan_layout
+        rng=np.random.default_rng(1)
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root=Path(tmp)
+            for name,dup in (('dup',True),('distinct',False)):
+                x=rng.standard_normal((700,6)).astype('<f4')
+                if dup:x[::2]=x[1]          # half the rows identical
+                source=root/(name+'.f32'); x.tofile(source)
+                report=plan_layout(source,6)
+                self.assertEqual(report['unique_rows'],len(np.unique(x.view('V24'))))
+                self.assertEqual(report['recommended'],'dedup' if dup else 'raw')
+                self.assertEqual({c['layout'] for c in report['candidates']},{'raw','dedup'})
+                # the duplicate distribution says where the saving comes from:
+                # one group of 351 rows here (350 copies plus the original)
+                groups=report['duplicates']
+                self.assertEqual(groups['groups'],report['unique_rows'])
+                self.assertEqual(groups['largest_group'],351 if dup else 1)
+                if dup:
+                    self.assertEqual(groups['saved_by_group_size'],
+                                     {'2':0.0,'3-4':0.0,'5-16':0.0,'17-256':0.0,'257+':1.0})
+                    self.assertEqual(groups['rows_in_largest_group'],round(351/700,6))
+                    self.assertEqual(groups['top_10_groups_share_of_saving'],1.0)
+                else:
+                    self.assertEqual(sum(groups['saved_by_group_size'].values()),0.0)
+                    self.assertEqual(groups['top_10_groups_share_of_saving'],0.0)
+                for c in report['candidates']:
+                    out=root/(name+'-'+c['layout'])
+                    pack_store(source,out,6,native_library=self.library,deduplicate=c['layout']=='dedup',
+                               compress=False,max_block_bytes=256*24)
+                    self.assertEqual((out/'table.men').stat().st_size,c['bytes'])
+                    self.assertIn('--no-compress',c['command'])
+            sized=plan_layout(root/'dup.f32',6,prefer='size',codec='zlib',sample_blocks=4)
+            self.assertEqual({c['layout'] for c in sized['candidates']},{'raw','dedup','zlib','dedup+zlib'})
+            self.assertTrue(all(c['estimated'] for c in sized['candidates'] if c['lookup']=='decode'))
+            captured=io.StringIO()
+            with contextlib.redirect_stdout(captured):main(['plan','--input',str(root/'dup.f32'),'--dim','6'])
+            self.assertEqual(json.loads(captured.getvalue())['recommended'],'dedup')
+            with self.assertRaises(ValueError):plan_layout(root/'dup.f32',11)
+            with self.assertRaises(ValueError):plan_layout(root/'dup.f32',0)
+
+    def test_plan_command_packs_and_queries_paths_with_spaces(self):
+        try:
+            import numpy
+        except ImportError:
+            self.skipTest('optional numpy dependency')
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root = Path(tmp)
+            source = root / "model's vectors.f32"
+            output = root / "my $memory.native"
+            first = struct.pack('<6f', 1, 2, 3, 4, 5, 6)
+            last = struct.pack('<6f', 7, 8, 9, 10, 11, 12)
+            source.write_bytes(first * 15 + last)
+            captured = io.StringIO()
+            with contextlib.redirect_stdout(captured):
+                main(['plan', '--input', str(source), '--dim', '6', '--output', str(output)])
+            plan = json.loads(captured.getvalue())
+            self.assertEqual(plan['recommended'], 'dedup')
+            candidate = next(item for item in plan['candidates'] if item['layout'] == plan['recommended'])
+            self.assertFalse(output.exists())
+            command = shlex.split(candidate['command'])
+            self.assertEqual(command[0], 'ngram-store')
+            with contextlib.redirect_stdout(io.StringIO()):
+                main([*command[1:], '--native-library', str(self.library)])
+            self.assertEqual((output / 'table.men').stat().st_size, candidate['bytes'])
+            with ngram_store.NativeRows(output / 'table.men', self.library) as table:
+                self.assertEqual(table.rows([15, 0, 15]), last + first + last)
+
+    def test_packed_engine_store_opens_existing_torch_adapter(self):
+        try:import torch
+        except ImportError:self.skipTest('optional torch dependency')
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root=Path(tmp); source=root/'trained-fixture.f32'; source.write_bytes(struct.pack('<6f',1,2,3,4,1,2))
+            bundle=root/'store'; pack_store(source,bundle,2,native_library=self.library)
+            model=ngram_store.MappedEmbedding(bundle,native_library=self.library)
+            try:self.assertTrue(torch.equal(model(torch.tensor([2,0,1])),torch.tensor([[1.,2.],[1.,2.],[3.,4.]])))
+            finally:model.close()
+
+
+if __name__=='__main__':unittest.main()

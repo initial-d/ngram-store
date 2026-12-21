@@ -1,43 +1,105 @@
-# Build configuration for the memory-efficient fastText binaries.
+#
+# Copyright (c) 2016-present, Facebook, Inc.
+# All rights reserved.
+#
+# This source code is licensed under the BSD-style license found in the
+# LICENSE file in the root directory of this source tree. An additional grant
+# of patent rights can be found in the PATENTS file in the same directory.
+#
 
-CXX ?= c++
-CPPFLAGS ?= -I. -I$(CURDIR)/mylib/include
-CXXFLAGS ?= -pthread -std=c++11 -fPIC
-LDFLAGS ?= -pthread
-LDLIBS ?= -L$(CURDIR)/mylib/lib -ltrie -lpub
+CXX = c++
+CXXFLAGS = -pthread -std=c++0x -march=native -fPIC
+OBJS = args.o dictionary.o productquantizer.o matrix.o qmatrix.o vector.o model.o utils.o fasttext.o ftindex.o
+INCLUDES = -I. -I./mylib/include
+LIBS = -L./mylib/lib -ltrie -lpub
+LIBNAME = libfasttext
+PYTHON ?= python3
 
-PROGRAMS := fasttext index cut_ngram print_ngrams
-LIBNAME := libfasttext.a
-SOURCES := args dictionary productquantizer matrix qmatrix vector model utils fasttext ftindex
-OBJECTS := $(SOURCES:%=%.o)
+.PHONY: opt debug test clean native structural-native fasttext-native
 
-.PHONY: all opt debug clean
+# Optional Linux FastText facade; retain the original binary/library targets.
+fasttext-native:
+	mkdir -p build
+	$(CC) -std=c11 -O3 -fPIC -c native/meft_rows.c -o build/meft_rows_fasttext.o
+	$(CXX) $(CXXFLAGS) -O2 -DMEFT_NATIVE_FASTTEXT -Isrc -Inative $(INCLUDES) $(addprefix src/,$(OBJS:.o=.cc)) native/fasttext_bundle.cc src/main.cc build/meft_rows_fasttext.o $(LIBS) -lz -o build/fasttext-native
 
-all: $(PROGRAMS) $(LIBNAME)
+# Optional original-algorithm bridge; bundled archives require Linux x86-64.
+structural-native:
+	mkdir -p build
+	$(CXX) -std=c++11 -O2 -Wall -Wextra -Werror -fPIC -shared -Isrc -Imylib/include native/meft_structural.cc $(LIBS) -o build/libmeft_structural.so
 
-opt: CXXFLAGS += -O2 -funroll-loops
-opt: all
+# Standalone C ABI: does not depend on the bundled legacy C++ libraries.
+# On macOS use: make native NATIVE_SHARED='-dynamiclib' NATIVE_EXT=dylib
+CC ?= cc
+NATIVE_SHARED ?= -shared
+NATIVE_EXT ?= so
+NATIVE_CODEC_FLAGS ?=
+native:
+	mkdir -p build
+	$(CC) -std=c11 -O3 -Wall -Wextra -Werror -fPIC $(NATIVE_SHARED) native/meft_rows.c -lz $(NATIVE_CODEC_FLAGS) -o build/libmeft_rows.$(NATIVE_EXT)
+	$(CC) -std=c11 -O3 -Wall -Wextra -Werror -Inative examples/native_gather.c native/meft_rows.c -lz $(NATIVE_CODEC_FLAGS) -o build/native_gather
+
+opt: CXXFLAGS += -O1 -funroll-loops
+opt: fasttext $(LIBNAME).a index cut_ngram print_ngrams bench_ftindex
 
 debug: CXXFLAGS += -g -O0 -fno-inline
 debug: fasttext
 
-%.o: src/%.cc src/%.h
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) -c $< -o $@
+args.o: src/args.cc src/args.h
+	$(CXX) $(CXXFLAGS) -c src/args.cc
 
-fasttext: $(OBJECTS) src/main.cc
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $(OBJECTS) src/main.cc $(LDLIBS) -o $@
+dictionary.o: src/dictionary.cc src/dictionary.h src/args.h
+	$(CXX) $(CXXFLAGS) -c src/dictionary.cc $(INCLUDES)
 
-index: $(OBJECTS) src/index.cc
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $(OBJECTS) src/index.cc $(LDLIBS) -o $@
+productquantizer.o: src/productquantizer.cc src/productquantizer.h src/utils.h
+	$(CXX) $(CXXFLAGS) -c src/productquantizer.cc
 
-cut_ngram: $(OBJECTS) src/cut_ngram.cc
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $(OBJECTS) src/cut_ngram.cc $(LDLIBS) -o $@
+matrix.o: src/matrix.cc src/matrix.h src/utils.h
+	$(CXX) $(CXXFLAGS) -c src/matrix.cc
 
-print_ngrams: $(OBJECTS) src/print_ngrams.cc
-	$(CXX) $(CPPFLAGS) $(CXXFLAGS) $(LDFLAGS) $(OBJECTS) src/print_ngrams.cc $(LDLIBS) -o $@
+qmatrix.o: src/qmatrix.cc src/qmatrix.h src/utils.h
+	$(CXX) $(CXXFLAGS) -c src/qmatrix.cc
 
-$(LIBNAME): $(OBJECTS)
-	ar rcs $@ $(OBJECTS)
+vector.o: src/vector.cc src/vector.h src/utils.h
+	$(CXX) $(CXXFLAGS) -c src/vector.cc
+
+model.o: src/model.cc src/model.h src/args.h
+	$(CXX) $(CXXFLAGS) -c src/model.cc
+
+utils.o: src/utils.cc src/utils.h
+	$(CXX) $(CXXFLAGS) -c src/utils.cc
+
+fasttext.o: src/fasttext.cc src/*.h
+	$(CXX) $(CXXFLAGS) -c src/fasttext.cc $(INCLUDES)
+
+ftindex.o: src/ftindex.cc src/*.h
+	$(CXX) $(CXXFLAGS) -c src/ftindex.cc $(INCLUDES)
+
+fasttext: $(OBJS) src/fasttext.cc
+	$(CXX) $(CXXFLAGS) $(OBJS) src/main.cc -o fasttext $(INCLUDES) $(LIBS)
+	ar -x ./mylib/lib/libtrie.a
+	ar -x ./mylib/lib/libpub.a
+#$(LIBNAME).a: $(OBJS)
+#	ar r $(LIBNAME).a $^
+$(LIBNAME).a: $(OBJS)
+	ar r $(LIBNAME).a *.o
+
+index: $(OBJS) src/index.cc
+	$(CXX) $(CXXFLAGS) $(OBJS) src/index.cc -o index $(INCLUDES) $(LIBS)
+
+cut_ngram: $(OBJS) src/cut_ngram.cc
+	$(CXX) $(CXXFLAGS) $(OBJS) src/cut_ngram.cc -o cut_ngram $(INCLUDES) $(LIBS)
+
+print_ngrams: $(OBJS) src/print_ngrams.cc
+	$(CXX) $(CXXFLAGS) $(OBJS) src/print_ngrams.cc -o print_ngrams $(INCLUDES) $(LIBS)
+	ar -x ./mylib/lib/libtrie.a
+	ar -x ./mylib/lib/libpub.a
+
+bench_ftindex: $(OBJS) src/bench_ftindex.cc
+	$(CXX) $(CXXFLAGS) $(OBJS) src/bench_ftindex.cc -o bench_ftindex $(INCLUDES) $(LIBS)
+
+test:
+	$(PYTHON) -m unittest discover -s tests
 
 clean:
-	rm -f $(OBJECTS) $(PROGRAMS) $(LIBNAME)
+	rm -rf *.o fasttext index cut_ngram print_ngrams bench_ftindex $(LIBNAME).a

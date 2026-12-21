@@ -1,0 +1,43 @@
+{
+  "title": "NGramStore: Compression, Storage and Exact Lookup for Learned N-Gram Embeddings",
+  "creators": [
+    {
+      "name": "Du, Yimin",
+      "affiliation": "Independent Researcher"
+    }
+  ],
+  "description": "A compression, storage and exact-lookup backend for frozen learned n-gram embedding tables, with optional DATrie/mark-compact structure and FastText/Engram integrations. Lossless and approximate modes are reported separately. Originated from the 2017 me_fasttext prototype (arXiv:2506.01254).",
+  "license": "MIT",
+  "keywords": [
+    "n-gram memory",
+    "vector compression",
+    "Engram",
+    "LLM memory",
+    "fastText",
+    "word embeddings",
+    "subword embeddings",
+    "information retrieval",
+    "inference optimization",
+    "model serving",
+    "model compression",
+    "double-array trie",
+    "mmap",
+    "NLP"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://arxiv.org/abs/2506.01254",
+      "relation": "isDerivedFrom",
+      "scheme": "url",
+      "resource_type": "publication-preprint"
+    },
+    {
+      "identifier": "https://github.com/initial-d/ngram-store",
+      "relation": "isIdenticalTo",
+      "scheme": "url",
+      "resource_type": "software"
+    }
+  ],
+  "upload_type": "software",
+  "access_right": "open"
+}

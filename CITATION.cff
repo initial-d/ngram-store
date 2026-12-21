@@ -1,33 +1,27 @@
 cff-version: 1.2.0
-message: "If you use me_fasttext, please cite it as below."
-title: "Memory-Efficient FastText"
+message: "If you use NGramStore, please cite the software with the exact commit (and evidence report) you used."
 type: software
+title: "NGramStore: Compression, Storage and Exact Lookup for Learned N-Gram Embeddings"
 authors:
-  - family-names: "Du"
-    given-names: "Yimin"
-url: "https://github.com/initial-d/ngram-store"
+  - family-names: Du
+    given-names: Yimin
 repository-code: "https://github.com/initial-d/ngram-store"
-version: "0.1.0"
-date-released: 2026-12-21
-abstract: "A memory-efficient FastText implementation using exact double-array trie indexing and structure-aware row compression."
-identifiers:
-  - type: doi
-    value: "10.48550/arXiv.2506.01254"
-    description: "arXiv-issued DOI for the technical report"
+url: "https://github.com/initial-d/ngram-store"
+license: MIT
 keywords:
+  - n-gram embeddings
+  - learned n-gram memory
+  - embedding compression
+  - Engram
   - fastText
-  - word embeddings
-  - subword embeddings
   - double-array trie
-  - model compression
-preferred-citation:
-  type: article
-  title: "Memory-Efficient FastText: A Comprehensive Approach Using Double-Array Trie Structures and Mark-Compact Memory Management"
-  authors:
-    - family-names: "Du"
-      given-names: "Yimin"
-  year: 2026
-  journal: "arXiv"
-  volume: "arXiv:2506.01254"
-  doi: "10.48550/arXiv.2506.01254"
-  url: "https://arxiv.org/abs/2506.01254"
+  - mmap serving
+references:
+  - type: article
+    title: "Memory-Efficient FastText: A Comprehensive Approach Using Double-Array Trie Structures and Mark-Compact Memory Management"
+    authors:
+      - family-names: Du
+        given-names: Yimin
+    year: 2025
+    url: "https://arxiv.org/abs/2506.01254"
+    notes: "The paper describing the exact-identity-then-compact idea (me_fasttext, 2017 prototype). NGramStore continues it; later results are in the repository's evidence archive."
