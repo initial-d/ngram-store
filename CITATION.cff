@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use me_fasttext, please cite it as below."
+title: "Memory-Efficient FastText"
+type: software
+authors:
+  - family-names: "Du"
+    given-names: "Yimin"
+url: "https://github.com/initial-d/me_fasttext"
+repository-code: "https://github.com/initial-d/me_fasttext"
+version: "0.1.0"
+date-released: 2026-12-21
+abstract: "A memory-efficient FastText implementation using exact double-array trie indexing and structure-aware row compression."
+keywords:
+  - fastText
+  - word embeddings
+  - subword embeddings
+  - double-array trie
+  - model compression
