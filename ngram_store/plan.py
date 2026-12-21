@@ -44,7 +44,7 @@ def _row_hashes(source, row_bytes, chunk_rows):
     return table, hashes
 
 
-def _duplicate_groups(hashes):
+def _duplicate_groups(representatives):
     """How the duplicate rows are distributed across groups.
 
     A table can save the same bytes in two very different ways: many small
@@ -54,9 +54,9 @@ def _duplicate_groups(hashes):
     information, which is a property of training, not of the layout.
     """
     import numpy as np
-    _, counts = np.unique(hashes, return_counts=True)
+    _, counts = np.unique(np.asarray(representatives, dtype=np.int64), return_counts=True)
     sizes = np.sort(counts)[::-1]
-    rows = int(len(hashes))
+    rows = int(len(representatives))
     within = sizes - 1                       # rows saved per group
     total = int(within.sum())
     buckets = [(2, 2), (3, 4), (5, 16), (17, 256), (257, 1 << 62)]
@@ -167,12 +167,14 @@ def _exact_representatives(table, hashes):
 
 
 def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec="zstd",
-                sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None):
+                sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None, max_block_bytes=None):
     """Return size estimates for candidate layouts and a recommendation."""
     if prefer not in ("speed", "size", "latency"):
         raise ValueError("prefer must be speed, size or latency")
     if type(dim) is not int or dim <= 0:
         raise ValueError("dim must be a positive integer")
+    if max_block_bytes is not None and (type(max_block_bytes) is not int or max_block_bytes <= 0):
+        raise ValueError("max_block_bytes must be a positive integer")
     source = Path(source)
     row_bytes = dim * dtype_bytes
     rows, tail = divmod(source.stat().st_size, row_bytes)
@@ -183,19 +185,23 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
     representatives, unique = _exact_representatives(table, hashes)
     trace_ids = _read_trace(trace, rows)
     raw_bytes = rows * row_bytes
-    block_bytes = UNCOMPRESSED_BLOCK_ROWS * row_bytes
+    block_rows = min(UNCOMPRESSED_BLOCK_ROWS,
+                     max(1, max_block_bytes // row_bytes)) if max_block_bytes else UNCOMPRESSED_BLOCK_ROWS
+    block_bytes = block_rows * row_bytes
     base = ["ngram-store", "pack", f"--input={source}", "--dim", str(dim),
             f"--output={output}", "--no-compress", "--max-block-bytes", str(block_bytes)]
     candidates = [
         {"layout": "raw", "lookup": "copy", "bytes": _uncompressed_bytes(rows, rows, row_bytes, False),
+         "block_rows": block_rows,
          "command": shlex.join(base)},
         {"layout": "dedup", "lookup": "copy", "bytes": _uncompressed_bytes(rows, unique, row_bytes, True),
+         "block_rows": block_rows,
          "command": shlex.join([*base, "--deduplicate"])},
     ]
     if trace_ids is not None:
         for candidate, mapping in ((candidates[0], np.arange(rows, dtype=np.int64)),
                                    (candidates[1], representatives)):
-            candidate.update(_trace_metrics(trace_ids, mapping))
+            candidate.update(_trace_metrics(trace_ids, mapping, block_rows))
             candidate["trace_layout"] = "original" if candidate["layout"] == "raw" else "deduplicated"
     if prefer == "size":
         try:
@@ -249,7 +255,7 @@ def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", 
                   "slower than raw on scattered IDs; measure on your trace.")
     return {"rows": rows, "row_bytes": row_bytes, "source_bytes": raw_bytes, "unique_rows": unique,
             "duplicate_fraction": round(1 - unique / rows, 6), "prefer": prefer,
-            "duplicates": _duplicate_groups(hashes),
+            "duplicates": _duplicate_groups(representatives),
             "candidates": candidates, "recommended": best["layout"], "reason": reason,
             "trace": str(trace) if trace is not None else None,
             "note": "Unique rows are counted with a 64-bit row hash; pack verifies every row. "
