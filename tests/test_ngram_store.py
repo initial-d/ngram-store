@@ -249,6 +249,10 @@ class EngineTest(unittest.TestCase):
             result = json.loads(captured.getvalue())
             self.assertEqual(result["predicted_layout"], "dedup")
             self.assertEqual(result["trace_sha256"], hashlib.sha256(trace.read_bytes()).hexdigest())
+            self.assertEqual(result["paired"]["samples"], 8)
+            self.assertEqual(len(result["paired"]["raw_minus_dedup_median_ms_bootstrap95"]), 2)
+            self.assertGreaterEqual(result["paired"]["dedup_faster_fraction"], 0.0)
+            self.assertLessEqual(result["paired"]["dedup_faster_fraction"], 1.0)
             for name, counts, size in (("raw", [2, 3, 2, 1], 56+4*32+28),
                                        ("dedup", [1, 2, 1, 1], 56+3*32+56+20)):
                 item = result["layouts"][name]

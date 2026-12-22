@@ -344,6 +344,7 @@ def calibrate_layouts(source, dim, trace_bags, native_library=None, *, repeats=3
     order = tuple(mappings)
     timings = {name: [] for name in order}
     reads = {name: [] for name in order}
+    paired_deltas = []
     layouts = {}
     with tempfile.TemporaryDirectory(prefix="ngram-calibrate-") as tmp, ExitStack() as stack:
         handles = {}
@@ -368,6 +369,7 @@ def calibrate_layouts(source, dim, trace_bags, native_library=None, *, repeats=3
         for run in range(-1, repeats):
             for index, batch in enumerate(batches):
                 outputs = {}
+                elapsed_by_name = {}
                 for name in (order if (run + index) % 2 == 0 else order[::-1]):
                     handle = handles[name]
                     start = time.perf_counter_ns()
@@ -375,8 +377,11 @@ def calibrate_layouts(source, dim, trace_bags, native_library=None, *, repeats=3
                     elapsed = time.perf_counter_ns() - start
                     outputs[name] = result
                     del result
+                    elapsed_by_name[name] = elapsed
                     if run >= 0:
                         timings[name].append(elapsed)
+                if run >= 0:
+                    paired_deltas.append((elapsed_by_name["raw"] - elapsed_by_name["dedup"]) / 1e6)
                 expected = table[batch].tobytes()
                 for name, handle in handles.items():
                     predicted = _batch_counts(batch, mappings[name], layouts[name]["block_rows"])[1]
@@ -398,10 +403,24 @@ def calibrate_layouts(source, dim, trace_bags, native_library=None, *, repeats=3
                              ids_per_second=float(total_ids * 1e9 / ns.sum()) if ns.sum() else None,
                              p95_blocks=float(np.percentile(reads[name], 95)),
                              block_reads_per_pass=sum(reads[name]), byte_exact=True)
+    deltas = np.asarray(paired_deltas, dtype=np.float64)
+    rng = np.random.default_rng(0)
+    if len(deltas):
+        bootstrap = np.median(deltas[rng.integers(0, len(deltas), size=(2000, len(deltas)))], axis=1)
+        delta_median = float(np.median(deltas))
+        delta_ci = [float(np.percentile(bootstrap, 2.5)), float(np.percentile(bootstrap, 97.5))]
+        wins = int(np.count_nonzero(deltas > 0))
+    else:
+        delta_median, delta_ci, wins = 0.0, [0.0, 0.0], 0
     lowest = min(layout["p95_ms"] for layout in layouts.values())
     winners = [name for name in order if layouts[name]["p95_ms"] == lowest]
     return {"source_sha256": source_hash, "trace_sha256": trace_hash, "dim": dim,
             "rows": len(table), "batches": len(batches), "repeats": repeats,
             "timing": "NativeRows.rows including Python overhead, one warmup pass, zero native cache",
             "predicted_layout": plan["recommended"], "layouts": layouts,
+            "paired": {"samples": int(len(deltas)),
+                       "raw_minus_dedup_median_ms": delta_median,
+                       "raw_minus_dedup_median_ms_bootstrap95": delta_ci,
+                       "dedup_faster_fraction": wins / len(deltas) if len(deltas) else 0.0,
+                       "bootstrap_seed": 0},
             "lowest_observed_p95": winners[0] if len(winners) == 1 else "tie"}
