@@ -282,6 +282,29 @@ class EngineTest(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     calibrate_layouts(source, 1, trace, self.library)
 
+    def test_calibration_adds_trace_ordered_layout_for_cooccurring_rows(self):
+        from ngram_store.plan import calibrate_layouts
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root = Path(tmp)
+            source = root / 'rows.f32'
+            source.write_bytes(struct.pack('<8f', 0, 1, 2, 3, 0, 1, 2, 3))
+            trace = root / 'batches.json'
+            trace.write_text(json.dumps([[0, 3], [1, 2]] * 4))
+            result = calibrate_layouts(source, 1, trace, self.library, repeats=2, max_block_bytes=8)
+            self.assertIn('dedup-trace-order', result['layouts'])
+            ordered = result['layouts']['dedup-trace-order']
+            dedup = result['layouts']['dedup']
+            self.assertEqual(ordered['predicted_p95_blocks'], 1.0)
+            self.assertEqual(dedup['predicted_p95_blocks'], 2.0)
+            self.assertEqual(ordered['p95_blocks'], 1.0)
+            self.assertTrue(ordered['byte_exact'])
+            from ngram_store.cli import pack_store
+            bundle = root / 'ordered'
+            metadata = pack_store(source, bundle, 1, native_library=self.library,
+                                  deduplicate=True, compress=False, max_block_bytes=8,
+                                  row_order=[2, 3, 0, 1, 4, 5, 6, 7])
+            self.assertIsNotNone(metadata['row_order_sha256'])
+
     def test_packed_engine_store_opens_existing_torch_adapter(self):
         try:import torch
         except ImportError:self.skipTest('optional torch dependency')

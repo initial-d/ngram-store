@@ -150,6 +150,46 @@ def _batch_counts(batch, mapping, block_rows):
     return len(physical), len({row // block_rows for row in physical})
 
 
+def _workload_row_order(batches, representatives, rows):
+    """Place frequently accessed representative rows in physical order.
+
+    Every original ID remains in the permutation. Representatives are ordered
+    by descending batch frequency, aliases immediately follow their first
+    representative, and untouched rows retain original order.
+    """
+    from collections import Counter, defaultdict
+    frequency = Counter(int(representatives[row]) for batch in batches for row in batch)
+    cooccurrence = Counter()
+    for batch in batches:
+        unique = sorted({int(representatives[row]) for row in batch})
+        for left, right in zip(unique, unique[1:]):
+            cooccurrence[(left, right)] += 1
+            cooccurrence[(right, left)] += 1
+    aliases = defaultdict(list)
+    for original, representative in enumerate(representatives):
+        aliases[int(representative)].append(original)
+    remaining = set(aliases)
+    representatives_in_order = []
+    while remaining:
+        if not representatives_in_order:
+            current = min(remaining, key=lambda rep: (-frequency[rep], rep))
+        else:
+            previous = representatives_in_order[-1]
+            current = min(remaining, key=lambda rep: (-cooccurrence[(previous, rep)],
+                                                      -frequency[rep], rep))
+        representatives_in_order.append(current)
+        remaining.remove(current)
+    return [original for rep in representatives_in_order for original in aliases[rep]]
+
+
+def _ordered_representatives(representatives, row_order):
+    position = {}
+    for original in row_order:
+        representative = int(representatives[original])
+        position.setdefault(representative, len(position))
+    return [position[int(rep)] for rep in representatives]
+
+
 def _batch_trace_metrics(batches, representatives, block_rows):
     """Measure the physical working set of each query batch."""
     import numpy as np
@@ -341,6 +381,8 @@ def calibrate_layouts(source, dim, trace_bags, native_library=None, *, repeats=3
     if sha256(trace_bags) != trace_hash:
         raise ValueError("trace changed during planning")
     mappings = {"raw": range(len(table)), "dedup": representatives}
+    row_order = _workload_row_order(batches, representatives, len(table))
+    mappings["dedup-trace-order"] = _ordered_representatives(representatives, row_order)
     order = tuple(mappings)
     timings = {name: [] for name in order}
     reads = {name: [] for name in order}
@@ -363,6 +405,21 @@ def calibrate_layouts(source, dim, trace_bags, native_library=None, *, repeats=3
                                                            cache_bytes=0))
             layouts[name] = {"artifact_bytes": storage["artifact_bytes"], "block_rows": width,
                              "predicted_p95_blocks": candidate["batch_p95_blocks"]}
+        bundle = Path(tmp) / "dedup-trace-order"
+        metadata = pack_store(source, bundle, dim, native_library=native_library,
+                              deduplicate=True, compress=False,
+                              max_block_bytes=plan["candidates"][1]["block_rows"] * plan["row_bytes"],
+                              row_order=row_order)
+        storage = metadata["storage"]
+        if metadata["source_sha256"] != source_hash:
+            raise ValueError("trace-ordered artifact changed source hash")
+        handles["dedup-trace-order"] = stack.enter_context(
+            NativeRows(bundle / "table.men", native_library, cache_bytes=0))
+        layout_mapping = mappings["dedup-trace-order"]
+        layouts["dedup-trace-order"] = {"artifact_bytes": storage["artifact_bytes"],
+                                        "block_rows": storage["block_rows"],
+                                        "predicted_p95_blocks": _batch_trace_metrics(
+                                            batches, layout_mapping, storage["block_rows"])["batch_p95_blocks"]}
 
         # One untimed pass warms both mappings. Alternate first position across
         # batches and rounds. Check both results outside the timed intervals.
