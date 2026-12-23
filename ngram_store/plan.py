@@ -7,6 +7,8 @@ duplicates, which save space without any decoding, and only suggests block
 compression when the caller asks to optimize for size.
 """
 import math
+import json
+import hashlib
 import shlex
 import tempfile
 import time
@@ -246,17 +248,18 @@ def _exact_representatives(table, hashes):
 
 def plan_layout(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec="zstd",
                 sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None, trace_bags=None,
-                max_block_bytes=None):
+                max_block_bytes=None, emit_row_order=None):
     """Return size estimates for candidate layouts and a recommendation."""
     report, _, _, _ = _plan(source, dim, output=output, dtype_bytes=dtype_bytes, prefer=prefer,
                             codec=codec, sample_blocks=sample_blocks, chunk_rows=chunk_rows,
-                            seed=seed, trace=trace, trace_bags=trace_bags, max_block_bytes=max_block_bytes)
+                            seed=seed, trace=trace, trace_bags=trace_bags, max_block_bytes=max_block_bytes,
+                            emit_row_order=emit_row_order)
     return report
 
 
 def _plan(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec="zstd",
                 sample_blocks=64, chunk_rows=1 << 18, seed=0, trace=None, trace_bags=None,
-                max_block_bytes=None):
+                max_block_bytes=None, emit_row_order=None):
     from meft_memory._runtime.native_row_store import resolve_block_rows
     if prefer not in ("speed", "size", "latency"):
         raise ValueError("prefer must be speed, size or latency")
@@ -303,6 +306,32 @@ def _plan(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec=
                                    (candidates[1], representatives)):
             candidate.update(_batch_trace_metrics(trace_batches, mapping, block_rows))
             candidate["trace_layout"] = "original" if candidate["layout"] == "raw" else "deduplicated"
+    workload_batches = trace_batches if trace_batches is not None else ([trace_ids] if trace_ids is not None else None)
+    row_order_path = None
+    row_order = None
+    if emit_row_order is not None:
+        if workload_batches is None:
+            raise ValueError("emit_row_order requires --trace or --trace-bags")
+        row_order = _workload_row_order(workload_batches, representatives, rows)
+        row_order_path = Path(emit_row_order)
+        row_order_path.parent.mkdir(parents=True, exist_ok=True)
+        temporary = row_order_path.with_name(row_order_path.name + ".tmp")
+        temporary.write_text(json.dumps(row_order, separators=(",", ":")) + "\n")
+        temporary.replace(row_order_path)
+        ordered_mapping = _ordered_representatives(representatives, row_order)
+        ordered = {"layout": "dedup-trace-order", "lookup": "copy",
+                   "bytes": candidates[1]["bytes"], "block_rows": block_rows,
+                   "row_order": str(row_order_path),
+                   "row_order_sha256": hashlib.sha256(
+                       json.dumps(row_order, separators=(",", ":")).encode()).hexdigest(),
+                   "command": shlex.join([*base, "--deduplicate",
+                                           f"--row-order={row_order_path}"])}
+        if trace_ids is not None:
+            ordered.update(_trace_metrics(trace_ids, ordered_mapping, block_rows))
+            ordered["trace_layout"] = "deduplicated-reordered"
+        if trace_batches is not None:
+            ordered.update(_batch_trace_metrics(trace_batches, ordered_mapping, block_rows))
+            ordered["trace_layout"] = "deduplicated-reordered"
     if prefer == "size":
         from meft_memory._runtime.block_compression import compressor
         try:
@@ -326,9 +355,11 @@ def _plan(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec=
         for plain, compressed in zip(candidates[:2], candidates[2:]):
             compressed.update({k: v for k, v in plain.items()
                                if k.startswith(("trace_", "batch_")) or k == "block_rows"})
+    if row_order is not None:
+        candidates.insert(2, ordered)
     for c in candidates:
         c["saving_vs_source"] = round(1 - c["bytes"] / raw_bytes, 6)
-    pool = candidates if prefer == "size" else candidates[:2]
+    pool = candidates if prefer == "size" else candidates[:3] if row_order is not None else candidates[:2]
     if prefer == "latency":
         metric = "batch_p95_blocks" if trace_batches is not None else "trace_blocks_touched"
         best = min(pool, key=lambda c: (c[metric], c["bytes"]))
@@ -358,6 +389,8 @@ def _plan(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec=
             "candidates": candidates, "recommended": best["layout"], "reason": reason,
             "trace": str(trace) if trace is not None else None,
             "trace_bags": str(trace_bags) if trace_bags is not None else None,
+            "row_order": str(row_order_path) if row_order_path is not None else None,
+            "row_order_sha256": candidates[2].get("row_order_sha256") if row_order is not None else None,
             "note": "Row identity is verified bytewise within hash buckets. "
                     "Trace metrics estimate physical blocks before packing."}
     return report, table, trace_batches, representatives

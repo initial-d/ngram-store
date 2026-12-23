@@ -228,6 +228,35 @@ class EngineTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 plan_layout(source, 2, trace=root / 'missing.ids', trace_bags=trace)
 
+    def test_plan_emits_executable_workload_row_order(self):
+        from ngram_store.plan import plan_layout
+        with tempfile.TemporaryDirectory(dir=self.root) as tmp:
+            root = Path(tmp)
+            source = root / 'rows.f32'
+            source.write_bytes(struct.pack('<8f', 0, 1, 2, 3, 0, 1, 2, 3))
+            trace = root / 'batches.json'
+            trace.write_text(json.dumps([[0, 3], [1, 2]] * 3))
+            order_file = root / 'physical-order.json'
+            report = plan_layout(source, 1, output=root / 'store', prefer='latency',
+                                 trace_bags=trace, max_block_bytes=8, emit_row_order=order_file)
+            self.assertEqual(report['row_order'], str(order_file))
+            order = json.loads(order_file.read_text())
+            self.assertEqual(sorted(order), list(range(8)))
+            candidate = next(item for item in report['candidates'] if item['layout'] == 'dedup-trace-order')
+            self.assertEqual(candidate['row_order'], str(order_file))
+            self.assertEqual(candidate['row_order_sha256'], hashlib.sha256(
+                json.dumps(order, separators=(',', ':')).encode()).hexdigest())
+            command = shlex.split(candidate['command'])
+            with contextlib.redirect_stdout(io.StringIO()):
+                main([*command[1:], '--native-library', str(self.library)])
+            bundle = root / 'store'
+            self.assertEqual((bundle / 'table.men').stat().st_size, candidate['bytes'])
+            with ngram_store.NativeRows(bundle / 'table.men', self.library) as table:
+                self.assertEqual(table.rows([0, 3]), source.read_bytes()[0:4] + source.read_bytes()[12:16])
+                self.assertEqual(table.last_block_reads, 1)
+            self.assertEqual(json.loads((bundle / 'store.json').read_text())['row_order_sha256'],
+                             candidate['row_order_sha256'])
+
     def test_calibration_checks_dense_ids_block_caps_and_native_bytes(self):
         try: import numpy as np
         except ImportError: self.skipTest("optional numpy dependency")

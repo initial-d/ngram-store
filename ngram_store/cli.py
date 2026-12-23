@@ -169,6 +169,7 @@ def main(argv=None):
         help='speed: smallest copy-only layout; size: include compressed layouts; latency: use --trace and minimize touched blocks.')
     plan.add_argument('--trace',type=Path,help='Whitespace-separated original row IDs from a representative query trace.')
     plan.add_argument('--trace-bags',type=Path,help='JSON list of query batches, preserving batch boundaries for p50/p95 block estimates.')
+    plan.add_argument('--emit-row-order',type=Path,help='Write a deterministic workload-aware row permutation for --row-order packing.')
     plan.add_argument('--max-block-bytes',type=int,help='Cap decoded block bytes for the trace model and generated pack command.')
     plan.add_argument('--codec',choices=('zstd','zlib'),default='zstd')
     plan.add_argument('--sample-blocks',type=int,default=64)
@@ -238,7 +239,7 @@ def main(argv=None):
             from .plan import plan_layout
             result=plan_layout(args.input,args.dim,output=args.output,prefer=args.prefer,
                 codec=args.codec,sample_blocks=args.sample_blocks,trace=args.trace,trace_bags=args.trace_bags,
-                max_block_bytes=args.max_block_bytes)
+                max_block_bytes=args.max_block_bytes,emit_row_order=args.emit_row_order)
         elif args.command=='calibrate':
             from .plan import calibrate_layouts
             result=calibrate_layouts(args.input,args.dim,args.trace_bags,args.native_library,
