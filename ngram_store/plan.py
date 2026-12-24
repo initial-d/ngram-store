@@ -309,10 +309,36 @@ def _plan(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec=
     workload_batches = trace_batches if trace_batches is not None else ([trace_ids] if trace_ids is not None else None)
     row_order_path = None
     row_order = None
+    workload_order_report = None
+    if workload_batches is not None:
+        ordered_preview = _workload_row_order(workload_batches, representatives, rows)
+        ordered_preview_mapping = _ordered_representatives(representatives, ordered_preview)
+        if trace_batches is not None:
+            baseline = _batch_trace_metrics(trace_batches, representatives, block_rows)
+            ordered_metrics = _batch_trace_metrics(trace_batches, ordered_preview_mapping, block_rows)
+            workload_order_report = {
+                "baseline_p95_blocks": baseline["batch_p95_blocks"],
+                "ordered_p95_blocks": ordered_metrics["batch_p95_blocks"],
+                "baseline_mean_blocks": baseline["batch_mean_blocks"],
+                "ordered_mean_blocks": ordered_metrics["batch_mean_blocks"],
+            }
+        else:
+            baseline = _trace_metrics(trace_ids, representatives, block_rows)
+            ordered_metrics = _trace_metrics(trace_ids, ordered_preview_mapping, block_rows)
+            workload_order_report = {
+                "baseline_blocks_touched": baseline["trace_blocks_touched"],
+                "ordered_blocks_touched": ordered_metrics["trace_blocks_touched"],
+                "baseline_rows_per_block": baseline["trace_rows_per_block"],
+                "ordered_rows_per_block": ordered_metrics["trace_rows_per_block"],
+            }
+        workload_order_report["block_reduction"] = round(
+            1 - workload_order_report["ordered_p95_blocks" if trace_batches is not None else "ordered_blocks_touched"] /
+            workload_order_report["baseline_p95_blocks" if trace_batches is not None else "baseline_blocks_touched"], 6
+        ) if workload_order_report["baseline_p95_blocks" if trace_batches is not None else "baseline_blocks_touched"] else 0.0
     if emit_row_order is not None:
         if workload_batches is None:
             raise ValueError("emit_row_order requires --trace or --trace-bags")
-        row_order = _workload_row_order(workload_batches, representatives, rows)
+        row_order = ordered_preview
         row_order_path = Path(emit_row_order)
         row_order_path.parent.mkdir(parents=True, exist_ok=True)
         temporary = row_order_path.with_name(row_order_path.name + ".tmp")
@@ -391,6 +417,7 @@ def _plan(source, dim, *, output="OUTPUT", dtype_bytes=4, prefer="speed", codec=
             "trace_bags": str(trace_bags) if trace_bags is not None else None,
             "row_order": str(row_order_path) if row_order_path is not None else None,
             "row_order_sha256": candidates[2].get("row_order_sha256") if row_order is not None else None,
+            "workload_order": workload_order_report,
             "note": "Row identity is verified bytewise within hash buckets. "
                     "Trace metrics estimate physical blocks before packing."}
     return report, table, trace_batches, representatives

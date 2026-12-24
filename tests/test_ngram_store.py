@@ -178,6 +178,9 @@ class EngineTest(unittest.TestCase):
             self.assertEqual(raw['trace_blocks_touched'], 2)
             self.assertEqual(dedup['trace_physical_rows'], 2)
             self.assertEqual(dedup['trace_blocks_touched'], 1)
+            self.assertEqual(report['workload_order']['baseline_blocks_touched'], 1)
+            self.assertEqual(report['workload_order']['ordered_blocks_touched'], 1)
+            self.assertEqual(report['workload_order']['block_reduction'], 0.0)
             self.assertIn('physical blocks', report['reason'])
             raw_store = root / 'raw.native'
             dedup_store = root / 'dedup.native'
@@ -224,6 +227,8 @@ class EngineTest(unittest.TestCase):
             self.assertEqual(raw['batch_p50_blocks'], 2.0)
             self.assertEqual(raw['batch_p95_blocks'], 2.0)
             self.assertEqual(dedup['batch_p95_blocks'], 1.0)
+            self.assertEqual(report['workload_order']['baseline_p95_blocks'], 1.0)
+            self.assertEqual(report['workload_order']['ordered_p95_blocks'], 1.0)
             self.assertIn('batch p95', report['reason'])
             with self.assertRaises(ValueError):
                 plan_layout(source, 2, trace=root / 'missing.ids', trace_bags=trace)
@@ -240,6 +245,9 @@ class EngineTest(unittest.TestCase):
             report = plan_layout(source, 1, output=root / 'store', prefer='latency',
                                  trace_bags=trace, max_block_bytes=8, emit_row_order=order_file)
             self.assertEqual(report['row_order'], str(order_file))
+            self.assertEqual(report['workload_order']['baseline_p95_blocks'], 2.0)
+            self.assertEqual(report['workload_order']['ordered_p95_blocks'], 1.0)
+            self.assertEqual(report['workload_order']['block_reduction'], 0.5)
             order = json.loads(order_file.read_text())
             self.assertEqual(sorted(order), list(range(8)))
             candidate = next(item for item in report['candidates'] if item['layout'] == 'dedup-trace-order')
