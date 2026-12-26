@@ -93,3 +93,9 @@ Supporting JSON without a separate README: `controlled_*_results_20261111.json`,
 `gpu_pair_block_scheduling_addendum_20261111.json`, `row_packet_protocol_20261111.json`,
 `training_participation_sensitivity_20261111.json`, `qwen_*_protocol_20261106.json`,
 `engram_*_20261018/19.json`.
+
+## 6. Incidence-grouped training before optimization
+
+| Report | Result and boundary |
+| --- | --- |
+| [Source, logs and compact results](incidence_grouped_training_20261226/README.md) | AG News and DBpedia grouped-training drivers, corrected CUDA peak measurement, full-scale result JSON files and raw audit logs. The archive omits datasets and model checkpoints. |

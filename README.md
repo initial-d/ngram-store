@@ -12,7 +12,7 @@ Engram-style token memory, or your own frozen vectors.
 
 The project builds on [Memory-Efficient FastText](https://arxiv.org/abs/2506.01254).
 Training, ID generation, and the choice of aggregation stay with the model.
-[Research questions and experiment archive](evidence/README.md)
+[Research questions and experiment archive](evidence/README.md) · [Incidence-grouped training code and results](evidence/incidence_grouped_training_20261226/)
 
 ## Research identity
 
@@ -22,6 +22,11 @@ that generalizes that idea from FastText to frozen learned n-gram memory,
 embedding bags, and LLM memory tables. Cite the paper for the original method,
 and cite the software commit and its evidence report for implementation and
 measured systems results.
+
+The current grouped-training source, corrected CUDA memory measurement, logs and
+compact result JSON files are archived under
+[`evidence/incidence_grouped_training_20261226/`](evidence/incidence_grouped_training_20261226/).
+
 
 ## Components
 

@@ -1,0 +1,28 @@
+{
+  "agnews_full": {
+    "feature_pipeline": "lower-cased words and punctuation, contiguous orders 1-4",
+    "embedding_dim": 128,
+    "optimizer": "sparse SGD",
+    "learning_rate": 10.0,
+    "schedule": "linear decay",
+    "epochs": 10,
+    "batch_size": 512,
+    "initialization": "zero",
+    "seed": 3,
+    "variants": ["exact", "grouped"]
+  },
+  "dbpedia": {
+    "feature_pipeline": "lower-cased words and punctuation, contiguous orders 1-4",
+    "embedding_dim": 128,
+    "optimizer": "sparse SGD",
+    "learning_rate": 10.0,
+    "schedule": "linear decay",
+    "epochs": 10,
+    "batch_size": 512,
+    "initialization": "zero",
+    "seed": 3,
+    "variants": ["exact", "grouped"],
+    "group_signature": "deterministic 128-bit signature over sorted document/multiplicity pairs",
+    "peak_memory": "reset after model, optimizer and group-size initialization; no GPU checkpoint reload"
+  }
+}

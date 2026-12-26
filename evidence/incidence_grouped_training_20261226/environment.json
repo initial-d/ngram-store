@@ -1,0 +1,7 @@
+{
+  "python": "3.12.13 (main, May  1 2026, 00:09:53) [GCC 11.4.0]",
+  "torch": "2.11.0+cu130",
+  "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
+  "cuda": "13.0",
+  "gpu": "NVIDIA A800-SXM4-80GB"
+}

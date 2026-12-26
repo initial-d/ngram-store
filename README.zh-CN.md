@@ -8,6 +8,10 @@ NGramStore 是 [Memory-Efficient FastText](https://arxiv.org/abs/2506.01254)（m
 NGramStore 是后续系统实现，将这一思路扩展到 FastText、embedding bag 和 LLM memory
 表。论文引用原始方法，软件引用具体 commit 和对应证据报告。
 
+本次论文的 incidence-grouped training 源码、修正后的 CUDA 显存统计、训练日志和结果 JSON
+统一放在 [`evidence/incidence_grouped_training_20261226/`](evidence/incidence_grouped_training_20261226/)。
+
+
 ## 快速试用
 
 使用 Python 3.10+，可直接安装 v0.6.0 的 Linux x86-64 或 macOS 26+ ARM64 wheel，再运行三行向量校验。命令包含下载、创建虚拟环境和运行校验。[安装与试跑命令](README.md#quick-start) · [安装包与校验清单](https://github.com/initial-d/ngram-store/releases/tag/v0.6.0)

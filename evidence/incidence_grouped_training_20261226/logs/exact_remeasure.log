@@ -1,0 +1,61 @@
+{"variant": "exact", "epoch": 1, "step": 0, "loss": 2.6390573978424072}
+{"variant": "exact", "epoch": 1, "step": 200, "loss": 1.8519779443740845}
+{"variant": "exact", "epoch": 1, "step": 400, "loss": 0.9391276836395264}
+{"variant": "exact", "epoch": 1, "step": 600, "loss": 0.6268013119697571}
+{"variant": "exact", "epoch": 1, "step": 800, "loss": 0.42897823452949524}
+{"variant": "exact", "epoch": 1, "val": {"accuracy": 0.915875, "cross_entropy": 0.2928446709087917, "documents": 56000}}
+{"variant": "exact", "epoch": 2, "step": 0, "loss": 0.33709824085235596}
+{"variant": "exact", "epoch": 2, "step": 200, "loss": 0.2791721224784851}
+{"variant": "exact", "epoch": 2, "step": 400, "loss": 0.236623153090477}
+{"variant": "exact", "epoch": 2, "step": 600, "loss": 0.22409948706626892}
+{"variant": "exact", "epoch": 2, "step": 800, "loss": 0.20546366274356842}
+{"variant": "exact", "epoch": 2, "val": {"accuracy": 0.9559464285714285, "cross_entropy": 0.15566862487792968, "documents": 56000}}
+{"variant": "exact", "epoch": 3, "step": 0, "loss": 0.2114490419626236}
+{"variant": "exact", "epoch": 3, "step": 200, "loss": 0.15480896830558777}
+{"variant": "exact", "epoch": 3, "step": 400, "loss": 0.152258962392807}
+{"variant": "exact", "epoch": 3, "step": 600, "loss": 0.1429445445537567}
+{"variant": "exact", "epoch": 3, "step": 800, "loss": 0.1243409812450409}
+{"variant": "exact", "epoch": 3, "val": {"accuracy": 0.9645714285714285, "cross_entropy": 0.12490342371804374, "documents": 56000}}
+{"variant": "exact", "epoch": 4, "step": 0, "loss": 0.17606207728385925}
+{"variant": "exact", "epoch": 4, "step": 200, "loss": 0.11224651336669922}
+{"variant": "exact", "epoch": 4, "step": 400, "loss": 0.12506794929504395}
+{"variant": "exact", "epoch": 4, "step": 600, "loss": 0.08775211870670319}
+{"variant": "exact", "epoch": 4, "step": 800, "loss": 0.10442379117012024}
+{"variant": "exact", "epoch": 4, "val": {"accuracy": 0.9701607142857143, "cross_entropy": 0.1085690256186894, "documents": 56000}}
+{"variant": "exact", "epoch": 5, "step": 0, "loss": 0.13475637137889862}
+{"variant": "exact", "epoch": 5, "step": 200, "loss": 0.09429699182510376}
+{"variant": "exact", "epoch": 5, "step": 400, "loss": 0.10422331839799881}
+{"variant": "exact", "epoch": 5, "step": 600, "loss": 0.1367216259241104}
+{"variant": "exact", "epoch": 5, "step": 800, "loss": 0.1137755885720253}
+{"variant": "exact", "epoch": 5, "val": {"accuracy": 0.9725, "cross_entropy": 0.10161488093648638, "documents": 56000}}
+{"variant": "exact", "epoch": 6, "step": 0, "loss": 0.1004299744963646}
+{"variant": "exact", "epoch": 6, "step": 200, "loss": 0.09020978957414627}
+{"variant": "exact", "epoch": 6, "step": 400, "loss": 0.08274528384208679}
+{"variant": "exact", "epoch": 6, "step": 600, "loss": 0.07714901864528656}
+{"variant": "exact", "epoch": 6, "step": 800, "loss": 0.06600020080804825}
+{"variant": "exact", "epoch": 6, "val": {"accuracy": 0.9737857142857143, "cross_entropy": 0.09674289518594742, "documents": 56000}}
+{"variant": "exact", "epoch": 7, "step": 0, "loss": 0.08336324989795685}
+{"variant": "exact", "epoch": 7, "step": 200, "loss": 0.075904481112957}
+{"variant": "exact", "epoch": 7, "step": 400, "loss": 0.075850710272789}
+{"variant": "exact", "epoch": 7, "step": 600, "loss": 0.08021748065948486}
+{"variant": "exact", "epoch": 7, "step": 800, "loss": 0.08210714161396027}
+{"variant": "exact", "epoch": 7, "val": {"accuracy": 0.9751785714285715, "cross_entropy": 0.09349433711596898, "documents": 56000}}
+{"variant": "exact", "epoch": 8, "step": 0, "loss": 0.058855652809143066}
+{"variant": "exact", "epoch": 8, "step": 200, "loss": 0.0785742923617363}
+{"variant": "exact", "epoch": 8, "step": 400, "loss": 0.08531559258699417}
+{"variant": "exact", "epoch": 8, "step": 600, "loss": 0.06211508810520172}
+{"variant": "exact", "epoch": 8, "step": 800, "loss": 0.06423527747392654}
+{"variant": "exact", "epoch": 8, "val": {"accuracy": 0.9756785714285714, "cross_entropy": 0.09210868598733629, "documents": 56000}}
+{"variant": "exact", "epoch": 9, "step": 0, "loss": 0.07438439130783081}
+{"variant": "exact", "epoch": 9, "step": 200, "loss": 0.09112490713596344}
+{"variant": "exact", "epoch": 9, "step": 400, "loss": 0.06263038516044617}
+{"variant": "exact", "epoch": 9, "step": 600, "loss": 0.10433858633041382}
+{"variant": "exact", "epoch": 9, "step": 800, "loss": 0.06647931039333344}
+{"variant": "exact", "epoch": 9, "val": {"accuracy": 0.9763214285714286, "cross_entropy": 0.09054183025019509, "documents": 56000}}
+{"variant": "exact", "epoch": 10, "step": 0, "loss": 0.07447057962417603}
+{"variant": "exact", "epoch": 10, "step": 200, "loss": 0.06794124096632004}
+{"variant": "exact", "epoch": 10, "step": 400, "loss": 0.08984079211950302}
+{"variant": "exact", "epoch": 10, "step": 600, "loss": 0.0722058117389679}
+{"variant": "exact", "epoch": 10, "step": 800, "loss": 0.06020606309175491}
+{"variant": "exact", "epoch": 10, "val": {"accuracy": 0.9762678571428571, "cross_entropy": 0.09038750698736736, "documents": 56000}}
+{"done": "exact", "accuracy": 0.9765714285714285, "cross_entropy": 0.09029561308452061, "documents": 70000, "seconds": 445.9065697789192, "peak_gpu_allocated": 17583799808}

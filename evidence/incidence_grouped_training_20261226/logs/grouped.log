@@ -1,0 +1,63 @@
+dbpedia_grouped_train.py:115: UserWarning: Sparse invariant checks are implicitly disabled. Memory errors (e.g. SEGFAULT) will occur when operating on a sparse tensor which violates the invariants, but checks incur performance overhead. To silence this warning, explicitly opt in or out. See `torch.sparse.check_sparse_tensor_invariants.__doc__` for guidance.  (Triggered internally at /pytorch/aten/src/ATen/Context.cpp:760.)
+  g=emb.weight.grad.coalesce(); idx=g.indices()[0]; vals=g.values()/gs[idx,None]; emb.weight.grad=torch.sparse_coo_tensor(g.indices(),vals,g.shape,device=device)
+{"variant": "grouped", "epoch": 1, "step": 0, "loss": 2.6390573978424072}
+{"variant": "grouped", "epoch": 1, "step": 200, "loss": 1.851978063583374}
+{"variant": "grouped", "epoch": 1, "step": 400, "loss": 0.9391275644302368}
+{"variant": "grouped", "epoch": 1, "step": 600, "loss": 0.6268012523651123}
+{"variant": "grouped", "epoch": 1, "step": 800, "loss": 0.4289781451225281}
+{"variant": "grouped", "epoch": 1, "val": {"accuracy": 0.915875, "cross_entropy": 0.2928447786058698, "documents": 56000}}
+{"variant": "grouped", "epoch": 2, "step": 0, "loss": 0.33709779381752014}
+{"variant": "grouped", "epoch": 2, "step": 200, "loss": 0.27917176485061646}
+{"variant": "grouped", "epoch": 2, "step": 400, "loss": 0.23662292957305908}
+{"variant": "grouped", "epoch": 2, "step": 600, "loss": 0.22410041093826294}
+{"variant": "grouped", "epoch": 2, "step": 800, "loss": 0.2054629623889923}
+{"variant": "grouped", "epoch": 2, "val": {"accuracy": 0.9559464285714285, "cross_entropy": 0.15567008573668345, "documents": 56000}}
+{"variant": "grouped", "epoch": 3, "step": 0, "loss": 0.2114497721195221}
+{"variant": "grouped", "epoch": 3, "step": 200, "loss": 0.15480650961399078}
+{"variant": "grouped", "epoch": 3, "step": 400, "loss": 0.15225768089294434}
+{"variant": "grouped", "epoch": 3, "step": 600, "loss": 0.14294299483299255}
+{"variant": "grouped", "epoch": 3, "step": 800, "loss": 0.1243412047624588}
+{"variant": "grouped", "epoch": 3, "val": {"accuracy": 0.9645714285714285, "cross_entropy": 0.12490636498587472, "documents": 56000}}
+{"variant": "grouped", "epoch": 4, "step": 0, "loss": 0.17606118321418762}
+{"variant": "grouped", "epoch": 4, "step": 200, "loss": 0.11224573105573654}
+{"variant": "grouped", "epoch": 4, "step": 400, "loss": 0.1250665932893753}
+{"variant": "grouped", "epoch": 4, "step": 600, "loss": 0.08775085210800171}
+{"variant": "grouped", "epoch": 4, "step": 800, "loss": 0.10442785173654556}
+{"variant": "grouped", "epoch": 4, "val": {"accuracy": 0.9701607142857143, "cross_entropy": 0.10857493561506272, "documents": 56000}}
+{"variant": "grouped", "epoch": 5, "step": 0, "loss": 0.13476860523223877}
+{"variant": "grouped", "epoch": 5, "step": 200, "loss": 0.09429629147052765}
+{"variant": "grouped", "epoch": 5, "step": 400, "loss": 0.10422258079051971}
+{"variant": "grouped", "epoch": 5, "step": 600, "loss": 0.1367279589176178}
+{"variant": "grouped", "epoch": 5, "step": 800, "loss": 0.11377651989459991}
+{"variant": "grouped", "epoch": 5, "val": {"accuracy": 0.9725, "cross_entropy": 0.10162235332386835, "documents": 56000}}
+{"variant": "grouped", "epoch": 6, "step": 0, "loss": 0.10043641924858093}
+{"variant": "grouped", "epoch": 6, "step": 200, "loss": 0.09020977467298508}
+{"variant": "grouped", "epoch": 6, "step": 400, "loss": 0.08274156600236893}
+{"variant": "grouped", "epoch": 6, "step": 600, "loss": 0.07715058326721191}
+{"variant": "grouped", "epoch": 6, "step": 800, "loss": 0.0659952387213707}
+{"variant": "grouped", "epoch": 6, "val": {"accuracy": 0.9737857142857143, "cross_entropy": 0.09675263280527932, "documents": 56000}}
+{"variant": "grouped", "epoch": 7, "step": 0, "loss": 0.08337965607643127}
+{"variant": "grouped", "epoch": 7, "step": 200, "loss": 0.07590977102518082}
+{"variant": "grouped", "epoch": 7, "step": 400, "loss": 0.07584885507822037}
+{"variant": "grouped", "epoch": 7, "step": 600, "loss": 0.08021493256092072}
+{"variant": "grouped", "epoch": 7, "step": 800, "loss": 0.08210618793964386}
+{"variant": "grouped", "epoch": 7, "val": {"accuracy": 0.9751785714285715, "cross_entropy": 0.09350705072709492, "documents": 56000}}
+{"variant": "grouped", "epoch": 8, "step": 0, "loss": 0.05885323882102966}
+{"variant": "grouped", "epoch": 8, "step": 200, "loss": 0.07857665419578552}
+{"variant": "grouped", "epoch": 8, "step": 400, "loss": 0.08530843257904053}
+{"variant": "grouped", "epoch": 8, "step": 600, "loss": 0.06211273744702339}
+{"variant": "grouped", "epoch": 8, "step": 800, "loss": 0.06424006819725037}
+{"variant": "grouped", "epoch": 8, "val": {"accuracy": 0.9756785714285714, "cross_entropy": 0.09212437385320664, "documents": 56000}}
+{"variant": "grouped", "epoch": 9, "step": 0, "loss": 0.07438098639249802}
+{"variant": "grouped", "epoch": 9, "step": 200, "loss": 0.09112747013568878}
+{"variant": "grouped", "epoch": 9, "step": 400, "loss": 0.0626271516084671}
+{"variant": "grouped", "epoch": 9, "step": 600, "loss": 0.1043551117181778}
+{"variant": "grouped", "epoch": 9, "step": 800, "loss": 0.0665082111954689}
+{"variant": "grouped", "epoch": 9, "val": {"accuracy": 0.9763035714285714, "cross_entropy": 0.0905616312793323, "documents": 56000}}
+{"variant": "grouped", "epoch": 10, "step": 0, "loss": 0.0744834840297699}
+{"variant": "grouped", "epoch": 10, "step": 200, "loss": 0.0679323822259903}
+{"variant": "grouped", "epoch": 10, "step": 400, "loss": 0.08983689546585083}
+{"variant": "grouped", "epoch": 10, "step": 600, "loss": 0.07221268862485886}
+{"variant": "grouped", "epoch": 10, "step": 800, "loss": 0.06021445244550705}
+{"variant": "grouped", "epoch": 10, "val": {"accuracy": 0.97625, "cross_entropy": 0.09041714411973953, "documents": 56000}}
+{"done": "grouped", "accuracy": 0.9765714285714285, "cross_entropy": 0.09032624963862555, "documents": 70000, "seconds": 138.19767141342163, "peak_gpu_allocated": 4761499136}

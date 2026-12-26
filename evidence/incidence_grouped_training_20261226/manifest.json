@@ -1,0 +1,70 @@
+{
+  "schema": "incidence-grouped-training-v1",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "39cc037445cc11e092610c7d30d1118dd0a9d8e522c1392a419dabfce4ec4e25",
+      "bytes": 2695
+    },
+    {
+      "path": "environment.json",
+      "sha256": "c8aa15723def2bb16f14eeb02180114c5c32bbf59a2109d9c2eedacd369ea1f2",
+      "bytes": 210
+    },
+    {
+      "path": "logs/exact.log",
+      "sha256": "606a0191f4da69042520709c67de45f24dadd60c946c4d594b288ad0d75bbbd9",
+      "bytes": 5187
+    },
+    {
+      "path": "logs/exact_remeasure.log",
+      "sha256": "14854640a6f85590218fb24bf344ada53eb08353ed45c0a06ba6584a43e13f63",
+      "bytes": 5185
+    },
+    {
+      "path": "logs/grouped.log",
+      "sha256": "69736278f89ae40caf4663d9ccf9bfbb907ea631c34b94ceffe4fc62effbb237",
+      "bytes": 5888
+    },
+    {
+      "path": "logs/grouped_remeasure.log",
+      "sha256": "880246ac1896ba59188ca44ffa5edcc655c56fc06ce4940e8c65fe53d0cdcf7a",
+      "bytes": 5888
+    },
+    {
+      "path": "protocol.json",
+      "sha256": "90477ddbf7a9811e45507f6655fadf10f95a2a4c3fdbe8a2c2909cdbc6f93b03",
+      "bytes": 898
+    },
+    {
+      "path": "results/agnews_full/lr10_exact.json",
+      "sha256": "d6c224732855ad7d416f79b046c3ff2c224a7ead221426453156f6a47685889c",
+      "bytes": 2839
+    },
+    {
+      "path": "results/agnews_full/lr10_grouped.json",
+      "sha256": "1fc1e8eea2cdbcdb54f607e0fe095bc2814e1276a26e1a9b32767a498898cabf",
+      "bytes": 2837
+    },
+    {
+      "path": "results/dbpedia/exact.json",
+      "sha256": "3ba889b3619a9d9bbd78d3811b9560c82efe41e87560075482f42a3fb8e3f1ca",
+      "bytes": 2994
+    },
+    {
+      "path": "results/dbpedia/grouped.json",
+      "sha256": "64aac1587473f360ccc4c382dc55ec2cc7d92893b25e4047e74efe059dd42014",
+      "bytes": 2970
+    },
+    {
+      "path": "src/dbpedia_grouped_train.py",
+      "sha256": "6134bfe14476ae7b17f899cdb12787e1325d2901c4947b572c1fa3ab123ebaf4",
+      "bytes": 11945
+    },
+    {
+      "path": "src/run_agnews_two_experiments.py",
+      "sha256": "35d1a3355afd6e4fcf1355770ca4fa24dea9c45fe4f95a79f53c8d52e982c8ab",
+      "bytes": 13427
+    }
+  ]
+}
