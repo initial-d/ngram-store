@@ -2,7 +2,7 @@
   "cost_assumptions": "Existing CPU and existing trained vectors; no training, GPU work, downloads or paid services",
   "environment": {
     "analysis_source_sha256": "b37a8a1cfdaf63f475d27ca633aac3d6d4d82f366110ae661a626e2b0c986924",
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python -m tools.analyze_conditional_similarity checkpoints --training-root /llm-align/duyimin/ngram-cross-corpus-20261102/training --output /llm-align/duyimin/ngram-conditional-similarity-20261109/refined-enwik8 --native-library /llm-align/duyimin/ngram-conditional-similarity-20261109/source/build/libmeft_rows.so",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python -m tools.analyze_conditional_similarity checkpoints --training-root ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/training --output ${REMOTE_WORKDIR}/ngram-conditional-similarity-20261109/refined-enwik8 --native-library ${REMOTE_WORKDIR}/ngram-conditional-similarity-20261109/source/build/libmeft_rows.so",
     "commit": "f2b2727bc79b6aa8c3a9467659fed2acfedcc4a6",
     "cpu": "AMD EPYC 7742 64-Core Processor",
     "gpu": "unused",

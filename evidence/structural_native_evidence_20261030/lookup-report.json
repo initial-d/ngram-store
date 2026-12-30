@@ -1,7 +1,7 @@
 {
   "category": "trained SGNS/GRU key traces; C++ serving-index-only ablation",
   "commit": "e23315b66c31e510c4f6d0049c17059d624deae5",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cuda-20261030/preparation/structural-memory/study/hash-source/tools/benchmark_structural_lookup.py --memory-report ../source/artifacts/structural-native-20261030/report.json --sgns-dir ../source/artifacts/native-ngram-20261018/trained-reference --gru-dir ../source/artifacts/causal-lm-compression-20261024 --corpus ../source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --structural-library build/libmeft_structural.so --output ../source/artifacts/structural-native-20261030/lookup-report.json --repeat 120",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/structural-memory/study/hash-source/tools/benchmark_structural_lookup.py --memory-report ../source/artifacts/structural-native-20261030/report.json --sgns-dir ../source/artifacts/native-ngram-20261018/trained-reference --gru-dir ../source/artifacts/causal-lm-compression-20261024 --corpus ../source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --structural-library build/libmeft_structural.so --output ../source/artifacts/structural-native-20261030/lookup-report.json --repeat 120",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "pytorch": "2.11.0+cu130",
   "numpy": "2.2.6",

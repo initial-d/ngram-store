@@ -1,6 +1,6 @@
 {
   "source_commit": "3f0770cd99b08b3d0465ff26d9d474308124fdd1",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python -m tools.benchmark_certified_serving --worker /llm-align/duyimin/ngram-store-serving-20261103/results/external-job.json",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python -m tools.benchmark_certified_serving --worker ${REMOTE_WORKDIR}/ngram-store-serving-20261103/results/external-job.json",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "numpy": "2.2.6",
   "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
@@ -21,18 +21,18 @@
     "maximum_bag_occurrences": 594,
     "empty_bags": 0,
     "domain_sha256": "4faabf557ad3bbc67da96a5d71f0cc7a78b1066713efa51f7d934aa9bcf01a5d",
-    "source": "/llm-align/duyimin/meft-cpu-capacity-20261030/training2/trained.f32",
+    "source": "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2/trained.f32",
     "source_sha256": "0e5d4be0b156c5e9f0d745292876e48f78772c599d97902619123512955d82fc",
-    "ids": "/llm-align/duyimin/ngram-external-build-20261102/inputs/1855907/ids.u64",
-    "offsets": "/llm-align/duyimin/ngram-external-build-20261102/inputs/1855907/offsets.u64",
+    "ids": "${REMOTE_WORKDIR}/ngram-external-build-20261102/inputs/1855907/ids.u64",
+    "offsets": "${REMOTE_WORKDIR}/ngram-external-build-20261102/inputs/1855907/offsets.u64",
     "ids_sha256": "5765960f4f6dfb9da9f9ddd39568d547904674cbfeac1fff9abd6e8977664e5c",
     "offsets_sha256": "3061579a3b0dd4ba993707708d1d2069a1d8907e906d008715279fbac954e552"
   },
   "job": {
     "method": "external",
-    "input": "/llm-align/duyimin/ngram-external-build-20261102/inputs/1855907/input.json",
-    "output": "/llm-align/duyimin/ngram-store-serving-20261103/results/external",
-    "report": "/llm-align/duyimin/ngram-store-serving-20261103/results/external.json"
+    "input": "${REMOTE_WORKDIR}/ngram-external-build-20261102/inputs/1855907/input.json",
+    "output": "${REMOTE_WORKDIR}/ngram-store-serving-20261103/results/external",
+    "report": "${REMOTE_WORKDIR}/ngram-store-serving-20261103/results/external.json"
   },
   "result": {
     "schema_version": 1,

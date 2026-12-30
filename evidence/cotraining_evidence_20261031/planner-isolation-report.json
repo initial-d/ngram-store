@@ -1,6 +1,6 @@
 {
   "source_commit": "29b2c1f64eba6201dd3ef38e8d2931d8cb5ce534",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-cotraining-20261031/isolation-source/tools/benchmark_cotraining_planner.py --checkpoint-root /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --output-dir /llm-align/duyimin/ngram-cotraining-20261031/planner-isolation --native-library /llm-align/duyimin/ngram-cotraining-20261031/source/build/librows.so --structural-library /llm-align/duyimin/ngram-cotraining-20261031/source/build/libstructural.so",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-cotraining-20261031/isolation-source/tools/benchmark_cotraining_planner.py --checkpoint-root ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --output-dir ${REMOTE_WORKDIR}/ngram-cotraining-20261031/planner-isolation --native-library ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/build/librows.so --structural-library ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/build/libstructural.so",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "torch": "2.11.0+cu130",
   "numpy": "2.2.6",

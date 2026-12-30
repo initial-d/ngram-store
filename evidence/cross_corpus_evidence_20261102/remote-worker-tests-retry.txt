@@ -11,10 +11,10 @@ test_wrapped_embedding_and_weighted_bag_survive_copy (tests.test_worker_memory.W
 ERROR: test_spawn_uses_separate_handles_and_captured_paths (tests.test_worker_memory.WorkerMemoryTest.test_spawn_uses_separate_handles_and_captured_paths) (backend='python')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/llm-align/duyimin/ngram-cross-corpus-20261102/evaluation-source/tests/test_worker_memory.py", line 130, in test_spawn_uses_separate_handles_and_captured_paths
+  File "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/evaluation-source/tests/test_worker_memory.py", line 130, in test_spawn_uses_separate_handles_and_captured_paths
     pid, output = queue.get(timeout=30)
                   ^^^^^^^^^^^^^^^^^^^^^
-  File "/llm-align/duyimin/miniconda3/envs/gemma4/lib/python3.11/multiprocessing/queues.py", line 114, in get
+  File "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/lib/python3.11/multiprocessing/queues.py", line 114, in get
     raise Empty
 _queue.Empty
 

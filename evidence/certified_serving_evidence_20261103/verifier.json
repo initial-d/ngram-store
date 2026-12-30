@@ -1,6 +1,6 @@
 {
   "source_commit": "3f0770cd99b08b3d0465ff26d9d474308124fdd1",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python -m tools.benchmark_certified_serving --verify --input /llm-align/duyimin/ngram-external-build-20261102/inputs/1855907/input.json --store /llm-align/duyimin/ngram-store-serving-20261103/results/external --previous /llm-align/duyimin/ngram-cotraining-20261031/large-results/certified-raw-blocks --bags /llm-align/duyimin/ngram-cross-corpus-20261102/large-native-bags.json --native-library /llm-align/duyimin/ngram-store-serving-20261103/librows.so --output /llm-align/duyimin/ngram-store-serving-20261103/verifier.json",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python -m tools.benchmark_certified_serving --verify --input ${REMOTE_WORKDIR}/ngram-external-build-20261102/inputs/1855907/input.json --store ${REMOTE_WORKDIR}/ngram-store-serving-20261103/results/external --previous ${REMOTE_WORKDIR}/ngram-cotraining-20261031/large-results/certified-raw-blocks --bags ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/large-native-bags.json --native-library ${REMOTE_WORKDIR}/ngram-store-serving-20261103/librows.so --output ${REMOTE_WORKDIR}/ngram-store-serving-20261103/verifier.json",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "numpy": "2.2.6",
   "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",

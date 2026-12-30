@@ -1,5 +1,5 @@
 `torch_dtype` is deprecated! Use `dtype` instead!
-Some weights of EngramQwenForCausalLM were not initialized from the model checkpoint at /Users/duyimin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca and are newly initialized: ['model.engram_layers.1.key_projs.0.bias', 'model.engram_layers.1.key_projs.0.weight', 'model.engram_layers.1.multi_head_embedding.embedding.weight', 'model.engram_layers.1.multi_head_embedding.offsets', 'model.engram_layers.1.norm1.0.weight', 'model.engram_layers.1.norm2.0.weight', 'model.engram_layers.1.short_conv.conv.weight', 'model.engram_layers.1.short_conv.norms.0.weight', 'model.engram_layers.1.value_proj.bias', 'model.engram_layers.1.value_proj.weight']
+Some weights of EngramQwenForCausalLM were not initialized from the model checkpoint at ${LOCAL_WORKDIR}/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca and are newly initialized: ['model.engram_layers.1.key_projs.0.bias', 'model.engram_layers.1.key_projs.0.weight', 'model.engram_layers.1.multi_head_embedding.embedding.weight', 'model.engram_layers.1.multi_head_embedding.offsets', 'model.engram_layers.1.norm1.0.weight', 'model.engram_layers.1.norm2.0.weight', 'model.engram_layers.1.short_conv.conv.weight', 'model.engram_layers.1.short_conv.norms.0.weight', 'model.engram_layers.1.value_proj.bias', 'model.engram_layers.1.value_proj.weight']
 You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
 step 1/32: loss=4.482777
 step 2/32: loss=5.104952
@@ -33,20 +33,20 @@ step 29/32: loss=5.200933
 step 30/32: loss=5.441249
 step 31/32: loss=4.397096
 step 32/32: loss=4.926625
-The tokenizer you are loading from '/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/artifacts/tinyengram-qwen-20261030/checkpoint' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
-Report: /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/artifacts/tinyengram-qwen-20261030/report.json
+The tokenizer you are loading from '${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/artifacts/tinyengram-qwen-20261030/checkpoint' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Report: ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/artifacts/tinyengram-qwen-20261030/report.json
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/train_tinyengram_reference.py", line 206, in <module>
+  File "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/train_tinyengram_reference.py", line 206, in <module>
     main()
-  File "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/train_tinyengram_reference.py", line 192, in main
+  File "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/train_tinyengram_reference.py", line 192, in main
     name: verify(resident, mapped, encoded[name][:, :args.eval_tokens], args.decode_tokens)
           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/tmp/projects-push-20261028-venv/lib/python3.12/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
     return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/train_tinyengram_reference.py", line 55, in verify
+  File "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/train_tinyengram_reference.py", line 55, in verify
     torch.testing.assert_close(cached, reference, rtol=2e-4, atol=2e-5)
   File "/tmp/projects-push-20261028-venv/lib/python3.12/site-packages/torch/testing/_comparison.py", line 1689, in assert_close
     raise error_metas[0].to_error(msg)

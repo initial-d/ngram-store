@@ -1,10 +1,10 @@
 set -euo pipefail
-TASK=/llm-align/duyimin/ngram-cotraining-20261031
-PY=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+TASK=${REMOTE_WORKDIR}/ngram-cotraining-20261031
+PY=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 "$PY" - <<'PY'
 import json,os,signal,time
 from pathlib import Path
-root=Path('/llm-align/duyimin/ngram-cotraining-20261031')
+root=Path('${REMOTE_WORKDIR}/ngram-cotraining-20261031')
 records=[]
 for proc in Path('/proc').iterdir():
     if not proc.name.isdigit():
@@ -35,7 +35,7 @@ export OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1
 (
- "$PY" -m tools.benchmark_cotraining_layout --output-dir "$TASK/layout-large-sequential" --native-library "$TASK/source/build/librows.so" --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --partition-path "$TASK/large-results/certified-groups/domain.npz" > "$TASK/layout-large-sequential.log" 2>&1 && echo passed > "$TASK/layout-large-sequential.status" || echo failed > "$TASK/layout-large-sequential.status"
+ "$PY" -m tools.benchmark_cotraining_layout --output-dir "$TASK/layout-large-sequential" --native-library "$TASK/source/build/librows.so" --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --partition-path "$TASK/large-results/certified-groups/domain.npz" > "$TASK/layout-large-sequential.log" 2>&1 && echo passed > "$TASK/layout-large-sequential.status" || echo failed > "$TASK/layout-large-sequential.status"
 ) &
 (
  "$PY" -m unittest discover -s tests > "$TASK/map-full-tests.txt" 2>&1 && echo passed > "$TASK/map-tests.status" || echo failed > "$TASK/map-tests.status"

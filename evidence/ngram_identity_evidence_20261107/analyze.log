@@ -30,4 +30,4 @@ comparison qwen35 1024 hash H_delta_pp 0.3330507270307814 CI_pp [-0.564570553921
 comparison qwen35 1024 hash-native-oov H_delta_pp 1.7638945490159985 CI_pp [0.937953552765522, 2.6181124842558017] NS_delta_pp -0.8034744842561614 conservative_gate True
 comparison qwen35 20877 hash H_delta_pp 1.2433138776951291 CI_pp [0.8688237315180027, 1.679031294029439] NS_delta_pp 1.4490748132773734 conservative_gate True
 comparison qwen35 20877 hash-native-oov H_delta_pp 4.045109069533581 CI_pp [3.654949326029337, 4.402452164078749] NS_delta_pp 1.7221069065244565 conservative_gate True
-saved /llm-align/duyimin/ngram-identity-vs-hash-20261107/final-audit/final-analysis.json
+saved ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/final-audit/final-analysis.json

@@ -2,7 +2,7 @@
   "cost_assumptions": "Existing CPU and existing trained vectors; no training, GPU work, downloads or paid services",
   "environment": {
     "analysis_source_sha256": "d5e2a6ca088abcc3d9ed6a2e7d93cb64f5a24a08012b74dd28eaf1c88921efc1",
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python -m tools.analyze_conditional_similarity qwen --training-root /llm-align/duyimin/ngram-native-real-20261109/results --output /llm-align/duyimin/ngram-conditional-similarity-20261109/qwen --upstream /llm-align/duyimin/ngram-native-real-20261109/upstream",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python -m tools.analyze_conditional_similarity qwen --training-root ${REMOTE_WORKDIR}/ngram-native-real-20261109/results --output ${REMOTE_WORKDIR}/ngram-conditional-similarity-20261109/qwen --upstream ${REMOTE_WORKDIR}/ngram-native-real-20261109/upstream",
     "commit": "50b02aa4d0c20149cf2d9d71b243a2abea4a1137",
     "cpu": "AMD EPYC 7742 64-Core Processor",
     "gpu": "unused",

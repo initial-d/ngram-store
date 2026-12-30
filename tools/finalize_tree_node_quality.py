@@ -131,9 +131,9 @@ def publish(args):
     assert analysis['source_factorial_report_sha256'] == digest(args.mechanism / 'report.json')
     args.output.mkdir(parents=True, exist_ok=False)
     replacements = sorted(((str(args.frontier.parent), '${RUN_ROOT}'),
-        ('/llm-align/duyimin/ngram-cross-corpus-20261102/training', '${TRAINING_ROOT}'),
-        ('/llm-align/duyimin/ngram-counterfact-capacity-20261106/env', '${ENV_ROOT}'),
-        ('/llm-align/duyimin/meft-cpu-capacity-20261030/enwik8.zip', '${CORPUS_ZIP}')),
+        ('${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/training', '${TRAINING_ROOT}'),
+        ('${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env', '${ENV_ROOT}'),
+        ('${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/enwik8.zip', '${CORPUS_ZIP}')),
         key=lambda v: -len(v[0]))
     def public(value):
         if isinstance(value, dict):
@@ -143,7 +143,7 @@ def publish(args):
         if isinstance(value, str):
             for a, b in replacements:
                 value = value.replace(a, b)
-            if '/llm-align/' in value:
+            if '${REMOTE_ROOT}/' in value:
                 raise ValueError('unredacted remote path outside explicit replacements')
         return value
     private_hashes = {}

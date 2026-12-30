@@ -1,7 +1,7 @@
 {
   "category": "public-text trained reference n-gram experiment; not Engram or original C++ reproduction",
   "commit": "edee7b2ad4608db40308a2b3ad801b5ec1b51464",
-  "command": "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/train_ngram_similarity.py --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --output-dir artifacts/native-ngram-20261018/trained-pilot2 --max-orders 4 --seeds 7 --steps 200",
+  "command": "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/train_ngram_similarity.py --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --output-dir artifacts/native-ngram-20261018/trained-pilot2 --max-orders 4 --seeds 7 --steps 200",
   "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
   "corpus_bytes": 1115394,
   "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",

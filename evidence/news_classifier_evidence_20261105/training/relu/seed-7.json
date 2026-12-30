@@ -94,13 +94,13 @@
     }
   ],
   "command_argv": [
-    "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python",
+    "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python",
     "-m",
     "tools.train_news_classifier",
     "--data",
-    "/llm-align/duyimin/ngram-news-app-20261105/data",
+    "${REMOTE_WORKDIR}/ngram-news-app-20261105/data",
     "--output",
-    "/llm-align/duyimin/ngram-news-app-20261105/training-relu",
+    "${REMOTE_WORKDIR}/ngram-news-app-20261105/training-relu",
     "--activation",
     "relu",
     "--source-commit",

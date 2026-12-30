@@ -1,10 +1,10 @@
 #!/bin/bash
 set -eu
-ROOT=/llm-align/duyimin/ngram-qwen-joint-20261106
-PY=/llm-align/duyimin/meft-cuda-20261030/compat/bin/python
+ROOT=${REMOTE_WORKDIR}/ngram-qwen-joint-20261106
+PY=${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python
 cd "$ROOT/source"
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8
-export MEFT_TINYENGRAM_SOURCE=/llm-align/duyimin/meft-cuda-20261030/upstream
+export MEFT_TINYENGRAM_SOURCE=${REMOTE_WORKDIR}/meft-cuda-20261030/upstream
 run_control() {
  uuid=$1
  seed=$2
@@ -14,9 +14,9 @@ run_control() {
  if test "$control" != full; then args=(--prefix-from "$ROOT/full-seed$seed"); fi
  rc=0
  env CUDA_VISIBLE_DEVICES="$uuid" "$PY" -m tools.train_tinyengram_joint --device cuda --seed "$seed" --control "$control" \
-  --base-model /llm-align/open_models/Qwen3/Qwen3-0.6B \
-  --corpus /llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt \
-  --upstream-dir /llm-align/duyimin/meft-cuda-20261030/upstream \
+  --base-model ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B \
+  --corpus ${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt \
+  --upstream-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream \
   --native-library "$ROOT/libmeft_rows.so" --protocol docs/qwen_joint_gpu_protocol_20261106.json \
   "${args[@]}" --output-dir "$output" > "$output.log" 2>&1 || rc=$?
  printf '%s\n' "$rc" > "$output.exit-code"

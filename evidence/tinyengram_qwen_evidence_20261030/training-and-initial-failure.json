@@ -1,6 +1,6 @@
 {
   "all_memory_rows_byte_exact": true,
-  "base_model": "/Users/duyimin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
+  "base_model": "${LOCAL_WORKDIR}/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca",
   "bundle": {
     "file_count": 21,
     "layers": {
@@ -20,7 +20,7 @@
     "manifest_sha256": "cdb970a1d030be8956bdead60fd70b692b6ed830b3ea96f5cde5dd602d4c33a0"
   },
   "code_sha": "21ec99a41035890246ffeacf6973f227db5f2da7",
-  "command": "/tmp/projects-push-20261028-venv/bin/python -m tools.train_tinyengram_reference --base-model /Users/duyimin/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --upstream-dir /tmp/meft-tinyengram-source-20261030 --native-library build/libmeft_rows.dylib --output-dir artifacts/tinyengram-qwen-20261030 --train-device mps --train-steps 32 --sequence-length 32 --eval-tokens 32 --decode-tokens 8 --threads 4",
+  "command": "/tmp/projects-push-20261028-venv/bin/python -m tools.train_tinyengram_reference --base-model ${LOCAL_WORKDIR}/.cache/huggingface/hub/models--Qwen--Qwen3-0.6B/snapshots/c1899de289a04d12100db370d81485cdf75e47ca --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --upstream-dir /tmp/meft-tinyengram-source-20261030 --native-library build/libmeft_rows.dylib --output-dir artifacts/tinyengram-qwen-20261030 --train-device mps --train-steps 32 --sequence-length 32 --eval-tokens 32 --decode-tokens 8 --threads 4",
   "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
   "elapsed_seconds": 22.122707000002265,
   "environment": {

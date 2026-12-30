@@ -78,10 +78,10 @@ On the existing registered experiment workspace, compile both libraries using
 disables only XOR prefixes. Run:
 
 ```sh
-PYTHONPATH=/llm-align/duyimin/ngram-sparse-xor-20261115/runtime \
-  /llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python \
+PYTHONPATH=${REMOTE_WORKDIR}/ngram-sparse-xor-20261115/runtime \
+  ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python \
   evidence/native_direct_gather_20261115/scripts/run_raw.py \
-  --work /llm-align/duyimin/ngram-sparse-xor-20261115 \
+  --work ${REMOTE_WORKDIR}/ngram-sparse-xor-20261115 \
   --commit 4a89d3c55b77ce36830872271cdf726324ab2e49
 ```
 

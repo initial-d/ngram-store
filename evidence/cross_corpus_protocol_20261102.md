@@ -73,7 +73,7 @@ Keep the reducer and codec files unchanged. Native plan construction may be
 measured separately; do not infer native serving acceleration from a FAISS
 adapter or from compilation alone.
 
-All work uses CPU under `/llm-align/duyimin/ngram-cross-corpus-20261102`,
+All work uses CPU under `${REMOTE_WORKDIR}/ngram-cross-corpus-20261102`,
 `CUDA_VISIBLE_DEVICES=''`, no GPU process inspection/stopping. Shared warm
 CPU timings are not exclusive/cold-page/production LLM measurements. Record
 source SHA, exact commands, source/corpus/model hashes, OS/CPU, package versions,

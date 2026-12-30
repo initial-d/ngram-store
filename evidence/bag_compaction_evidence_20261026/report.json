@@ -92,7 +92,7 @@
       "sample_double_oracle_max_abs_error": 9.934107469966591e-08,
       "output_sha256": "158d0045c54463249e725c17546bdfd77e67271caf2f9a512694d351da90be6e",
       "last_query_native_counters": null,
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker resident-bag --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker resident-bag --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-gather",
@@ -134,7 +134,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1044480
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-gather --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-gather --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-unique-sort",
@@ -176,7 +176,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1044480
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique-sort --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique-sort --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-unique",
@@ -218,7 +218,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1044480
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-bag",
@@ -260,7 +260,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1044480
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-bag",
@@ -302,7 +302,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1044480
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 16384 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 4 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 16384 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "resident-bag",
@@ -339,7 +339,7 @@
       "sample_double_oracle_max_abs_error": 1.1920928955078125e-07,
       "output_sha256": "94420bb9acc314fd856997df3e0a47ce16142cda6dc19fc50f0179a06561a61f",
       "last_query_native_counters": null,
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker resident-bag --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker resident-bag --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-gather",
@@ -381,7 +381,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1042944
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-gather --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-gather --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-unique-sort",
@@ -423,7 +423,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1042944
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique-sort --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique-sort --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-unique",
@@ -465,7 +465,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1042944
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-bag",
@@ -507,7 +507,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1048576
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-bag",
@@ -549,7 +549,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1042944
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 16384 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 8 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 16384 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "resident-bag",
@@ -586,7 +586,7 @@
       "sample_double_oracle_max_abs_error": 1.1920928955078125e-07,
       "output_sha256": "1bc5f29ae6eee58050d5f209fc49622048d53c2ecb433a50eab15e872a56ffe3",
       "last_query_native_counters": null,
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker resident-bag --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker resident-bag --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-gather",
@@ -628,7 +628,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1036288
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-gather --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-gather --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-unique-sort",
@@ -670,7 +670,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1036288
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique-sort --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique-sort --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-unique",
@@ -712,7 +712,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1036288
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-unique --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-bag",
@@ -754,7 +754,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1048576
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 1024 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     },
     {
       "mode": "mapped-bag",
@@ -796,7 +796,7 @@
         "cache_hits": 0,
         "cache_payload_bytes": 1048576
       },
-      "command": "/tmp/projects-push-20261023-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 16384 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
+      "command": "/tmp/projects-push-20261023-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_embedding_bag.py --worker mapped-bag --order 12 --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --seed 3 --bags 32768 --chunk-rows 16384 --cache-bytes 4194304 --warmup 2 --repeat 5 --json-out /tmp/meft-compaction-20261026.json"
     }
   ],
   "task_quality": [

@@ -1,7 +1,7 @@
 {
   "status": "completed",
   "source_commit": "9734ec191f3820e003a220769e8a492150c294cd",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-external-build-20261102/source4/tools/verify_external_incidence.py --build /llm-align/duyimin/ngram-external-build-20261102/results2/1855907-external-64 --previous-store /llm-align/duyimin/ngram-cotraining-20261031/large-results/certified-raw-blocks --bags /llm-align/duyimin/ngram-cross-corpus-20261102/large-native-bags.json --expected-trace-sha256 cedaa2f0ac19ceedfea4eda07139204d8c179d84e3f33e213811168cd93f83fe --native-library /llm-align/duyimin/ngram-cotraining-20261031/source/build/librows.so --output /llm-align/duyimin/ngram-external-build-20261102/native-verifier4.json",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-external-build-20261102/source4/tools/verify_external_incidence.py --build ${REMOTE_WORKDIR}/ngram-external-build-20261102/results2/1855907-external-64 --previous-store ${REMOTE_WORKDIR}/ngram-cotraining-20261031/large-results/certified-raw-blocks --bags ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/large-native-bags.json --expected-trace-sha256 cedaa2f0ac19ceedfea4eda07139204d8c179d84e3f33e213811168cd93f83fe --native-library ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/build/librows.so --output ${REMOTE_WORKDIR}/ngram-external-build-20261102/native-verifier4.json",
   "device": "cpu",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "numpy": "2.2.6",

@@ -31,7 +31,7 @@
       "--source-commit",
       "fbdba2d7ab1514c822ea853ab966a696c855849d",
       "--native-library",
-      "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/build/libmeft_rows.dylib"
+      "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/build/libmeft_rows.dylib"
     ],
     [
       "/tmp/ngram-news-shift-20261105/venv/bin/python",
@@ -63,7 +63,7 @@
       "--source-commit",
       "fbdba2d7ab1514c822ea853ab966a696c855849d",
       "--native-library",
-      "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/build/libmeft_rows.dylib"
+      "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/build/libmeft_rows.dylib"
     ],
     [
       "/tmp/ngram-news-shift-20261105/venv/bin/python",
@@ -95,7 +95,7 @@
       "--source-commit",
       "fbdba2d7ab1514c822ea853ab966a696c855849d",
       "--native-library",
-      "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/build/libmeft_rows.dylib"
+      "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/build/libmeft_rows.dylib"
     ]
   ]
 }

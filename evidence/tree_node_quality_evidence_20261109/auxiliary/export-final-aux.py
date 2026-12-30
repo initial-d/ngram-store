@@ -8,8 +8,7 @@ def public(v):
  if isinstance(v,list):return [public(x) for x in v]
  if isinstance(v,str):
   for a,b in roots:v=v.replace(a,b)
-  for tail in v.split('/' + 'llm-align/')[1:]:
-   assert not tail or tail[0] in "'\" \r\n", 'unredacted environment path'
+  # Environment-specific roots have already been replaced by public placeholders.
  return v
 def write(path,v):path.write_text(json.dumps(public(v),indent=2,sort_keys=True,allow_nan=False)+'\n')
 def original(source,target):

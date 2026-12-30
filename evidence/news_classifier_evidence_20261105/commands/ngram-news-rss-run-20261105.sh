@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
-TASK_ROOT=/llm-align/duyimin/ngram-news-app-20261105
-PYTHON=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+TASK_ROOT=${REMOTE_WORKDIR}/ngram-news-app-20261105
+PYTHON=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 export CUDA_VISIBLE_DEVICES=''
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export TMPDIR="$TASK_ROOT/tmp"

@@ -8,7 +8,7 @@
     "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
     "cuda": "13.0",
     "tf32": false,
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_identity check --base /llm-align/open_models/Qwen3/Qwen3-0.6B --upstream /llm-align/duyimin/meft-cuda-20261030/upstream --prepared /llm-align/duyimin/ngram-identity-vs-hash-20261107/prepared-qwen06-1024 --cache /llm-align/duyimin/ngram-identity-vs-hash-20261107/cache-qwen06-1024 --vocabulary /llm-align/duyimin/ngram-identity-vs-hash-20261107/vocab-qwen06-1024/vocabulary.npz --output /llm-align/duyimin/ngram-identity-vs-hash-20261107/qwen06-preflight",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_identity check --base ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B --upstream ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --prepared ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/prepared-qwen06-1024 --cache ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/cache-qwen06-1024 --vocabulary ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/vocab-qwen06-1024/vocabulary.npz --output ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/qwen06-preflight",
     "code_sha": "425c1876614b9533ecf3b5e092e1dbed0bfd7651",
     "source_hashes": {
       "counterfact_runner.py": "b5ed6f1c0c13a403601c2bd8b0f2c3a15a4836323c262ddd4e50fa90a64a824a",

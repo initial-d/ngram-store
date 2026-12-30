@@ -8,13 +8,13 @@
     "train_ngram_similarity.py": "739f604160c7567d1c6d6a32dc82fba7fd5d731d216e7f4cb6038f34d32d637f",
     "cotraining_groups.py": "7e51c91941546a49c5999a88bebc44544bb4b243bc50188cd81059ac10824134"
   },
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-cross-corpus-20261102/source/tools/train_corpus_checkpoints.py --corpus-zip /llm-align/duyimin/meft-cpu-capacity-20261030/enwik8.zip --corpus-source https://mattmahoney.net/dc/enwik8.zip --expected-zip-sha256 547994d9980ebed1288380d652999f38a14fe291a6247c157c3d33d4932534bc --output-dir /llm-align/duyimin/ngram-cross-corpus-20261102/training --tokens 200000 --prefix-bytes 4194304 --max-orders 4,8,12 --seeds 3,7,11 --conventions legacy,average --dim 128 --steps 2000 --batch-size 256 --vocab-limit 1200 --min-count 5 --lr 0.05 --negatives 5 --eval-pairs 8192",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/source/tools/train_corpus_checkpoints.py --corpus-zip ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/enwik8.zip --corpus-source https://mattmahoney.net/dc/enwik8.zip --expected-zip-sha256 547994d9980ebed1288380d652999f38a14fe291a6247c157c3d33d4932534bc --output-dir ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/training --tokens 200000 --prefix-bytes 4194304 --max-orders 4,8,12 --seeds 3,7,11 --conventions legacy,average --dim 128 --steps 2000 --batch-size 256 --vocab-limit 1200 --min-count 5 --lr 0.05 --negatives 5 --eval-pairs 8192",
   "settings": {
-    "corpus_zip": "/llm-align/duyimin/meft-cpu-capacity-20261030/enwik8.zip",
+    "corpus_zip": "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/enwik8.zip",
     "member": "enwik8",
     "corpus_source": "https://mattmahoney.net/dc/enwik8.zip",
     "expected_zip_sha256": "547994d9980ebed1288380d652999f38a14fe291a6247c157c3d33d4932534bc",
-    "output_dir": "/llm-align/duyimin/ngram-cross-corpus-20261102/training",
+    "output_dir": "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/training",
     "tokens": 200000,
     "prefix_bytes": 4194304,
     "max_orders": "4,8,12",

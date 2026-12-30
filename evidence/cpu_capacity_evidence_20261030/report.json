@@ -4,7 +4,7 @@
   "numpy": "2.2.6",
   "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
   "cpu": "AMD EPYC 7742 64-Core Processor",
-  "command": "bash /llm-align/duyimin/meft-cpu-capacity-20261030/final-replay.sh",
+  "command": "bash ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/final-replay.sh",
   "source_commit": "1e5546a82fea9b19de36ff41a9b27d0785977b34",
   "cuda_visible_devices": "",
   "cpu_affinity": [
@@ -270,10 +270,10 @@
     "status": "passed",
     "category": "public-text finite CPU SGNS storage reference",
     "source_commit": "3104f50470067049f5a57a574270d0b9d17c4fbf",
-    "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cpu-capacity-20261030/source/tools/train_capacity_memory.py --corpus-zip /llm-align/duyimin/meft-cpu-capacity-20261030/enwik8.zip --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --order 12 --dim 256 --min-count 2 --epochs 3 --random-pairs 262144 --batch-size 128 --threads 4 --seed 42 --exclude-untrained",
+    "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/tools/train_capacity_memory.py --corpus-zip ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/enwik8.zip --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --order 12 --dim 256 --min-count 2 --epochs 3 --random-pairs 262144 --batch-size 128 --threads 4 --seed 42 --exclude-untrained",
     "settings": {
-      "corpus_zip": "/llm-align/duyimin/meft-cpu-capacity-20261030/enwik8.zip",
-      "output_dir": "/llm-align/duyimin/meft-cpu-capacity-20261030/training2",
+      "corpus_zip": "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/enwik8.zip",
+      "output_dir": "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2",
       "order": 12,
       "dim": 256,
       "min_count": 2,
@@ -696,7 +696,7 @@
         "numpy": "2.2.6",
         "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
         "cpu": "AMD EPYC 7742 64-Core Processor",
-        "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cpu-capacity-20261030/source-final/tools/benchmark_memory_capacity.py --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/replay --native-library /llm-align/duyimin/meft-cpu-capacity-20261030/source-final/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker resident --worker-report /llm-align/duyimin/meft-cpu-capacity-20261030/replay/resident.json",
+        "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source-final/tools/benchmark_memory_capacity.py --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/replay --native-library ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source-final/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker resident --worker-report ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/replay/resident.json",
         "source_commit": "1e5546a82fea9b19de36ff41a9b27d0785977b34",
         "cuda_visible_devices": "",
         "cpu_affinity": [
@@ -2029,7 +2029,7 @@
         "numpy": "2.2.6",
         "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
         "cpu": "AMD EPYC 7742 64-Core Processor",
-        "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cpu-capacity-20261030/source-final/tools/benchmark_memory_capacity.py --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/replay --native-library /llm-align/duyimin/meft-cpu-capacity-20261030/source-final/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker raw-mmap --worker-report /llm-align/duyimin/meft-cpu-capacity-20261030/replay/raw-mmap.json",
+        "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source-final/tools/benchmark_memory_capacity.py --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/replay --native-library ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source-final/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker raw-mmap --worker-report ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/replay/raw-mmap.json",
         "source_commit": "1e5546a82fea9b19de36ff41a9b27d0785977b34",
         "cuda_visible_devices": "",
         "cpu_affinity": [
@@ -3362,7 +3362,7 @@
         "numpy": "2.2.6",
         "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
         "cpu": "AMD EPYC 7742 64-Core Processor",
-        "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cpu-capacity-20261030/source/tools/benchmark_memory_capacity.py --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/capacity --native-library /llm-align/duyimin/meft-cpu-capacity-20261030/source/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker native-ordinary --worker-report /llm-align/duyimin/meft-cpu-capacity-20261030/capacity/native-ordinary.json",
+        "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/tools/benchmark_memory_capacity.py --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/capacity --native-library ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker native-ordinary --worker-report ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/capacity/native-ordinary.json",
         "source_commit": "3104f50470067049f5a57a574270d0b9d17c4fbf",
         "cuda_visible_devices": "",
         "cpu_affinity": [
@@ -4691,7 +4691,7 @@
         "numpy": "2.2.6",
         "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
         "cpu": "AMD EPYC 7742 64-Core Processor",
-        "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cpu-capacity-20261030/source/tools/benchmark_memory_capacity.py --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/capacity --native-library /llm-align/duyimin/meft-cpu-capacity-20261030/source/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker native-exact --worker-report /llm-align/duyimin/meft-cpu-capacity-20261030/capacity/native-exact.json",
+        "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/tools/benchmark_memory_capacity.py --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/capacity --native-library ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker native-exact --worker-report ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/capacity/native-exact.json",
         "source_commit": "3104f50470067049f5a57a574270d0b9d17c4fbf",
         "cuda_visible_devices": "",
         "cpu_affinity": [
@@ -6020,7 +6020,7 @@
         "numpy": "2.2.6",
         "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
         "cpu": "AMD EPYC 7742 64-Core Processor",
-        "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cpu-capacity-20261030/source/tools/benchmark_memory_capacity.py --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/capacity --native-library /llm-align/duyimin/meft-cpu-capacity-20261030/source/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker native-joint --worker-report /llm-align/duyimin/meft-cpu-capacity-20261030/capacity/native-joint.json",
+        "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/tools/benchmark_memory_capacity.py --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/capacity --native-library ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/build/libmeft_rows.so --cache-bytes 4194304 --repeat 20 --worker native-joint --worker-report ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/capacity/native-joint.json",
         "source_commit": "3104f50470067049f5a57a574270d0b9d17c4fbf",
         "cuda_visible_devices": "",
         "cpu_affinity": [
@@ -7343,7 +7343,7 @@
     }
   },
   "preparation_source_commit": "3104f50470067049f5a57a574270d0b9d17c4fbf",
-  "preparation_command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cpu-capacity-20261030/source/tools/benchmark_memory_capacity.py --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/capacity --native-library /llm-align/duyimin/meft-cpu-capacity-20261030/source/build/libmeft_rows.so --structural-library /llm-align/duyimin/meft-cpu-capacity-20261030/source/build/libmeft_structural.so --block-rows 256 --cache-bytes 4194304 --query-rows 512 --repeat 20",
+  "preparation_command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/tools/benchmark_memory_capacity.py --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/capacity --native-library ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/build/libmeft_rows.so --structural-library ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/build/libmeft_structural.so --block-rows 256 --cache-bytes 4194304 --query-rows 512 --repeat 20",
   "preparation_report_sha256": "1e452807c2c5b38780dfcaba8c5e01a9384aecc9b84b5bc90f80da224f721b5c",
   "replay_note": "Final-source fresh resident/raw-mmap workers use NumPy take directly into the preallocated output. Existing native workers already used direct gather_into, whose query loop/cache/library are unchanged. Each worker retains its actual source commit; prepared source/timings and original preliminary double-copy NumPy controls are preserved separately.",
   "artifact_manifest": {

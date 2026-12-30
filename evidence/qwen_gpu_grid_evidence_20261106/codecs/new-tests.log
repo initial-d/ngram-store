@@ -29,20 +29,20 @@ test_branch_effect_alone_does_not_qualify_identity (tests.test_lm_quality_metric
 ERROR: test_cpu_codec_original_ids_duplicates_and_closed_ticket_lifetime (tests.test_codec_staged_baseline.CodecStagingTest.test_cpu_codec_original_ids_duplicates_and_closed_ticket_lifetime)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/llm-align/duyimin/ngram-qwen-codecs-20261106/test-source/tests/test_codec_staged_baseline.py", line 47, in test_cpu_codec_original_ids_duplicates_and_closed_ticket_lifetime
+  File "${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106/test-source/tests/test_codec_staged_baseline.py", line 47, in test_cpu_codec_original_ids_duplicates_and_closed_ticket_lifetime
     self.exercise('cpu')
-  File "/llm-align/duyimin/ngram-qwen-codecs-20261106/test-source/tests/test_codec_staged_baseline.py", line 37, in exercise
+  File "${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106/test-source/tests/test_codec_staged_baseline.py", line 37, in exercise
     tickets=[adapter.prefetch(ids) for _ in range(3)]
             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/llm-align/duyimin/ngram-qwen-codecs-20261106/test-source/tests/test_codec_staged_baseline.py", line 37, in <listcomp>
+  File "${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106/test-source/tests/test_codec_staged_baseline.py", line 37, in <listcomp>
     tickets=[adapter.prefetch(ids) for _ in range(3)]
              ^^^^^^^^^^^^^^^^^^^^^
-  File "/llm-align/duyimin/miniconda3/envs/gemma4/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+  File "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/lib/python3.11/site-packages/torch/utils/_contextlib.py", line 124, in decorate_context
     return func(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^^
-  File "/llm-align/duyimin/ngram-qwen-codecs-20261106/test-source/tools/device_row_adapter.py", line 175, in prefetch
+  File "${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106/test-source/tools/device_row_adapter.py", line 175, in prefetch
     self._read(ids, output)
-  File "/llm-align/duyimin/ngram-qwen-codecs-20261106/test-source/tools/codec_staged_baseline.py", line 26, in _read
+  File "${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106/test-source/tools/codec_staged_baseline.py", line 26, in _read
     output.copy_(torch.from_numpy(values))
 RuntimeError: The size of tensor a (2) must match the size of tensor b (6) at non-singleton dimension 2
 

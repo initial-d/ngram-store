@@ -2,7 +2,7 @@
   "category": "controlled synthetic n-gram order and native gather experiment; not trained model evidence",
   "commit": "edee7b2ad4608db40308a2b3ad801b5ec1b51464",
   "official_commit": "fb7f84a21f91223715394a33a1dc24bbfb7f788e",
-  "exact_command": "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_ngram_native.py --official-source /tmp/me-fasttext-engram-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/native-ngram-20261018/order-sweep",
+  "exact_command": "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_ngram_native.py --official-source /tmp/me-fasttext-engram-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/native-ngram-20261018/order-sweep",
   "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
   "pytorch": "2.14.1",
   "numpy": "2.5.4",

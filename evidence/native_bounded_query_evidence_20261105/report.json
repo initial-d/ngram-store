@@ -2,7 +2,7 @@
   "status": "passed",
   "category": "frozen trained-source CPU native bounded-plan implementation follow-up",
   "source_commit": "56df5865dd58ae5a396ffa2910b8c953e9511782",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-native-bounds-20261105/source/tools/benchmark_native_bounded_bags.py --report /llm-align/duyimin/ngram-query-bounds-20261104/results-native/report.json --prior-retiming /llm-align/duyimin/ngram-query-bounds-20261104/batched-r2-retiming.json --results-root /llm-align/duyimin/ngram-query-bounds-20261104/results-native --traces-root /llm-align/duyimin/ngram-cross-corpus-20261102/complete-grid --output /llm-align/duyimin/ngram-native-bounds-20261105/report.json --source-commit 56df5865dd58ae5a396ffa2910b8c953e9511782",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-native-bounds-20261105/source/tools/benchmark_native_bounded_bags.py --report ${REMOTE_WORKDIR}/ngram-query-bounds-20261104/results-native/report.json --prior-retiming ${REMOTE_WORKDIR}/ngram-query-bounds-20261104/batched-r2-retiming.json --results-root ${REMOTE_WORKDIR}/ngram-query-bounds-20261104/results-native --traces-root ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-grid --output ${REMOTE_WORKDIR}/ngram-native-bounds-20261105/report.json --source-commit 56df5865dd58ae5a396ffa2910b8c953e9511782",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "numpy": "2.2.6",
   "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
@@ -190,7 +190,7 @@
     "tools/budgeted_bags.py": "aa3d3430b629708083e17d87e7af9cf90ee44184b9dc379a7fffafe14bc54cf3",
     "tools/native_row_store.py": "232ad4b8f93e3cda66044d0e61b69e9b4545f2d4fdbb966a56480027dadf5554"
   },
-  "frozen_report_sha256": "ec4672cd5a9a68117026e031fef61256d42477129d9247b75d20999428ad65cd",
+  "frozen_report_sha256": "50f76e1154a25545dfb20f2db84d13d0168d665968a76318e3217edeb4604ed5",
   "prior_retiming_sha256": "60c6bd2447c73c6f3cce07efd47da68946f8e9288245444c27116d7bde1ae3b8",
   "threads": 1,
   "warmups": 2,

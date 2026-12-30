@@ -1,10 +1,10 @@
 set -u
-ROOT=/llm-align/duyimin/ngram-qwen-codecs-20261106
-GRID=/llm-align/duyimin/ngram-qwen-gpu-grid-20261106
-PY=/llm-align/duyimin/meft-cuda-20261030/compat/bin/python
+ROOT=${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106
+GRID=${REMOTE_WORKDIR}/ngram-qwen-gpu-grid-20261106
+PY=${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python
 cd "$ROOT/source"
 export CUBLAS_WORKSPACE_CONFIG=:4096:8 OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 MKL_NUM_THREADS=8
-export MEFT_TINYENGRAM_SOURCE=/llm-align/duyimin/meft-cuda-20261030/upstream
+export MEFT_TINYENGRAM_SOURCE=${REMOTE_WORKDIR}/meft-cuda-20261030/upstream
 "$PY" "$ROOT/release-floor.py" &
 releaser=$!
 finish(){ touch "$ROOT/all-finished"; wait "$releaser"; }
@@ -15,8 +15,8 @@ run_one(){
  rc=0
  env CUDA_VISIBLE_DEVICES="$uuid" "$PY" -m tools.evaluate_tinyengram_codecs \
   --training-run "$GRID/order$order-seed$seed/report.json" --seed-directory "$GRID/order$order-seed$seed/seed-$seed" \
-  --prefix-root /llm-align/duyimin/ngram-qwen-identity-gpu-20261106/training \
-  --corpus /llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt --upstream-dir "$MEFT_TINYENGRAM_SOURCE" \
+  --prefix-root ${REMOTE_WORKDIR}/ngram-qwen-identity-gpu-20261106/training \
+  --corpus ${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt --upstream-dir "$MEFT_TINYENGRAM_SOURCE" \
   --native-library "$GRID/libmeft_rows.so" --output-dir "$output" > "$output.log" 2>&1 || rc=$?
  printf '%s\n' "$rc" > "$output.exit-code"
  return "$rc"
@@ -24,7 +24,7 @@ run_one(){
 low_lr(){
  uuid=$1; seed=$2; output="$ROOT/low-lr-seed$seed"; rc=0
  env CUDA_VISIBLE_DEVICES="$uuid" "$PY" -m tools.train_tinyengram_identity --device cuda --seed "$seed" \
-  --base-model /llm-align/open_models/Qwen3/Qwen3-0.6B --corpus /llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt \
+  --base-model ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B --corpus ${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt \
   --upstream-dir "$MEFT_TINYENGRAM_SOURCE" --native-library "$GRID/libmeft_rows.so" \
   --protocol docs/qwen_identity_gpu_low_lr_protocol_20261106.json --output-dir "$output" > "$output.log" 2>&1 || rc=$?
  printf '%s\n' "$rc" > "$output.exit-code"

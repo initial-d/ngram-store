@@ -1,4 +1,4 @@
-正克隆到 '/llm-align/duyimin/ngram-structure-20261031/support-source'...
+正克隆到 '${REMOTE_WORKDIR}/ngram-structure-20261031/support-source'...
 完成。
 注意：正在切换到 '2135a26e224b76280fe08a0ab1a18d4dbe0c17d7'。
 
@@ -16,7 +16,7 @@
 
 通过将配置变量 advice.detachedHead 设置为 false 来关闭此建议
 
-来自 /llm-align/duyimin/ngram-structure-20261031/support.bundle
+来自 ${REMOTE_WORKDIR}/ngram-structure-20261031/support.bundle
  * branch            HEAD       -> FETCH_HEAD
 之前的 HEAD 位置是 2135a26 Add real-row order and affix audits with full structural scale controls
 HEAD 目前位于 5049a1f Add complete-cost summaries and initialization/source-word support diagnostics

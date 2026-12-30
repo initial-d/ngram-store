@@ -2,7 +2,7 @@
   "changed_physical_memory_rows": 0,
   "checkpoint_contract": "ordinary Qwen checkpoint, unused memory branch removed without changing trained baseline outputs",
   "code_sha": "1b5033a57bb776a225bcd0046f192d4a94288454",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python -m tools.train_tinyengram_joint --device cuda --seed 3 --control off --base-model /llm-align/open_models/Qwen3/Qwen3-0.6B --corpus /llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt --upstream-dir /llm-align/duyimin/meft-cuda-20261030/upstream --native-library /llm-align/duyimin/ngram-qwen-joint-20261106/libmeft_rows.so --protocol docs/qwen_joint_gpu_protocol_20261106.json --prefix-from /llm-align/duyimin/ngram-qwen-joint-20261106/full-seed3 --output-dir /llm-align/duyimin/ngram-qwen-joint-20261106/off-seed3",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python -m tools.train_tinyengram_joint --device cuda --seed 3 --control off --base-model ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B --corpus ${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt --upstream-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --native-library ${REMOTE_WORKDIR}/ngram-qwen-joint-20261106/libmeft_rows.so --protocol docs/qwen_joint_gpu_protocol_20261106.json --prefix-from ${REMOTE_WORKDIR}/ngram-qwen-joint-20261106/full-seed3 --output-dir ${REMOTE_WORKDIR}/ngram-qwen-joint-20261106/off-seed3",
   "complete_checkpoint_bytes": 2400118681,
   "control": "off",
   "elapsed_seconds": 83.34967543999664,

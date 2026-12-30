@@ -1,6 +1,6 @@
 {
   "status": "passed",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python ../verify-saved-tokenizers.py",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ../verify-saved-tokenizers.py",
   "script_sha256": "a92f21098ee55259d40f38f077bf8e3f9f8447d45536c757536ebb917a2aec58",
   "checks": {
     "full-seed3": {

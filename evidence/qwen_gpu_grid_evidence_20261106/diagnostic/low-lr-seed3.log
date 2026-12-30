@@ -1,6 +1,6 @@
 Token indices sequence length is longer than the specified maximum sequence length for this model (239995 > 131072). Running this sequence through the model will result in indexing errors
 `torch_dtype` is deprecated! Use `dtype` instead!
-Some weights of EngramQwenForCausalLM were not initialized from the model checkpoint at /llm-align/open_models/Qwen3/Qwen3-0.6B and are newly initialized: ['model.engram_layers.26.key_projs.0.bias', 'model.engram_layers.26.key_projs.0.weight', 'model.engram_layers.26.multi_head_embedding.embedding.weight', 'model.engram_layers.26.multi_head_embedding.offsets', 'model.engram_layers.26.norm1.0.weight', 'model.engram_layers.26.norm2.0.weight', 'model.engram_layers.26.short_conv.conv.weight', 'model.engram_layers.26.short_conv.norms.0.weight', 'model.engram_layers.26.value_proj.bias', 'model.engram_layers.26.value_proj.weight']
+Some weights of EngramQwenForCausalLM were not initialized from the model checkpoint at ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B and are newly initialized: ['model.engram_layers.26.key_projs.0.bias', 'model.engram_layers.26.key_projs.0.weight', 'model.engram_layers.26.multi_head_embedding.embedding.weight', 'model.engram_layers.26.multi_head_embedding.offsets', 'model.engram_layers.26.norm1.0.weight', 'model.engram_layers.26.norm2.0.weight', 'model.engram_layers.26.short_conv.conv.weight', 'model.engram_layers.26.short_conv.norms.0.weight', 'model.engram_layers.26.value_proj.bias', 'model.engram_layers.26.value_proj.weight']
 You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
 prefix train 0/1024
 prefix train 64/1024
@@ -28,5 +28,5 @@ seed 3 epoch 1 step 160 loss=4.845390
 seed 3 epoch 1 step 192 loss=4.855269
 seed 3 epoch 1 step 224 loss=4.692774
 seed 3 epoch 1 step 256 loss=4.458352
-The tokenizer you are loading from '/llm-align/duyimin/ngram-qwen-codecs-20261106/low-lr-seed3/seed-3/checkpoint' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
-Report: /llm-align/duyimin/ngram-qwen-codecs-20261106/low-lr-seed3/report.json
+The tokenizer you are loading from '${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106/low-lr-seed3/seed-3/checkpoint' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+Report: ${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106/low-lr-seed3/report.json

@@ -1,7 +1,7 @@
 {
   "category": "official-demo-interface verification on random weights; no trained checkpoint",
   "commit": "701dcb813909bc5746121276e9ba34e8c60ff56b",
-  "exact_command": "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_adapter.py --official-source /tmp/me-fasttext-engram-20261018/engram_demo_v1.py --output-dir artifacts/engram-20261018/adapter",
+  "exact_command": "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_adapter.py --official-source /tmp/me-fasttext-engram-20261018/engram_demo_v1.py --output-dir artifacts/engram-20261018/adapter",
   "official_commit": "fb7f84a21f91223715394a33a1dc24bbfb7f788e",
   "official_source_sha256": "9d082070654df217e21bbca9926a4267bdf2cce7777aa6739747c24de30d2044",
   "definitions_executed": [

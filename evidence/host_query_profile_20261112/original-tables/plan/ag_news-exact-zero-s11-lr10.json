@@ -10,14 +10,14 @@
       "layout": "raw",
       "lookup": "copy",
       "bytes": 3579555128,
-      "command": "ngram-store pack --input /llm-align/duyimin/ngram-controlled-deployment-20261111/application-frontier/models/ag_news-exact-zero-s11-lr10/source.raw --dim 128 --output OUTPUT --no-compress --max-block-bytes 131072",
+      "command": "ngram-store pack --input ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/application-frontier/models/ag_news-exact-zero-s11-lr10/source.raw --dim 128 --output OUTPUT --no-compress --max-block-bytes 131072",
       "saving_vs_source": -0.000244
     },
     {
       "layout": "dedup",
       "lookup": "copy",
       "bytes": 508187864,
-      "command": "ngram-store pack --input /llm-align/duyimin/ngram-controlled-deployment-20261111/application-frontier/models/ag_news-exact-zero-s11-lr10/source.raw --dim 128 --output OUTPUT --no-compress --max-block-bytes 131072 --deduplicate",
+      "command": "ngram-store pack --input ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/application-frontier/models/ag_news-exact-zero-s11-lr10/source.raw --dim 128 --output OUTPUT --no-compress --max-block-bytes 131072 --deduplicate",
       "saving_vs_source": 0.857996
     },
     {

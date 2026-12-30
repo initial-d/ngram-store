@@ -1,6 +1,6 @@
 set -euo pipefail
-TASK=/llm-align/duyimin/ngram-cotraining-20261031
-PY=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+TASK=${REMOTE_WORKDIR}/ngram-cotraining-20261031
+PY=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 git -c advice.detachedHead=false clone --quiet --shared "$TASK/source" "$TASK/api-source"
 git -C "$TASK/api-source" fetch --quiet "$TASK/api.bundle" HEAD
 git -C "$TASK/api-source" checkout --quiet --detach FETCH_HEAD
@@ -15,6 +15,6 @@ export MEFT_ROWS_LIBRARY="$TASK/source/build/librows.so"
 "$PY" -m tools.benchmark_cotraining_layout --output-dir "$TASK/layout-small" --native-library "$MEFT_ROWS_LIBRARY" --checkpoint-root "$TASK/source/artifacts/heldout-compression-20261024" > "$TASK/layout-small.log" 2>&1
 echo passed > "$TASK/layout-small.status"
 if [ -f "$TASK/large-results/certified-groups/domain.npz" ]; then
-  "$PY" -m tools.benchmark_cotraining_layout --output-dir "$TASK/layout-large" --native-library "$MEFT_ROWS_LIBRARY" --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --partition-path "$TASK/large-results/certified-groups/domain.npz" > "$TASK/layout-large.log" 2>&1
+  "$PY" -m tools.benchmark_cotraining_layout --output-dir "$TASK/layout-large" --native-library "$MEFT_ROWS_LIBRARY" --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --partition-path "$TASK/large-results/certified-groups/domain.npz" > "$TASK/layout-large.log" 2>&1
   echo passed > "$TASK/layout-large.status"
 fi

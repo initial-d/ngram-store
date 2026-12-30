@@ -2,7 +2,7 @@
   "read_only": true,
   "models": {
     "qwen06": {
-      "path": "/llm-align/open_models/Qwen3/Qwen3-0.6B",
+      "path": "${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B",
       "files": {
         ".gitattributes": {
           "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",
@@ -40,7 +40,7 @@
       "total_file_bytes": 1519183937
     },
     "qwen35": {
-      "path": "/llm-align/open_models/Qwen3.5/Qwen3.5-4B",
+      "path": "${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B",
       "files": {
         ".gitattributes": {
           "sha256": "34448b82c17d60fec9b65b1f093c115ddbaadc04beb1b0140b6bfed2e012a930",

@@ -126,7 +126,7 @@ python -m tools.benchmark_memory_capacity --training-dir /path/to/training \
 
 Linux x86-64, AMD EPYC 7742, Python 3.11.15, Torch 2.11.0+cu130 (CPU-only
 execution), NumPy 2.2.6, Linux 5.4.0-42. All work stays under
-`/llm-align/duyimin/meft-cpu-capacity-20261030`; CUDA visibility is empty and
+`${REMOTE_WORKDIR}/meft-cpu-capacity-20261030`; CUDA visibility is empty and
 GPU processes are untouched. Existing shared CPU only; no paid API, new rented
 compute or energy/monetary cost measurement. Archive download occurred locally
 and was transferred to this directory after the remote proxy denied the site.

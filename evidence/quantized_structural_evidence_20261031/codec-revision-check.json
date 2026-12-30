@@ -5,7 +5,7 @@
   "revision_codec_sha256": "83a4c206b171cc69788efa56023fd7df3138ee609e91ecbd084526d43e7e58c6",
   "verification_script_sha256": "0dda2beaf2016aeb478d21c26799d285e3f951ff538def057c12948fe535a950",
   "command": "/tmp/projects-push-20261028-venv/bin/python docs/quantized_structural_evidence_20261031/verify_codec_revision.py --report docs/quantized_structural_evidence_20261031/report.json --sgns-dir artifacts/native-ngram-20261018/trained-reference --gru-dir artifacts/causal-lm-compression-20261024 --output docs/quantized_structural_evidence_20261031/codec-revision-check.json",
-  "working_directory": "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext",
+  "working_directory": "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext",
   "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
   "pytorch": "2.14.1",
   "numpy": "2.5.4",

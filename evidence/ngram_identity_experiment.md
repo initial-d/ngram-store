@@ -67,7 +67,7 @@ The finite task-specific queue preserves the previous queue's active GPUs and
 checks compute-process occupancy before launching. Only a separately audited,
 authorized occupancy helper can terminate known occupancy programs. Unknown
 processes and all training/evaluation processes are retained. Files and caches
-stay under `/llm-align/duyimin/`.
+stay under `${REMOTE_WORKDIR}/`.
 
 ## Export and independently reopen the trained identity model
 

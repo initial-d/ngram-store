@@ -1,4 +1,4 @@
-Processing /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext
+Processing ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext
   Installing build dependencies: started
   Installing build dependencies: finished with status 'done'
   Getting requirements to build wheel: started

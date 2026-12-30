@@ -1,5 +1,5 @@
 import pathlib,json,gzip,shutil,hashlib,subprocess
-root=pathlib.Path('/llm-align/duyimin/ngram-qwen-joint-20261106')
+root=pathlib.Path('${REMOTE_WORKDIR}/ngram-qwen-joint-20261106')
 out=root/'public-evidence'
 out.mkdir()
 (out/'training').mkdir();(out/'runtime').mkdir()

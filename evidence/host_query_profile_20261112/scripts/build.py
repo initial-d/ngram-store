@@ -1,7 +1,7 @@
 import sys, time, os, json
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, '/Users/duyimin/paper_work/ngram-store')
+sys.path.insert(0, '${LOCAL_WORKDIR}/paper_work/ngram-store')
 from tools.native_row_store import pack_native
 import os; M = Path(os.environ.get('MODEL', '/tmp/agnews/model-zero-lr10')); B = M / 'bundles'; B.mkdir(exist_ok=True)
 R = np.load(M / 'rows.npy', mmap_mode='r'); raw = M / 'source.raw'

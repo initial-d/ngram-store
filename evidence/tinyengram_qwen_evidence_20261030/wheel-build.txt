@@ -1,4 +1,4 @@
-Processing /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext
+Processing ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext
   Preparing metadata (pyproject.toml): started
   Preparing metadata (pyproject.toml): finished with status 'done'
 Building wheels for collected packages: meft-memory

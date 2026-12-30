@@ -1,7 +1,7 @@
 """Audit frozen 425c187 runs and compute preregistered paired uncertainty, CPU only."""
 import hashlib,json,pathlib,sys,time
 import numpy as np
-ROOT=pathlib.Path('/llm-align/duyimin/ngram-identity-vs-hash-20261107')
+ROOT=pathlib.Path('${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107')
 sys.path.insert(0,str(ROOT/'source'))
 from tools.counterfact_data import summarize
 from tools.counterfact_analyze import arrays,paired_interval,harmonic

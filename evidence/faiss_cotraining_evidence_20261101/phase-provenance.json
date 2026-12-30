@@ -7,12 +7,12 @@
       "faiss_row_codec.py": "156e6a85605356505846c6ec6b03dd01b2b3f286ae17b65cae351dafa1d515b2",
       "cotraining_groups.py": "30e867e3922efa1e888d0876cd8f5e2dcb8ebc5a1bfe52cb3202460e2bcc433f"
     },
-    "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-faiss-20261101/source/tools/benchmark_faiss_cotraining.py --checkpoint-root /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --corpus /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output-dir /llm-align/duyimin/ngram-faiss-20261101/final-results --orders 4,8,12 --seeds 3,7,11 --train-rows 16384 --iterations 20 --opq-iterations 10 --query-bags 512 --batch-bags 64 --eval-pairs 8192 --negatives 5 --repeat 15 --loss-budgets 0.0001,0.001,0.005 --max-discrimination-drop 0.005 --max-aggregate-error 0.05",
+    "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-faiss-20261101/source/tools/benchmark_faiss_cotraining.py --checkpoint-root ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --corpus ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output-dir ${REMOTE_WORKDIR}/ngram-faiss-20261101/final-results --orders 4,8,12 --seeds 3,7,11 --train-rows 16384 --iterations 20 --opq-iterations 10 --query-bags 512 --batch-bags 64 --eval-pairs 8192 --negatives 5 --repeat 15 --loss-budgets 0.0001,0.001,0.005 --max-discrimination-drop 0.005 --max-aggregate-error 0.05",
     "settings": {
       "worker": null,
-      "checkpoint_root": "/llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024",
-      "corpus": "/llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt",
-      "output_dir": "/llm-align/duyimin/ngram-faiss-20261101/final-results",
+      "checkpoint_root": "${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024",
+      "corpus": "${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt",
+      "output_dir": "${REMOTE_WORKDIR}/ngram-faiss-20261101/final-results",
       "orders": "4,8,12",
       "seeds": "3,7,11",
       "codecs": "fp32,sq-fp16,sq8,cluster-8,pq-8x4,pq-8x8,pq-16x8,opq-8x8,rq-2x8",
@@ -65,12 +65,12 @@
       "faiss_row_codec.py": "6910c82edd5aa58a10b7be559c6e778124596b47937fd74cfae156eb446d1db0",
       "cotraining_groups.py": "30e867e3922efa1e888d0876cd8f5e2dcb8ebc5a1bfe52cb3202460e2bcc433f"
     },
-    "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-faiss-20261101/rate4-source/tools/benchmark_faiss_cotraining.py --checkpoint-root /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --corpus /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output-dir /llm-align/duyimin/ngram-faiss-20261101/rate4-results --orders 4,8,12 --seeds 3,7,11 --train-rows 16384 --train-threads 4 --codecs sq4,sq6,pq-32x8,pq-64x8,opq-32x8,opq-64x8,rq-4x8 --iterations 20 --opq-iterations 10 --query-bags 512 --batch-bags 64 --eval-pairs 8192 --negatives 5 --repeat 15 --loss-budgets 0.0001,0.001,0.005 --max-discrimination-drop 0.005 --max-aggregate-error 0.05",
+    "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-faiss-20261101/rate4-source/tools/benchmark_faiss_cotraining.py --checkpoint-root ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --corpus ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output-dir ${REMOTE_WORKDIR}/ngram-faiss-20261101/rate4-results --orders 4,8,12 --seeds 3,7,11 --train-rows 16384 --train-threads 4 --codecs sq4,sq6,pq-32x8,pq-64x8,opq-32x8,opq-64x8,rq-4x8 --iterations 20 --opq-iterations 10 --query-bags 512 --batch-bags 64 --eval-pairs 8192 --negatives 5 --repeat 15 --loss-budgets 0.0001,0.001,0.005 --max-discrimination-drop 0.005 --max-aggregate-error 0.05",
     "settings": {
       "worker": null,
-      "checkpoint_root": "/llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024",
-      "corpus": "/llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt",
-      "output_dir": "/llm-align/duyimin/ngram-faiss-20261101/rate4-results",
+      "checkpoint_root": "${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024",
+      "corpus": "${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt",
+      "output_dir": "${REMOTE_WORKDIR}/ngram-faiss-20261101/rate4-results",
       "orders": "4,8,12",
       "seeds": "3,7,11",
       "codecs": "sq4,sq6,pq-32x8,pq-64x8,opq-32x8,opq-64x8,rq-4x8",
@@ -125,12 +125,12 @@
       "faiss_row_codec.py": "2f74ff5c706658941f9fe087d80dff75fc183d9e500c7fbb401e382ec065589f",
       "cotraining_groups.py": "dd2cd56c0de658d82a8f0f94aeade1dc5ff68f2f0c9b47a3fdee5a652f95c209"
     },
-    "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-faiss-20261101/cluster-source/tools/benchmark_faiss_cotraining.py --checkpoint-root /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --corpus /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output-dir /llm-align/duyimin/ngram-faiss-20261101/cluster-results --orders 4,8,12 --seeds 3,7,11 --train-rows 16384 --train-threads 4 --codecs cluster-9,cluster-10,cluster-11 --iterations 20 --opq-iterations 10 --query-bags 512 --batch-bags 64 --eval-pairs 8192 --negatives 5 --repeat 15 --loss-budgets 0.0001,0.001,0.005 --max-discrimination-drop 0.005 --max-aggregate-error 0.05",
+    "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-faiss-20261101/cluster-source/tools/benchmark_faiss_cotraining.py --checkpoint-root ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --corpus ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output-dir ${REMOTE_WORKDIR}/ngram-faiss-20261101/cluster-results --orders 4,8,12 --seeds 3,7,11 --train-rows 16384 --train-threads 4 --codecs cluster-9,cluster-10,cluster-11 --iterations 20 --opq-iterations 10 --query-bags 512 --batch-bags 64 --eval-pairs 8192 --negatives 5 --repeat 15 --loss-budgets 0.0001,0.001,0.005 --max-discrimination-drop 0.005 --max-aggregate-error 0.05",
     "settings": {
       "worker": null,
-      "checkpoint_root": "/llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024",
-      "corpus": "/llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt",
-      "output_dir": "/llm-align/duyimin/ngram-faiss-20261101/cluster-results",
+      "checkpoint_root": "${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024",
+      "corpus": "${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt",
+      "output_dir": "${REMOTE_WORKDIR}/ngram-faiss-20261101/cluster-results",
       "orders": "4,8,12",
       "seeds": "3,7,11",
       "codecs": "cluster-9,cluster-10,cluster-11",
@@ -210,6 +210,6 @@
     "phase": "analysis",
     "source_commit": "e6d287014c2f5c2914ab255645cbfd48f05ed9a5",
     "analyzer_sha256": "491dcc8fa1747c9e97eedf1730fd2378bc8793038c2f92a5ca0e5616371f825c",
-    "report_sha256": "bca3473b59327e6c141e70dfd7bfe5365310766b014b0b179e19ad4f9037a680"
+    "report_sha256": "56c72dd5ae1359f7a0cff4e8163828857c9cd5325ad3c6c7fa47011a420b7321"
   }
 ]

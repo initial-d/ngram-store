@@ -1,7 +1,7 @@
 {
   "benchmark_source_commit": "c9215821ce3704a3dd3568a06b8c582fedf96c16",
   "reference_source_commit": "f9994ca2dbe15f54826123ee2b0e3f684da6e5ff",
-  "frozen_report_sha256": "bca3473b59327e6c141e70dfd7bfe5365310766b014b0b179e19ad4f9037a680",
+  "frozen_report_sha256": "56c72dd5ae1359f7a0cff4e8163828857c9cd5325ad3c6c7fa47011a420b7321",
   "analyzer_sha256": "f7026d39a30f9006b3a1af231d26ae717a66c3468ecb1908952380e033e66505",
   "files": {
     "README.md": "47674d8fe08315d23676f08c6e38068ad38f4ff4fc07a2a3d217d977d286670d",

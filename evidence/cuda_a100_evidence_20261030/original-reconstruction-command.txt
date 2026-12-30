@@ -1,5 +1,5 @@
 set -euo pipefail
-MEFT_GPU_WORK=/llm-align/duyimin/meft-cuda-20261030
+MEFT_GPU_WORK=${REMOTE_WORKDIR}/meft-cuda-20261030
 cd "$MEFT_GPU_WORK/source"
 export CUDA_VISIBLE_DEVICES=""
 export OMP_NUM_THREADS=4
@@ -12,8 +12,8 @@ from safetensors import safe_open
 from transformers import Qwen3Config
 from tools.tinyengram_checkpoint import load_upstream, export_tinyengram_checkpoint
 
-root=Path('/llm-align/duyimin/meft-cuda-20261030'); delta=root/'delta'; checkpoint=root/'checkpoint'
-base=Path('/llm-align/open_models/Qwen3/Qwen3-0.6B')
+root=Path('${REMOTE_WORKDIR}/meft-cuda-20261030'); delta=root/'delta'; checkpoint=root/'checkpoint'
+base=Path('${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B')
 expected=json.loads((delta/'expected-tensors.json').read_text())
 report={'original_checkpoint_tensors':len(expected),'base_model':str(base),'status':'running'}
 started=time.perf_counter()

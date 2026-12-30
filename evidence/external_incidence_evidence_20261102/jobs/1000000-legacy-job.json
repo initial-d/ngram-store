@@ -1,6 +1,6 @@
 {
   "method": "legacy",
   "memory_mib": null,
-  "input": "/llm-align/duyimin/ngram-external-build-20261102/inputs/1000000/input.json",
-  "output": "/llm-align/duyimin/ngram-external-build-20261102/results2/1000000-legacy"
+  "input": "${REMOTE_WORKDIR}/ngram-external-build-20261102/inputs/1000000/input.json",
+  "output": "${REMOTE_WORKDIR}/ngram-external-build-20261102/results2/1000000-legacy"
 }

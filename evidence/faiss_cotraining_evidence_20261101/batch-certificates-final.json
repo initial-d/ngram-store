@@ -1,6 +1,6 @@
 {
   "source_commit": "106ee3a5d33764becd2a14b1942fb303c384755a",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-faiss-20261101/batch-source/tools/benchmark_bag_certificates.py --checkpoint-root /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --corpus /llm-align/duyimin/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --reference-module /llm-align/duyimin/ngram-faiss-20261101/source/tools/cotraining_groups.py --output /llm-align/duyimin/ngram-faiss-20261101/batch-certificates-final.json",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-faiss-20261101/batch-source/tools/benchmark_bag_certificates.py --checkpoint-root ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/heldout-compression-20261024 --corpus ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --reference-module ${REMOTE_WORKDIR}/ngram-faiss-20261101/source/tools/cotraining_groups.py --output ${REMOTE_WORKDIR}/ngram-faiss-20261101/batch-certificates-final.json",
   "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
   "reference_module_sha256": "30e867e3922efa1e888d0876cd8f5e2dcb8ebc5a1bfe52cb3202460e2bcc433f",
   "current_module_sha256": "dd2cd56c0de658d82a8f0f94aeade1dc5ff68f2f0c9b47a3fdee5a652f95c209",

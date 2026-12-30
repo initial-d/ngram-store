@@ -2,7 +2,7 @@
   "memory_report_sha256": "6af7e47513875df69ea1b2c29ebf7d18c1e412c1246e847b077d80510d233856",
   "lookup_report_sha256": "d7255f333f2701e9d4333d984e062efd357313313e31d174791ef2ee67507d2f",
   "generator": {
-    "command": "/tmp/projects-push-20261028-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/analyze_structural_native.py --memory-report docs/structural_native_evidence_20261030/memory-report.json --lookup-report docs/structural_native_evidence_20261030/lookup-report.json --output-dir docs/structural_native_evidence_20261030",
+    "command": "/tmp/projects-push-20261028-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/analyze_structural_native.py --memory-report docs/structural_native_evidence_20261030/memory-report.json --lookup-report docs/structural_native_evidence_20261030/lookup-report.json --output-dir docs/structural_native_evidence_20261030",
     "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
     "numpy": "2.5.4",
     "matplotlib": "3.11.2",

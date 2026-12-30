@@ -1,16 +1,16 @@
 #!/bin/bash
 set -euo pipefail
-TASK_ROOT=/llm-align/duyimin/ngram-news-app-20261105
+TASK_ROOT=${REMOTE_WORKDIR}/ngram-news-app-20261105
 export CUDA_VISIBLE_DEVICES=''
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 cd "$TASK_ROOT/final-source"
-/llm-align/duyimin/miniconda3/envs/gemma4/bin/python - <<'PY'
+${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python - <<'PY'
 from pathlib import Path
 import hashlib, importlib.metadata, json, os, platform, re, subprocess, sys
 import numpy as np
 from tools.text_classifier import tokenize, ngrams
 from tools.train_news_classifier import read_csv
-root = Path('/llm-align/duyimin/ngram-news-app-20261105')
+root = Path('${REMOTE_WORKDIR}/ngram-news-app-20261105')
 out = root/'public-metadata'
 out.mkdir(exist_ok=True)
 def digest(p): return hashlib.sha256(p.read_bytes()).hexdigest()

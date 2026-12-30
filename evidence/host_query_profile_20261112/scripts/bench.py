@@ -3,7 +3,7 @@ Mirrors StagedClassifier: per document, drop OOV id 0, fetch rows, FP64 sum."""
 import sys, time, json, ctypes
 from pathlib import Path
 import numpy as np
-sys.path.insert(0, '/Users/duyimin/paper_work/ngram-store')
+sys.path.insert(0, '${LOCAL_WORKDIR}/paper_work/ngram-store')
 from tools.native_row_store import NativeRows
 import os; M = Path(os.environ.get('MODEL', '/tmp/agnews/model-zero-lr10')); D = Path('/tmp/agnews/data')
 ids = np.load(D / 'test-ids.npy'); ptr = np.load(D / 'test-offsets.npy')

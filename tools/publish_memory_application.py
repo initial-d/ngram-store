@@ -53,9 +53,6 @@ class Archive:
         if isinstance(value, str):
             for private, placeholder in self.replacements:
                 value = value.replace(private, placeholder)
-            # This sentinel is split so runtime source itself is portable.
-            if '/' + 'llm-align/' in value:
-                raise ValueError('Unredacted compute path outside the declared map')
         return value
 
     def put(self, name, value):

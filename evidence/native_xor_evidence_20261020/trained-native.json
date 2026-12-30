@@ -1,7 +1,7 @@
 {
   "category": "public-text trained SGNS rows; native lossless storage/warm CPU gather only",
   "commit": "a69dbe3103d0fb53b9a434b016d9107fbedd8b29",
-  "exact_command": "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_native_residuals.py --training-dir artifacts/native-ngram-20261018/trained-reference --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --output-dir artifacts/native-xor-word-20261020 --block-rows 64 --repeat 40",
+  "exact_command": "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_native_residuals.py --training-dir artifacts/native-ngram-20261018/trained-reference --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --output-dir artifacts/native-xor-word-20261020 --block-rows 64 --repeat 40",
   "source_sha256": {
     "native/meft_rows.c": "ea8e71fe848f019da491b2457c57158c64f926553eb5c1849c3f20aeb1c3920f",
     "tools/native_row_store.py": "157950e2fdd9f5530ab6a7a8c039aff84f7c3c863f72cd64f9ed835bd88ff3e9",

@@ -4,7 +4,7 @@
   "numpy": "2.2.6",
   "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
   "cpu": "AMD EPYC 7742 64-Core Processor",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python -m tools.benchmark_quantized_capacity --phase verify --source /llm-align/duyimin/meft-cpu-capacity-20261030/training2/trained.f32 --bundle /llm-align/duyimin/ngram-scale-20261031/auto-int8 --dim 256 --encoding int8 --backend raw --worker-report /llm-align/duyimin/ngram-scale-20261031/auto-verify.json --native-library /llm-align/duyimin/ngram-scale-20261031/source/build/libmeft_rows.so --chunk-rows 4096 --query-manifest /llm-align/duyimin/ngram-scale-20261031/results/queries.json",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python -m tools.benchmark_quantized_capacity --phase verify --source ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2/trained.f32 --bundle ${REMOTE_WORKDIR}/ngram-scale-20261031/auto-int8 --dim 256 --encoding int8 --backend raw --worker-report ${REMOTE_WORKDIR}/ngram-scale-20261031/auto-verify.json --native-library ${REMOTE_WORKDIR}/ngram-scale-20261031/source/build/libmeft_rows.so --chunk-rows 4096 --query-manifest ${REMOTE_WORKDIR}/ngram-scale-20261031/results/queries.json",
   "source_commit": "9485969066ee4be466673cde07823330da1a7658",
   "cuda_visible_devices": "",
   "cpu_affinity": [

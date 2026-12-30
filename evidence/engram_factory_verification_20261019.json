@@ -1,7 +1,7 @@
 {
   "category": "draft-PR factory integration, tiny random CPU weights, no tokenizer/checkpoint download",
   "commit": "4ac84818a40acabdd52fa3b76c7a4eb3fc5fd538",
-  "exact_command": "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_factory.py --proposal-source /tmp/engram-meft-upstream-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/engram-factory-20261019",
+  "exact_command": "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_factory.py --proposal-source /tmp/engram-meft-upstream-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/engram-factory-20261019",
   "upstream_pr": "https://github.com/deepseek-ai/Engram/pull/27",
   "proposal_commit": "8b4155c2f8fc886ef27973d1164b798126f90c0d",
   "proposal_source_sha256": "f536d39f229d6352828709960593b7fcc9b5a3ca1025e5c5c785e78660d2a041",

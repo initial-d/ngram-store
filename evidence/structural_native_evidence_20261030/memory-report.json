@@ -1,7 +1,7 @@
 {
   "category": "public-text trained SGNS + small causal GRU; original-algorithm native ablation",
   "commit": "3b82ab09b6c89e7fb45c38e0502c1e1c5e631880",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cuda-20261030/preparation/structural-memory/study/source/tools/benchmark_structural_native.py --sgns-dir artifacts/native-ngram-20261018/trained-reference --gru-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.so --structural-library build/libmeft_structural.so --output-dir artifacts/structural-native-20261030 --orders 4,8,12 --seeds 3,7,11 --block-rows 256 --cache-bytes 4194304 --query-rows 512 --repeat 40",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/structural-memory/study/source/tools/benchmark_structural_native.py --sgns-dir artifacts/native-ngram-20261018/trained-reference --gru-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.so --structural-library build/libmeft_structural.so --output-dir artifacts/structural-native-20261030 --orders 4,8,12 --seeds 3,7,11 --block-rows 256 --cache-bytes 4194304 --query-rows 512 --repeat 40",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "pytorch": "2.11.0+cu130",
   "numpy": "2.2.6",

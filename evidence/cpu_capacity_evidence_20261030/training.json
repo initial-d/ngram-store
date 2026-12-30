@@ -2,10 +2,10 @@
   "status": "passed",
   "category": "public-text finite CPU SGNS storage reference",
   "source_commit": "3104f50470067049f5a57a574270d0b9d17c4fbf",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cpu-capacity-20261030/source/tools/train_capacity_memory.py --corpus-zip /llm-align/duyimin/meft-cpu-capacity-20261030/enwik8.zip --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --order 12 --dim 256 --min-count 2 --epochs 3 --random-pairs 262144 --batch-size 128 --threads 4 --seed 42 --exclude-untrained",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/source/tools/train_capacity_memory.py --corpus-zip ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/enwik8.zip --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --order 12 --dim 256 --min-count 2 --epochs 3 --random-pairs 262144 --batch-size 128 --threads 4 --seed 42 --exclude-untrained",
   "settings": {
-    "corpus_zip": "/llm-align/duyimin/meft-cpu-capacity-20261030/enwik8.zip",
-    "output_dir": "/llm-align/duyimin/meft-cpu-capacity-20261030/training2",
+    "corpus_zip": "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/enwik8.zip",
+    "output_dir": "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2",
     "order": 12,
     "dim": 256,
     "min_count": 2,

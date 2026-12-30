@@ -1,8 +1,8 @@
 #!/bin/bash
 set -eu
-TASK=/llm-align/duyimin/ngram-implicit-format-20261109
-BASE=/llm-align/duyimin/ngram-native-real-20261109
-PY=/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python
+TASK=${REMOTE_WORKDIR}/ngram-implicit-format-20261109
+BASE=${REMOTE_WORKDIR}/ngram-native-real-20261109
+PY=${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 HF_HUB_OFFLINE=1 TOKENIZERS_PARALLELISM=false
 cd "$TASK/source"
 for model in qwen06 qwen35; do

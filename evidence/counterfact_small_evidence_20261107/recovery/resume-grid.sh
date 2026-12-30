@@ -1,5 +1,5 @@
 set -eu
-ROOT=/llm-align/duyimin/ngram-counterfact-capacity-20261106
+ROOT=${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106
 cd "$ROOT/source-recovery"
 export PYTHONPATH="$ROOT/source-recovery" HF_HOME="$ROOT/cache/hf" XDG_CACHE_HOME="$ROOT/cache"
 export TRITON_CACHE_DIR="$ROOT/cache/triton" TORCHINDUCTOR_CACHE_DIR="$ROOT/cache/inductor"

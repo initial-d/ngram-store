@@ -8,7 +8,7 @@
     "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
     "cuda": "13.0",
     "tf32": false,
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_preflight --base /llm-align/open_models/Qwen3/Qwen3-0.6B --upstream /llm-align/duyimin/meft-cuda-20261030/upstream --data /llm-align/duyimin/ngram-counterfact-capacity-20261106/data/multi_counterfact.json --oracle /llm-align/duyimin/ngram-counterfact-capacity-20261106/official-counterfact.py --output /llm-align/duyimin/ngram-counterfact-capacity-20261106/qwen06-preflight.json",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_preflight --base ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B --upstream ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --data ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/data/multi_counterfact.json --oracle ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/official-counterfact.py --output ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/qwen06-preflight.json",
     "code_sha": "537debf3e8d9715afc464a9e6db8e97e34fb0bfe",
     "source_hashes": {
       "counterfact_runner.py": "8cd24498e82c62a98ad7424144f1949b0f74f72e93e0b2ed06b041485d123f67",
@@ -23,7 +23,7 @@
     "gpu_uuid": "0e8947d0-b90d-8e5a-06dd-342ef5db3cc8",
     "gpu_memory": 84987740160
   },
-  "base": "/llm-align/open_models/Qwen3/Qwen3-0.6B",
+  "base": "${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B",
   "loading": {
     "missing_keys": [],
     "unexpected_keys": [],

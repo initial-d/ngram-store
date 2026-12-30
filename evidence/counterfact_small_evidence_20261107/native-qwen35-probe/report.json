@@ -8,7 +8,7 @@
     "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
     "cuda": "13.0",
     "tf32": false,
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_native --run /llm-align/duyimin/ngram-counterfact-capacity-20261106/probe-runs/qwen35-1024-large-s3 --base /llm-align/open_models/Qwen3.5/Qwen3.5-4B --upstream /llm-align/duyimin/meft-cuda-20261030/upstream --prepared /llm-align/duyimin/ngram-counterfact-capacity-20261106/prepared-qwen35-1024 --output /llm-align/duyimin/ngram-counterfact-capacity-20261106/native-qwen35-probe --native-library /llm-align/duyimin/ngram-counterfact-capacity-20261106/source-native/build/libmeft_rows.so --requests 16",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_native --run ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/probe-runs/qwen35-1024-large-s3 --base ${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B --upstream ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --prepared ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/prepared-qwen35-1024 --output ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/native-qwen35-probe --native-library ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/source-native/build/libmeft_rows.so --requests 16",
     "code_sha": "b81bfaae14af2dc12acb44e6df1d377f35e6a2f5",
     "source_hashes": {
       "counterfact_runner.py": "8cd24498e82c62a98ad7424144f1949b0f74f72e93e0b2ed06b041485d123f67",

@@ -5,8 +5,8 @@
   "test_accuracy_mean": 0.9767,
   "test_nll_mean": 0.09025679085011921,
   "test_sha256": {
-    "/llm-align/duyimin/ngram-controlled-deployment-20261111/participation-sensitivity/quality/dbpedia_14-exact-uniform-s11-lr10-test.json": "1fcd0704bf471cf8163e39128fda0f1a19f7088481f17cb3daf38c6ddd61d499",
-    "/llm-align/duyimin/ngram-controlled-deployment-20261111/participation-sensitivity/quality/dbpedia_14-exact-uniform-s3-lr10-test.json": "2d01b00d414834aad845c275bbc8785c1e396dd76fd1e20bcc1577b5fd61d7bb",
-    "/llm-align/duyimin/ngram-controlled-deployment-20261111/participation-sensitivity/quality/dbpedia_14-exact-uniform-s7-lr10-test.json": "d8bea0f87372a2accbd7806091549cb15bdb1e27d9d2eba93faaa68382993a4b"
+    "${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/participation-sensitivity/quality/dbpedia_14-exact-uniform-s11-lr10-test.json": "1fcd0704bf471cf8163e39128fda0f1a19f7088481f17cb3daf38c6ddd61d499",
+    "${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/participation-sensitivity/quality/dbpedia_14-exact-uniform-s3-lr10-test.json": "2d01b00d414834aad845c275bbc8785c1e396dd76fd1e20bcc1577b5fd61d7bb",
+    "${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/participation-sensitivity/quality/dbpedia_14-exact-uniform-s7-lr10-test.json": "d8bea0f87372a2accbd7806091549cb15bdb1e27d9d2eba93faaa68382993a4b"
   }
 }

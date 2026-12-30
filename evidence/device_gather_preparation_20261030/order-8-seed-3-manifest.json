@@ -348,7 +348,7 @@
   ],
   "category": "trained causal character-memory held-out gather replay",
   "checkpoint_sha256": "0e8078af3c09f2b3fc9f9326eeadf80476c38c986ac134e9d92181c35b724578",
-  "command": "/tmp/projects-push-20261028-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/prepare_device_gather.py --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output-dir artifacts/device-gather-final-20261030/order-8-seed-3 --order 8 --native-library build/libmeft_rows.dylib",
+  "command": "/tmp/projects-push-20261028-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/prepare_device_gather.py --training-dir artifacts/causal-lm-compression-20261024 --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output-dir artifacts/device-gather-final-20261030/order-8-seed-3 --order 8 --native-library build/libmeft_rows.dylib",
   "commit": "8f6ae4e563c9c0bf462e40a4e93cc6c2c76f608a",
   "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",
   "corpus_source": "https://raw.githubusercontent.com/karpathy/char-rnn/6f9487a6fe5b420b7ca9afb0d7c078e37c1d1b4e/data/tinyshakespeare/input.txt",

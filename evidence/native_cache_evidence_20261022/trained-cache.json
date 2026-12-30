@@ -1,7 +1,7 @@
 {
   "category": "trained character-ngram rows; controlled CPU cache/locality traces, not Engram workload",
   "commit": "1e187dc1a621cb67deed75587c51c99146bd4d09",
-  "exact_command": "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_native_cache.py --training-dir artifacts/native-ngram-20261018/trained-reference --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --output-dir artifacts/native-cache-sweep-20261022 --repeat 5 --cache-bytes 262144 --larger-cache-bytes 2097152",
+  "exact_command": "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_native_cache.py --training-dir artifacts/native-ngram-20261018/trained-reference --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --native-library build/libmeft_rows.dylib --output-dir artifacts/native-cache-sweep-20261022 --repeat 5 --cache-bytes 262144 --larger-cache-bytes 2097152",
   "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
   "pytorch": "2.14.1",
   "numpy": "2.5.4",

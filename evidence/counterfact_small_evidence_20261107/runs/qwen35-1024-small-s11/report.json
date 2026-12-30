@@ -8,7 +8,7 @@
     "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
     "cuda": "13.0",
     "tf32": false,
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_capacity train --base /llm-align/open_models/Qwen3.5/Qwen3.5-4B --output /llm-align/duyimin/ngram-counterfact-capacity-20261106/runs/qwen35-1024-small-s11 --upstream /llm-align/duyimin/meft-cuda-20261030/upstream --prepared /llm-align/duyimin/ngram-counterfact-capacity-20261106/prepared-qwen35-1024 --cache /llm-align/duyimin/ngram-counterfact-capacity-20261106/cache-qwen35-1024 --protocol /llm-align/duyimin/ngram-counterfact-capacity-20261106/source-frozen/benchmarks/counterfact_capacity_v1.json --seed 11 --variant small",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_capacity train --base ${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B --output ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/runs/qwen35-1024-small-s11 --upstream ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --prepared ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/prepared-qwen35-1024 --cache ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/cache-qwen35-1024 --protocol ${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/source-frozen/benchmarks/counterfact_capacity_v1.json --seed 11 --variant small",
     "code_sha": "537debf3e8d9715afc464a9e6db8e97e34fb0bfe",
     "source_hashes": {
       "counterfact_runner.py": "8cd24498e82c62a98ad7424144f1949b0f74f72e93e0b2ed06b041485d123f67",
@@ -134,7 +134,7 @@
     "mismatched_keys": [],
     "error_msgs": []
   },
-  "base_model": "/llm-align/open_models/Qwen3.5/Qwen3.5-4B",
+  "base_model": "${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B",
   "frozen_weight_sha256": "b88c44fbf4a4cd5a8f83b28df2e6df1f87b6dfc6881874fb1d369d432bcb08e1",
   "trained_parameter_names": [
     "model.language_model.layers.24.linear_attn.dt_bias",
@@ -258,15 +258,15 @@
   "physical_rows": 3628,
   "prefix_files": [
     {
-      "file": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/cache-qwen35-1024/shard-0.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/cache-qwen35-1024/shard-0.f32",
       "sha256": "2efae9046f8d7e01ddc7265770c653aeefc0fb55a5a50b26c130016d12a7eb81"
     },
     {
-      "file": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/cache-qwen35-1024/shard-1.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/cache-qwen35-1024/shard-1.f32",
       "sha256": "fce85599dd3b8089da24b9a10c5b50dc97f42c74e1d28dc23228242ab07553d1"
     },
     {
-      "file": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/cache-qwen35-1024/shard-2.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/cache-qwen35-1024/shard-2.f32",
       "sha256": "7a49aa9bb608fa7b0af105d7036d9dafeea43abf02514e688894e7046d81fcdc"
     }
   ],

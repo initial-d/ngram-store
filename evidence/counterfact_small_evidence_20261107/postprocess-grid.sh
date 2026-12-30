@@ -1,11 +1,11 @@
 set -eu
-ROOT=/llm-align/duyimin/ngram-counterfact-capacity-20261106
+ROOT=${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106
 cd "$ROOT/source-native"
 export PYTHONPATH="$ROOT/source-native" CUDA_VISIBLE_DEVICES='' OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 "$ROOT/env/bin/python" - <<'PY'
 from pathlib import Path
 import json,time
-r=Path('/llm-align/duyimin/ngram-counterfact-capacity-20261106');deadline=time.monotonic()+172800
+r=Path('${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106');deadline=time.monotonic()+172800
 while True:
  q=json.loads((r/'queue.json').read_text())
  if q['status'] in ('complete','failed'):break
@@ -16,7 +16,7 @@ PY
 "$ROOT/env/bin/python" - <<'PY'
 from pathlib import Path
 import gzip,json,hashlib,shutil
-r=Path('/llm-align/duyimin/ngram-counterfact-capacity-20261106');out=r/'evidence-archive';out.mkdir(exist_ok=True)
+r=Path('${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106');out=r/'evidence-archive';out.mkdir(exist_ok=True)
 manifest={}
 for name in ('queue.json','final-analysis.json','hardware.json','precision-audit.json','model-manifest.json'):
  shutil.copyfile(r/name,out/name)

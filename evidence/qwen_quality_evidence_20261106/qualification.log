@@ -1,5 +1,5 @@
-The tokenizer you are loading from '/llm-align/duyimin/meft-cuda-20261030/checkpoint' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
-The tokenizer you are loading from '/llm-align/duyimin/meft-cuda-20261030/checkpoint' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from '${REMOTE_WORKDIR}/meft-cuda-20261030/checkpoint' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
+The tokenizer you are loading from '${REMOTE_WORKDIR}/meft-cuda-20261030/checkpoint' with an incorrect regex pattern: https://huggingface.co/mistralai/Mistral-Small-3.1-24B-Instruct-2503/discussions/84#69121093e8b480e709447d5e. This will lead to incorrect tokenization. You should set the `fix_mistral_regex=True` flag when loading this tokenizer to fix this issue.
 Token indices sequence length is longer than the specified maximum sequence length for this model (297471 > 131072). Running this sequence through the model will result in indexing errors
 window 1/64 calibration elapsed=28.6s
 window 2/64 calibration elapsed=36.1s
@@ -65,4 +65,4 @@ window 61/64 test elapsed=253.5s
 window 62/64 test elapsed=257.2s
 window 63/64 test elapsed=261.1s
 window 64/64 test elapsed=264.5s
-Report: /llm-align/duyimin/ngram-qwen-quality-20261106/qualification.json
+Report: ${REMOTE_WORKDIR}/ngram-qwen-quality-20261106/qualification.json

@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
-ROOT=/llm-align/duyimin/ngram-scale-20261031
-PY=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+ROOT=${REMOTE_WORKDIR}/ngram-scale-20261031
+PY=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 export CUDA_VISIBLE_DEVICES=""
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export TMPDIR="$ROOT/tmp"
@@ -14,11 +14,11 @@ nice -n 19 "$PY" -m unittest tests.test_quantized_memory tests.test_quantized_ca
 cat > "$ROOT/auto-build.py" <<'PY'
 import json,sys,time
 from pathlib import Path
-root=Path('/llm-align/duyimin/ngram-scale-20261031')
+root=Path('${REMOTE_WORKDIR}/ngram-scale-20261031')
 sys.path.insert(0,str(root/'source-auto'))
 from tools.benchmark_quantized_capacity import software_environment, memory
 from tools.quantized_memory import pack_quantized_file
-source=Path('/llm-align/duyimin/meft-cpu-capacity-20261030/training2/trained.f32')
+source=Path('${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2/trained.f32')
 report=dict(status='running',**software_environment(),memory_before=memory(),
             label='auto INT8 native/raw bundle selection',shape=[1855907,256])
 started,cpu=time.perf_counter(),time.process_time()
@@ -37,8 +37,8 @@ PY
 cat > "$ROOT/supplement-run.sh" <<'RUN'
 #!/bin/bash
 set -eu
-ROOT=/llm-align/duyimin/ngram-scale-20261031
-PY=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+ROOT=${REMOTE_WORKDIR}/ngram-scale-20261031
+PY=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 export CUDA_VISIBLE_DEVICES=""
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 export TMPDIR="$ROOT/tmp"
@@ -48,7 +48,7 @@ bash "$ROOT/old-run.sh" > "$ROOT/old-run.log" 2>&1
 cd "$ROOT/source-auto"
 nice -n 19 "$PY" "$ROOT/auto-build.py" > "$ROOT/auto-run.log" 2>&1
 nice -n 19 "$PY" -m tools.benchmark_quantized_capacity --phase verify \
-  --source /llm-align/duyimin/meft-cpu-capacity-20261030/training2/trained.f32 \
+  --source ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2/trained.f32 \
   --bundle "$ROOT/auto-int8" --dim 256 --encoding int8 --backend raw \
   --worker-report "$ROOT/auto-verify.json" \
   --native-library "$ROOT/source/build/libmeft_rows.so" --chunk-rows 4096 \

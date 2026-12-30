@@ -18,7 +18,7 @@
     "MKL_NUM_THREADS": "1",
     "OPENBLAS_NUM_THREADS": "1"
   },
-  "cwd": "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext",
+  "cwd": "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext",
   "commit": "0c1733e955e1c3c25367d0965a018dee7184bbe0",
   "local_source_replication": true,
   "os": "macOS-26.6.2-arm64-arm-64bit"

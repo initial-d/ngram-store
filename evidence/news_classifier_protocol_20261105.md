@@ -3,7 +3,7 @@
 Build a CPU news classifier and replace its learned character-n-gram table,
 then measure complete requests, task accuracy and deployment costs. No GPU
 inspection/use, new language-model weights, or edits outside a task directory
-under `/llm-align/duyimin/`. AG News CSVs are explicitly downloaded for this
+under `${REMOTE_WORKDIR}/`. AG News CSVs are explicitly downloaded for this
 application from revision `555590db4219b1243abb1918effd6a7425a2d75f` of
 `mhjabreel/CharCnn_Keras`; preserve URL, SHA256 and its research-use notice.
 Do not redistribute news text, training arrays or model weights in this repo.

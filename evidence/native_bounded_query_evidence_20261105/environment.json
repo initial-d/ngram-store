@@ -191,29 +191,29 @@
   },
   "pytorch": "Not used by the C/NumPy CPU query benchmark; no GPU access.",
   "exact_benchmark_argv": [
-    "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python",
+    "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python",
     "-m",
     "tools.benchmark_native_bounded_bags",
     "--report",
-    "/llm-align/duyimin/ngram-query-bounds-20261104/results-native/report.json",
+    "${REMOTE_WORKDIR}/ngram-query-bounds-20261104/results-native/report.json",
     "--prior-retiming",
-    "/llm-align/duyimin/ngram-query-bounds-20261104/batched-r2-retiming.json",
+    "${REMOTE_WORKDIR}/ngram-query-bounds-20261104/batched-r2-retiming.json",
     "--results-root",
-    "/llm-align/duyimin/ngram-query-bounds-20261104/results-native",
+    "${REMOTE_WORKDIR}/ngram-query-bounds-20261104/results-native",
     "--traces-root",
-    "/llm-align/duyimin/ngram-cross-corpus-20261102/complete-grid",
+    "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-grid",
     "--output",
-    "/llm-align/duyimin/ngram-native-bounds-20261105/report.json",
+    "${REMOTE_WORKDIR}/ngram-native-bounds-20261105/report.json",
     "--source-commit",
     "56df5865dd58ae5a396ffa2910b8c953e9511782"
   ],
-  "remote_workdir": "/llm-align/duyimin/ngram-native-bounds-20261105/source",
+  "remote_workdir": "${REMOTE_WORKDIR}/ngram-native-bounds-20261105/source",
   "env": {
     "CUDA_VISIBLE_DEVICES": "",
     "OMP_NUM_THREADS": "1",
     "MKL_NUM_THREADS": "1",
     "OPENBLAS_NUM_THREADS": "1",
-    "MEFT_ROWS_LIBRARY": "/llm-align/duyimin/ngram-native-bounds-20261105/source/build/libmeft_rows.so"
+    "MEFT_ROWS_LIBRARY": "${REMOTE_WORKDIR}/ngram-native-bounds-20261105/source/build/libmeft_rows.so"
   },
   "local": {
     "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",
@@ -228,6 +228,6 @@
     "python -m unittest discover -s tests",
     "python tools/check_native_sanitizers.py",
     "python -m pip wheel . --no-deps --no-build-isolation --wheel-dir /tmp/ngram-native-bounds-wheel-20261105",
-    "PYTHONPATH=/tmp/ngram-native-bounds-installed-20261105 python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/check_incidence_wheel.py (from /tmp)"
+    "PYTHONPATH=/tmp/ngram-native-bounds-installed-20261105 python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/check_incidence_wheel.py (from /tmp)"
   ]
 }

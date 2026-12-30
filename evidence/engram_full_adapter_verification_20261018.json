@@ -1,7 +1,7 @@
 {
   "category": "full official Engram CPU forward integration on random weights, local normalized-token fixture",
   "commit": "5cd1cf0602534f621cfbdb4a373cd07220c8f3df",
-  "exact_command": "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_full_adapter.py --official-source /tmp/me-fasttext-engram-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/native-ngram-20261018/full-engram",
+  "exact_command": "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_full_adapter.py --official-source /tmp/me-fasttext-engram-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/native-ngram-20261018/full-engram",
   "official_commit": "fb7f84a21f91223715394a33a1dc24bbfb7f788e",
   "official_source_sha256": "9d082070654df217e21bbca9926a4267bdf2cce7777aa6739747c24de30d2044",
   "python": "3.12.14 (main, Aug 25 2026, 13:50:33) [Clang 22.1.3 ]",

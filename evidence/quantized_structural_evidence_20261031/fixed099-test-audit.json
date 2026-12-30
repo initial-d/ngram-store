@@ -3,7 +3,7 @@
   "primary_report_sha256": "eb73b44ef9ccd359160b38a371c2629f9c1f7ea8d0990450dc67ec125cfa08d0",
   "commit": "3a54de2d8a7b97ee1432980c41b4edb0f64566d3",
   "script_sha256": "dffa700970f77de375a1ee85b2ef8b9ee1e2b325400e5bf00fa75899da79fc3f",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/ngram-quantized-20261031/audit_fixed099.py --study-root /llm-align/duyimin/ngram-quantized-20261031 --output /llm-align/duyimin/ngram-quantized-20261031/fixed099-test-audit.json",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/ngram-quantized-20261031/audit_fixed099.py --study-root ${REMOTE_WORKDIR}/ngram-quantized-20261031 --output ${REMOTE_WORKDIR}/ngram-quantized-20261031/fixed099-test-audit.json",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "pytorch": "2.11.0+cu130",
   "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",

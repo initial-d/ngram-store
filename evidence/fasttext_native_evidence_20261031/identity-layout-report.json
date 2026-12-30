@@ -5,7 +5,7 @@
   "source_probe_commit": "bd6bd86eb38c5dec9ac63c35eb7ee3cfc895a2b8",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "platform": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
-  "exact_command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python tools/ablate_fasttext_layout.py --reproduction-dir /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction --output-dir /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation",
+  "exact_command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python tools/ablate_fasttext_layout.py --reproduction-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction --output-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation",
   "cpu_affinity": [
     0
   ],
@@ -21,10 +21,10 @@
     "Conversion is offline and copies full input/maps; no bounded exporter memory claim."
   ],
   "commands": [
-    "/llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/source/build/fasttext-native dump-native /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/trained.bin /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/extracted",
-    "/llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/probe serve /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/queries.tsv /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-0.f32 /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-0.json",
-    "/llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/probe serve /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/queries.tsv /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-1.f32 /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-1.json",
-    "/llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/probe serve /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/queries.tsv /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-2.f32 /llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-2.json"
+    "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/source/build/fasttext-native dump-native ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/trained.bin ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/extracted",
+    "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/probe serve ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/queries.tsv ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-0.f32 ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-0.json",
+    "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/probe serve ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/queries.tsv ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-1.f32 ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-1.json",
+    "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/probe serve ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/queries.tsv ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-2.f32 ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/ablation/identity-2.json"
   ],
   "pack_seconds": 1.8691977958660573,
   "storage": {

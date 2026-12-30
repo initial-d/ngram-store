@@ -1,6 +1,6 @@
 set -eu
-TASK_ROOT=/llm-align/duyimin/ngram-external-build-20261102
-TASK_PYTHON=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+TASK_ROOT=${REMOTE_WORKDIR}/ngram-external-build-20261102
+TASK_PYTHON=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 export CUDA_VISIBLE_DEVICES=''
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export TMPDIR="$TASK_ROOT/tmp"

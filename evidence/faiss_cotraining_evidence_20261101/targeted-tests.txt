@@ -26,14 +26,14 @@ test_objective_ties_and_stability (tests.test_faiss_cotraining.QueryContractTest
 FAIL: test_standalone_selected_id_decode_and_no_index_vectors (tests.test_faiss_cotraining.CodecPersistenceTests.test_standalone_selected_id_decode_and_no_index_vectors) (codec='opq-2x4')
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/llm-align/duyimin/ngram-faiss-20261101/source/tests/test_faiss_cotraining.py", line 78, in test_standalone_selected_id_decode_and_no_index_vectors
+  File "${REMOTE_WORKDIR}/ngram-faiss-20261101/source/tests/test_faiss_cotraining.py", line 78, in test_standalone_selected_id_decode_and_no_index_vectors
     np.testing.assert_array_equal(reader.rows([42, 0, 42, 511]), all_rows[[42, 0, 42, 511]])
-  File "/llm-align/duyimin/miniconda3/envs/gemma4/lib/python3.11/site-packages/numpy/_utils/__init__.py", line 86, in wrapper
+  File "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/lib/python3.11/site-packages/numpy/_utils/__init__.py", line 86, in wrapper
     return fun(*args, **kwargs)
            ^^^^^^^^^^^^^^^^^^^^
-  File "/llm-align/duyimin/miniconda3/envs/gemma4/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 1057, in assert_array_equal
+  File "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 1057, in assert_array_equal
     assert_array_compare(operator.__eq__, actual, desired, err_msg=err_msg,
-  File "/llm-align/duyimin/miniconda3/envs/gemma4/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 921, in assert_array_compare
+  File "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/lib/python3.11/site-packages/numpy/testing/_private/utils.py", line 921, in assert_array_compare
     raise AssertionError(msg)
 AssertionError: 
 Arrays are not equal

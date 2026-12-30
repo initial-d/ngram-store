@@ -7,15 +7,15 @@
   "source_commit": "2135a26e224b76280fe08a0ab1a18d4dbe0c17d7",
   "settings": {
     "phase": "run",
-    "training_dir": "/llm-align/duyimin/meft-cpu-capacity-20261030/training2",
-    "output_dir": "/llm-align/duyimin/ngram-structure-20261031/results",
-    "native_library": "/llm-align/duyimin/ngram-structure-20261031/source/build/libmeft_rows.so",
-    "structural_library": "/llm-align/duyimin/ngram-structure-20261031/source/build/libmeft_structural.so",
+    "training_dir": "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2",
+    "output_dir": "${REMOTE_WORKDIR}/ngram-structure-20261031/results",
+    "native_library": "${REMOTE_WORKDIR}/ngram-structure-20261031/source/build/libmeft_rows.so",
+    "structural_library": "${REMOTE_WORKDIR}/ngram-structure-20261031/source/build/libmeft_structural.so",
     "worker_report": null,
     "map_file": null,
     "order_file": null,
     "bundle": null,
-    "corpus_zip": "/llm-align/duyimin/meft-cpu-capacity-20261030/enwik8.zip",
+    "corpus_zip": "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/enwik8.zip",
     "encodings": [
       "fp32",
       "fp16",
@@ -47371,35 +47371,35 @@
   "parts": [
     {
       "encoding": "fp32",
-      "report": "/llm-align/duyimin/ngram-structure-20261031/results/report.json",
-      "report_sha256": "005d2fcdfbfd966df119f9de3e6d468ac3a9ccdfbfd27376c99f984345492b11",
+      "report": "${REMOTE_WORKDIR}/ngram-structure-20261031/results/report.json",
+      "report_sha256": "d08b1b74adcfd4b73f266085948482bd211804f8640979fb6049a7f5918370c5",
       "original_controller_status": "controller-stopped-after-complete-fp32-slice",
       "source_commit": "2135a26e224b76280fe08a0ab1a18d4dbe0c17d7",
       "selection": "completed and fully verified encoding slice; all original statuses retained"
     },
     {
       "encoding": "fp16",
-      "report": "/llm-align/duyimin/ngram-structure-20261031/results-fp16/report.json",
-      "report_sha256": "e4c649af7ae2d56446f84f22d96774f46f1cc7348577bebc5e336831f7e763e8",
+      "report": "${REMOTE_WORKDIR}/ngram-structure-20261031/results-fp16/report.json",
+      "report_sha256": "2ea48297b0ad713cb2a8e22f71df97b32189957bdf45ee54f6f735e5b07167e4",
       "original_controller_status": "passed",
       "source_commit": "57b366352fab1d8217c6250a97e3e29d41aa1ce6",
       "selection": "completed and fully verified encoding slice; all original statuses retained"
     },
     {
       "encoding": "int8",
-      "report": "/llm-align/duyimin/ngram-structure-20261031/results-int8/report.json",
-      "report_sha256": "be5cbf502863c04e2d333cb859604a709a97fef3711c82bd9f63bf5dbe963384",
+      "report": "${REMOTE_WORKDIR}/ngram-structure-20261031/results-int8/report.json",
+      "report_sha256": "204e92257de32d5d2118195258308d02e56710d2500b976840351d15a7cbbb08",
       "original_controller_status": "passed",
       "source_commit": "57b366352fab1d8217c6250a97e3e29d41aa1ce6",
       "selection": "completed and fully verified encoding slice; all original statuses retained"
     }
   ],
   "query_replay": {
-    "primary_report_sha256": "c69ec1b28dbf610e1efdeb4a8fc4a3b02817dead0e75b347ebabc6333ccc6cc3",
-    "primary_report": "/llm-align/duyimin/ngram-structure-20261031/merged-builds.json",
+    "primary_report_sha256": "6f38e9f9c6e415f2819ec2ceb7a7ab53d169a4702931d417a476b06b20f89ce3",
+    "primary_report": "${REMOTE_WORKDIR}/ngram-structure-20261031/merged-builds.json",
     "source_commit": "9553789e5d4154799bab37cdc37226ce9a5b0e3e",
     "source_file_sha256": "47a4d4fc080fd5f74ef7733f7fc3fe002ae0a50eac52d055bb7b1f8189bc42d1",
-    "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python -m tools.replay_large_structure_queries --report /llm-align/duyimin/ngram-structure-20261031/merged-builds.json --output-dir /llm-align/duyimin/ngram-structure-20261031/query-final",
+    "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python -m tools.replay_large_structure_queries --report ${REMOTE_WORKDIR}/ngram-structure-20261031/merged-builds.json --output-dir ${REMOTE_WORKDIR}/ngram-structure-20261031/query-final",
     "correction": "numeric workers no longer parse unused keys or retain the full offline representative map after oracle construction; first/second output bytes remain checked",
     "primary_workers_preserved_in_original_report": true,
     "query_workers": 36

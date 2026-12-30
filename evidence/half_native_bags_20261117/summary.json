@@ -6,7 +6,7 @@
     {
       "phase": "initial",
       "report": "raw/initial/ag_news-exact-zero-s3-lr10-bfloat16.json.gz",
-      "report_sha256": "66cd9ff89890263204f7175f73f703a08c5245a665f96e4332666e50eefd1855",
+      "report_sha256": "ed7a59a1b5de896c12014e00850282778429cb69880623d605c4292118e2383a",
       "rows": 6989612,
       "dtype": "bfloat16",
       "compressed": false,
@@ -32,7 +32,7 @@
     {
       "phase": "initial",
       "report": "raw/initial/ag_news-exact-zero-s3-lr10-float16-zstd.json.gz",
-      "report_sha256": "7826f8030866667ef8517be3004d94503867b1de6ea3111c697db6ca00de59ff",
+      "report_sha256": "42dda4b676a231f36f85923179169fcf7232c1c7aec1ebd6655700c14c881e33",
       "rows": 6989612,
       "dtype": "float16",
       "compressed": true,
@@ -50,7 +50,7 @@
     {
       "phase": "initial",
       "report": "raw/initial/ag_news-exact-zero-s3-lr10-float16.json.gz",
-      "report_sha256": "a38c86c133903d4ff0e30db8eef1445974d96ca8f48ce3b82630c2e93224b540",
+      "report_sha256": "b59e403aa04db94040a6ca2f41df74acdcc314f2c87511e4b7481ed9c6a29422",
       "rows": 6989612,
       "dtype": "float16",
       "compressed": false,
@@ -76,7 +76,7 @@
     {
       "phase": "initial",
       "report": "raw/initial/dbpedia_14-exact-uniform-s3-lr3-bfloat16.json.gz",
-      "report_sha256": "195adeac69a9edf1d79b8ec33ee08dd5a2361968d78e97095e47810df8fcf9b7",
+      "report_sha256": "2e5654b51ca5bd925d681191ff3be6564fdfb9608e353b46ebc8feecc0115d84",
       "rows": 34050161,
       "dtype": "bfloat16",
       "compressed": false,
@@ -102,7 +102,7 @@
     {
       "phase": "initial",
       "report": "raw/initial/dbpedia_14-exact-uniform-s3-lr3-float16.json.gz",
-      "report_sha256": "b47901e1c6480f521e3e10ecde49dadfa105034dfd691594f17c87d14d8c6ca5",
+      "report_sha256": "9b09631216eac81c4c86dfc79d64a713b025455e1099d6e1c5223812e43fd557",
       "rows": 34050161,
       "dtype": "float16",
       "compressed": false,
@@ -128,7 +128,7 @@
     {
       "phase": "final",
       "report": "raw/final/ag_news-exact-zero-s3-lr10-bfloat16.json.gz",
-      "report_sha256": "daca9ad3edc2443b4771904a72cd555b09da0973871bf8d58cb653f2203d0c6e",
+      "report_sha256": "874be6923b27f3eda9932825f03da60e09cc219ea1f437de6a26dca9d62ce80a",
       "rows": 6989612,
       "dtype": "bfloat16",
       "compressed": false,
@@ -154,7 +154,7 @@
     {
       "phase": "final",
       "report": "raw/final/ag_news-exact-zero-s3-lr10-float16-zstd.json.gz",
-      "report_sha256": "3b7fd1d58d2637601baa58290fdfee687bf4f0577dea30e29bedfe8fb18f989c",
+      "report_sha256": "a4732a423ec8880e8985cea07cc61c9a7c109d556f829a51b5bfef902f76a2bf",
       "rows": 6989612,
       "dtype": "float16",
       "compressed": true,
@@ -172,7 +172,7 @@
     {
       "phase": "final",
       "report": "raw/final/ag_news-exact-zero-s3-lr10-float16.json.gz",
-      "report_sha256": "e7ff4ea8c6e8cbedff8fdbbba0e3ee73fdedd040a8f52331baef2f197b849214",
+      "report_sha256": "6f25de482c371efd2ba73be05bda622419167526a8cc53c834eacec1bd695d72",
       "rows": 6989612,
       "dtype": "float16",
       "compressed": false,
@@ -198,7 +198,7 @@
     {
       "phase": "final",
       "report": "raw/final/dbpedia_14-exact-uniform-s3-lr3-bfloat16.json.gz",
-      "report_sha256": "b01642bbec47f0ef9bc58c2503ade79fa4660ec2c6bc5935bd33ade5513ee234",
+      "report_sha256": "345089322306a45e74133b451df6e5f63fb8257b2711232e437bcfd4f18f0435",
       "rows": 34050161,
       "dtype": "bfloat16",
       "compressed": false,
@@ -224,7 +224,7 @@
     {
       "phase": "final",
       "report": "raw/final/dbpedia_14-exact-uniform-s3-lr3-float16.json.gz",
-      "report_sha256": "169a29305b6a7aace1bb80a304694eb9c6e4535c8eaaa653e9f6f1c2bce843a0",
+      "report_sha256": "5151cbc944aefc7cdd6bbe0ea202a25e252fe7320608ca528c043630cc689aa3",
       "rows": 34050161,
       "dtype": "float16",
       "compressed": false,

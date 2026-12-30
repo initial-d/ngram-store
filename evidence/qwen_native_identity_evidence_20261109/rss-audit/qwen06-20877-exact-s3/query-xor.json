@@ -71,7 +71,7 @@
     "affinity": [
       124
     ],
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python /llm-align/duyimin/ngram-native-real-20261109/rss-source/tools/benchmark_counterfact_storage.py worker --fixture /llm-align/duyimin/ngram-native-real-20261109/results/qwen06-20877-exact-s3 --native-library /llm-align/duyimin/ngram-native-real-20261109/source/build/libmeft_rows.so --mode xor --output /llm-align/duyimin/ngram-native-real-20261109/rss-audit/qwen06-20877-exact-s3/query-xor.json --warmup 0 --repeat 1",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python ${REMOTE_WORKDIR}/ngram-native-real-20261109/rss-source/tools/benchmark_counterfact_storage.py worker --fixture ${REMOTE_WORKDIR}/ngram-native-real-20261109/results/qwen06-20877-exact-s3 --native-library ${REMOTE_WORKDIR}/ngram-native-real-20261109/source/build/libmeft_rows.so --mode xor --output ${REMOTE_WORKDIR}/ngram-native-real-20261109/rss-audit/qwen06-20877-exact-s3/query-xor.json --warmup 0 --repeat 1",
     "commit": "ccff5da9983778c241db49068a55263b2f2fd92f",
     "cpu": "AMD EPYC 7742 64-Core Processor",
     "device": "cpu",

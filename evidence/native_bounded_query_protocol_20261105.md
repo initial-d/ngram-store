@@ -4,7 +4,7 @@ Freeze this protocol and implementation before measuring. Reuse the 18 passed
 enwik8-prefix finite SGNS sources, native bundles, residual sidecars and exact
 known/OOV traces from the 2026-11-04 partial-query study. No new text/model
 downloads, training, GPU inspection or GPU process changes. Work only in a task
-subdirectory under `/llm-align/duyimin/`, using the provided Python environment.
+subdirectory under `${REMOTE_WORKDIR}/`, using the provided Python environment.
 
 Compare `BudgetedBagRows(compiler="python")` with `compiler="native"` on the
 same compiled C library, unchanged table/sidecar files and input bags. The C

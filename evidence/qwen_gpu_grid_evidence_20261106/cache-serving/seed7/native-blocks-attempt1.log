@@ -1,1 +1,1 @@
-Report: /llm-align/duyimin/ngram-qwen-codecs-20261106/cache-serving/seed7/native-blocks.json passed
+Report: ${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106/cache-serving/seed7/native-blocks.json passed

@@ -1,7 +1,7 @@
 {
   "status": "passed",
   "source_commit": "237cb86953a4a0061e1047b5a82d4c8d2d3d00cc",
-  "package_path": "/llm-align/duyimin/ngram-news-app-20261105/installed-news/ngram_store/__init__.py",
+  "package_path": "${REMOTE_WORKDIR}/ngram-news-app-20261105/installed-news/ngram_store/__init__.py",
   "torch_loaded": false,
   "scope": "Actual AG News-trained seed-3 bundles, installed wheel outside checkout; authored-text functional check, not new accuracy evidence.",
   "wheel_sha256": {

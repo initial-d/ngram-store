@@ -4,6 +4,6 @@
   "matplotlib": "3.9.4",
   "platform": "macOS-26.6.2-arm64-arm-64bit",
   "analysis_source_commit": "a79f2dde380f7bf2863b8c6ab38fb5bbe47f9428",
-  "report_sha256": "95b422afc87d3fd148bc3a89ec8721d6a65d3dda315b884c3a37bea81ca1a7ae",
+  "report_sha256": "6d6610a5dc68e84ebe8351e4bd3659b03ff4518912b3fb04238be931b7f9c6d9",
   "command": "python3 -m tools.analyze_large_structure --report docs/large_structural_evidence_20261031/report.json.gz --output-dir docs/large_structural_evidence_20261031 --plots --training-support docs/large_structural_evidence_20261031/training-support.json.gz"
 }

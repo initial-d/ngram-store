@@ -1,7 +1,7 @@
 #!/bin/bash
 set -eu
-ROOT=/llm-align/duyimin/ngram-scale-20261031
-PY=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+ROOT=${REMOTE_WORKDIR}/ngram-scale-20261031
+PY=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 export CUDA_VISIBLE_DEVICES=""
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1
 mkdir "$ROOT/tmp"

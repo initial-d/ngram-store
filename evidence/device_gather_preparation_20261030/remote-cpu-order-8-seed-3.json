@@ -1,6 +1,6 @@
 {
   "category": "CPU protocol validation",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cuda-20261030/source/tools/benchmark_device_gather.py --fixture /llm-align/duyimin/meft-cuda-20261030/preparation/fixtures/order-8-seed-3 --native-library build/libmeft_rows.so --device cpu --output-dir /llm-align/duyimin/meft-cuda-20261030/preparation/cpu-order-8-seed-3 --warmup 1 --repeat 2",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cuda-20261030/source/tools/benchmark_device_gather.py --fixture ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/fixtures/order-8-seed-3 --native-library build/libmeft_rows.so --device cpu --output-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/cpu-order-8-seed-3 --warmup 1 --repeat 2",
   "commit": "8f6ae4e563c9c0bf462e40a4e93cc6c2c76f608a",
   "limitations": [
     "Small trained character-GRU tables; no TinyEngram/DeepSeek compatibility or model throughput conclusion.",
@@ -17,9 +17,9 @@
     "allocator_fraction": 0.04,
     "cache_bytes": 4194304,
     "device": "cpu",
-    "fixture": "/llm-align/duyimin/meft-cuda-20261030/preparation/fixtures/order-8-seed-3",
+    "fixture": "${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/fixtures/order-8-seed-3",
     "native_library": "build/libmeft_rows.so",
-    "output_dir": "/llm-align/duyimin/meft-cuda-20261030/preparation/cpu-order-8-seed-3",
+    "output_dir": "${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/cpu-order-8-seed-3",
     "query_chunk_rows": 65536,
     "repeat": 2,
     "reserve_bytes": 2147483648,
@@ -231,7 +231,7 @@
           "staging": null
         }
       ],
-      "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cuda-20261030/source/tools/benchmark_device_gather.py --worker resident --worker-report /llm-align/duyimin/meft-cuda-20261030/preparation/cpu-order-8-seed-3/resident.json --fixture /llm-align/duyimin/meft-cuda-20261030/preparation/fixtures/order-8-seed-3 --native-library build/libmeft_rows.so --device cpu --output-dir /llm-align/duyimin/meft-cuda-20261030/preparation/cpu-order-8-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
+      "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cuda-20261030/source/tools/benchmark_device_gather.py --worker resident --worker-report ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/cpu-order-8-seed-3/resident.json --fixture ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/fixtures/order-8-seed-3 --native-library build/libmeft_rows.so --device cpu --output-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/cpu-order-8-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
       "cpu": "x86_64",
       "device": "cpu",
       "dtype": "torch.float32",
@@ -495,7 +495,7 @@
           }
         }
       ],
-      "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cuda-20261030/source/tools/benchmark_device_gather.py --worker dense-offload --worker-report /llm-align/duyimin/meft-cuda-20261030/preparation/cpu-order-8-seed-3/dense-offload.json --fixture /llm-align/duyimin/meft-cuda-20261030/preparation/fixtures/order-8-seed-3 --native-library build/libmeft_rows.so --device cpu --output-dir /llm-align/duyimin/meft-cuda-20261030/preparation/cpu-order-8-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
+      "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cuda-20261030/source/tools/benchmark_device_gather.py --worker dense-offload --worker-report ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/cpu-order-8-seed-3/dense-offload.json --fixture ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/fixtures/order-8-seed-3 --native-library build/libmeft_rows.so --device cpu --output-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/cpu-order-8-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
       "cpu": "x86_64",
       "device": "cpu",
       "dtype": "torch.float32",
@@ -759,7 +759,7 @@
           }
         }
       ],
-      "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python /llm-align/duyimin/meft-cuda-20261030/source/tools/benchmark_device_gather.py --worker native --worker-report /llm-align/duyimin/meft-cuda-20261030/preparation/cpu-order-8-seed-3/native.json --fixture /llm-align/duyimin/meft-cuda-20261030/preparation/fixtures/order-8-seed-3 --native-library build/libmeft_rows.so --device cpu --output-dir /llm-align/duyimin/meft-cuda-20261030/preparation/cpu-order-8-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
+      "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python ${REMOTE_WORKDIR}/meft-cuda-20261030/source/tools/benchmark_device_gather.py --worker native --worker-report ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/cpu-order-8-seed-3/native.json --fixture ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/fixtures/order-8-seed-3 --native-library build/libmeft_rows.so --device cpu --output-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/cpu-order-8-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
       "cpu": "x86_64",
       "device": "cpu",
       "dtype": "torch.float32",

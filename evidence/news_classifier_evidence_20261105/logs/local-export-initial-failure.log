@@ -13,17 +13,17 @@ test_tokenization_boundary (tests.test_text_classifier.TextClassifierTests.test_
 ERROR: test_complete_export_controls_share_source_and_head (tests.test_text_classifier.TextClassifierTests.test_complete_export_controls_share_source_and_head)
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tests/test_text_classifier.py", line 143, in test_complete_export_controls_share_source_and_head
+  File "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tests/test_text_classifier.py", line 143, in test_complete_export_controls_share_source_and_head
     export_seed(common,checkpoint,parent/'serving',library=self.library,backends=backends)
-  File "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/export_news_classifier.py", line 108, in export_seed
+  File "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/export_news_classifier.py", line 108, in export_seed
     pack_quantized_file(staging,root/'memory',data['dim'],'int8',native=True,
-  File "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/quantized_memory.py", line 110, in pack_quantized_file
+  File "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/quantized_memory.py", line 110, in pack_quantized_file
     return _pack_quantized(FileRows(), directory, encoding, **options)
            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/quantized_memory.py", line 139, in _pack_quantized
+  File "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/quantized_memory.py", line 139, in _pack_quantized
     storage = pack_native(source, table, width, deduplicate=deduplicate,
               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/native_row_store.py", line 96, in pack_native
+  File "${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/native_row_store.py", line 96, in pack_native
     raise ValueError("representatives must be an idempotent map of original row IDs")
 ValueError: representatives must be an idempotent map of original row IDs
 

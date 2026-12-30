@@ -1,10 +1,10 @@
 import json,sys,time
 from pathlib import Path
-root=Path('/llm-align/duyimin/ngram-scale-20261031')
+root=Path('${REMOTE_WORKDIR}/ngram-scale-20261031')
 sys.path.insert(0,str(root/'source-auto'))
 from tools.benchmark_quantized_capacity import software_environment, memory
 from tools.quantized_memory import pack_quantized_file
-source=Path('/llm-align/duyimin/meft-cpu-capacity-20261030/training2/trained.f32')
+source=Path('${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2/trained.f32')
 report=dict(status='running',**software_environment(),memory_before=memory(),
             label='auto INT8 native/raw bundle selection',shape=[1855907,256])
 started,cpu=time.perf_counter(),time.process_time()

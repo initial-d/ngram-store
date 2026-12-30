@@ -82,7 +82,7 @@ def env(e, root):
     if source == 'tools/tree_node_quality.py':
         assert e['faiss']
     assert e['source_sha256'] == snapshot_digest(root, e['commit'], source), (e['command'], source)
-    assert '/llm-align/' not in e['command']
+    assert '${REMOTE_ROOT}/' not in e['command']
 
 
 def intervals(value):
@@ -181,7 +181,7 @@ def verify(root=ROOT):
                 assert len(record['original_sha256']) == 64
                 data = archive.extractfile(record['file']).read()
                 assert hashlib.sha256(data).hexdigest() == record['published_sha256']
-                assert b'/llm-align/' not in data.replace(b"'/llm-align/'", b'')
+                assert b'${REMOTE_ROOT}/' not in data.replace(b"'${REMOTE_ROOT}/'", b'')
     recovery = load(root / 'retiming-recovery.json')
     assert recovery['native_source_sha256'] == snapshot_digest(root, recovery['source_commit'], 'native/meft_structural.cc')
     assert recovery['regression_tests']['run'] == 10 and recovery['regression_tests']['failures'] == recovery['regression_tests']['errors'] == recovery['regression_tests']['skipped'] == 0

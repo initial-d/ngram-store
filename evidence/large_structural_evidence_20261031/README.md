@@ -204,7 +204,7 @@ python -m tools.analyze_large_structure --report /path/to/new-results/report.jso
 Linux x86-64, AMD EPYC 7742, Python 3.11.15, NumPy 2.2.6 and installed PyTorch
 2.11.0; nice 19, one BLAS worker per process. This run does not train, download
 data, import Torch in query workers, use a GPU or stop GPU programs. All remote
-work stays under `/llm-align/duyimin/ngram-structure-20261031`. No paid API,
+work stays under `${REMOTE_WORKDIR}/ngram-structure-20261031`. No paid API,
 rented compute, energy measurement or monetary-cost estimate is added.
 
 The first test launcher lacked pytest; its failure is retained and unittest

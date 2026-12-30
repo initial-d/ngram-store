@@ -1,6 +1,6 @@
 {
   "status": "built",
-  "base": "/llm-align/open_models/Qwen3/Qwen3-0.6B",
+  "base": "${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B",
   "prepared_sha256": "6f2b50b6c2e536e6c3557f48ed40262823ba165cc895f4f65eb77a52fed913d7",
   "vocabulary_sha256": "0989fa0488c9d323af6432f38b6dbf452f4a217bc180bf8841cc5d45bfb868ab",
   "vocabulary_file_bytes": 1444612,
@@ -138,5 +138,5 @@
   },
   "elapsed_seconds": 68.90165504906327,
   "code_sha": "f4217e2127a4b24631f6dbf1bb30ab2578018a4a",
-  "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_identity build --base /llm-align/open_models/Qwen3/Qwen3-0.6B --upstream /llm-align/duyimin/meft-cuda-20261030/upstream --prepared /llm-align/duyimin/ngram-identity-vs-hash-20261107/prepared-qwen06-20877 --output /llm-align/duyimin/ngram-identity-vs-hash-20261107/vocab-qwen06-20877"
+  "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_identity build --base ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B --upstream ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --prepared ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/prepared-qwen06-20877 --output ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/vocab-qwen06-20877"
 }

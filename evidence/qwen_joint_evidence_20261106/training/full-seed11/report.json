@@ -2,7 +2,7 @@
   "bundle_manifest_sha256": "4ba0ce5fc4c50ae98524d3807a1ad8c101ed60e4f117730080562d65106454b6",
   "changed_physical_memory_rows": 112803,
   "code_sha": "1b5033a57bb776a225bcd0046f192d4a94288454",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python -m tools.train_tinyengram_joint --device cuda --seed 11 --control full --base-model /llm-align/open_models/Qwen3/Qwen3-0.6B --corpus /llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt --upstream-dir /llm-align/duyimin/meft-cuda-20261030/upstream --native-library /llm-align/duyimin/ngram-qwen-joint-20261106/libmeft_rows.so --protocol docs/qwen_joint_gpu_protocol_20261106.json --output-dir /llm-align/duyimin/ngram-qwen-joint-20261106/full-seed11",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python -m tools.train_tinyengram_joint --device cuda --seed 11 --control full --base-model ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B --corpus ${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt --upstream-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --native-library ${REMOTE_WORKDIR}/ngram-qwen-joint-20261106/libmeft_rows.so --protocol docs/qwen_joint_gpu_protocol_20261106.json --output-dir ${REMOTE_WORKDIR}/ngram-qwen-joint-20261106/full-seed11",
   "complete_bundle_bytes": 2416406212,
   "complete_checkpoint_bytes": 2416409609,
   "control": "full",

@@ -3,11 +3,11 @@ Usage: structure_remote.py OUT.json"""
 import sys, json, gzip, time, os
 from pathlib import Path
 import numpy as np
-REPO = Path('/llm-align/duyimin/ngram-host-profile-20261112/repo'); sys.path.insert(0, str(REPO))
+REPO = Path('${REMOTE_WORKDIR}/ngram-host-profile-20261112/repo'); sys.path.insert(0, str(REPO))
 from tools.native_row_store import NativeRows, pack_native
 LIB = REPO / 'build/librows-zstd.so'
-T = Path('/llm-align/duyimin/ngram-tree-node-quality-20261109/mechanism-analysis/points')
-WORK = Path('/llm-align/duyimin/ngram-host-profile-20261112/structure'); WORK.mkdir(exist_ok=True)
+T = Path('${REMOTE_WORKDIR}/ngram-tree-node-quality-20261109/mechanism-analysis/points')
+WORK = Path('${REMOTE_WORKDIR}/ngram-host-profile-20261112/structure'); WORK.mkdir(exist_ok=True)
 rng = np.random.default_rng(20261113)
 
 def decode(path, n):

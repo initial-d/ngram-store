@@ -14,7 +14,7 @@ GPUS=['GPU-bc11cba9-e025-335f-83a8-9ec15f87a496','GPU-805ec4aa-37cf-6d18-f341-da
       'GPU-20d75cd9-0182-957b-65df-9a2d44291c6e','GPU-0e8947d0-b90d-8e5a-06dd-342ef5db3cc8',
       'GPU-0d6f5ec3-1a8c-b91d-cab5-0cf73accebf8']
 INDICES=dict(zip(GPUS,[4,1,2,3,5,6,7]))
-MODELS={'qwen06':'/llm-align/open_models/Qwen3/Qwen3-0.6B','qwen35':'/llm-align/open_models/Qwen3.5/Qwen3.5-4B'}
+MODELS={'qwen06':'${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B','qwen35':'${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B'}
 
 
 def write(path,data):
@@ -41,7 +41,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     for name in ('root','old-root','protocol'):parser.add_argument('--'+name,type=Path,required=True)
     args=parser.parse_args();root=args.root.resolve()
-    if not root.is_relative_to('/llm-align/duyimin') or not args.old_root.resolve().is_relative_to('/llm-align/duyimin'):
+    if not root.is_relative_to('${REMOTE_ROOT}/duyimin') or not args.old_root.resolve().is_relative_to('${REMOTE_ROOT}/duyimin'):
         raise ValueError('user directories only')
     if (root/'queue.json').exists():raise ValueError('fresh queue required; preserve previous outcomes')
     protocol=json.loads(args.protocol.read_text());state={'status':'preflight','jobs':[]};active={};failed=False
@@ -66,7 +66,7 @@ def main():
                 if not pending or failed:break
                 if gpu in busy:continue  # Only the audited helper may clear occupiers.
                 task=pending.pop(0);model=task['model'];edits=task.get('edits',1024)
-                common=['--base',MODELS[model],'--upstream','/llm-align/duyimin/meft-cuda-20261030/upstream',
+                common=['--base',MODELS[model],'--upstream','${REMOTE_WORKDIR}/meft-cuda-20261030/upstream',
                         '--prepared',str(root/f'prepared-{model}-{edits}'),'--cache',str(root/f'cache-{model}-{edits}')]
                 if task['action']=='check':
                     command=[sys.executable,'-m','tools.counterfact_identity','check',*common,

@@ -1,9 +1,9 @@
 import pathlib,json,hashlib,sys,shlex
 from transformers import AutoTokenizer
 from tools.train_tinyengram_identity import tensor_sha
-root=pathlib.Path('/llm-align/duyimin/ngram-qwen-joint-20261106')
+root=pathlib.Path('${REMOTE_WORKDIR}/ngram-qwen-joint-20261106')
 protocol=json.loads((root/'source/docs/qwen_joint_gpu_protocol_20261106.json').read_text())
-text=pathlib.Path('/llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt').read_text()
+text=pathlib.Path('${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt').read_text()
 a,b=int(len(text)*protocol['training_fraction']),int(len(text)*protocol['test_start_fraction'])
 checks={}
 for control in ('full','head-constant','off'):

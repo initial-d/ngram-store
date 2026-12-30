@@ -1,6 +1,6 @@
 {
   "audit_environment": {
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/tools/audit_controlled_cpu_results.py --root /llm-align/duyimin/ngram-controlled-deployment-20261111 --output /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/results.json --compact-output /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/summary.json",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/tools/audit_controlled_cpu_results.py --root ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111 --output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/results.json --compact-output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/summary.json",
     "commit": "244fae0",
     "cpu": "x86_64",
     "device": "cpu",
@@ -553,7 +553,7 @@
       "nonfallback_choices": 35
     }
   ],
-  "full_audit_artifact": "/llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/results.json",
+  "full_audit_artifact": "${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/results.json",
   "full_audit_sha256": "35977bc77d3b5ec9a17a74fd9f9d80953fcf6eb94c7e6910ea882d36a44b54ea",
   "interpretation": "Ratios above one mean faster. Distribution spans six trained sources, not a confidence interval. Direct fallback has zero additional savings and ratio one; it is not a compressed success. No held-out speed ratio changes calibration selection.",
   "row_packet_reports": 1044,

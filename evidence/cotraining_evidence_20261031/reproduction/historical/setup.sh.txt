@@ -1,7 +1,7 @@
 set -euo pipefail
-TASK=/llm-align/duyimin/ngram-cotraining-20261031
-PY=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
-git clone --quiet --shared /llm-align/duyimin/ngram-structure-20261031/final-source "$TASK/source"
+TASK=${REMOTE_WORKDIR}/ngram-cotraining-20261031
+PY=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
+git clone --quiet --shared ${REMOTE_WORKDIR}/ngram-structure-20261031/final-source "$TASK/source"
 git -C "$TASK/source" fetch --quiet "$TASK/source.bundle" HEAD
 git -C "$TASK/source" checkout --quiet --detach FETCH_HEAD
 tar -xzf "$TASK/source.tar.gz" -C "$TASK/source" --wildcards 'artifacts/*'

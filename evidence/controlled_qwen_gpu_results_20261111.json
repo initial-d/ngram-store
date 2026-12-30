@@ -1,6 +1,6 @@
 {
   "audit_environment": {
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/tools/audit_native_gpu_results.py --root /llm-align/duyimin/ngram-controlled-deployment-20261111 --output /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/qwen-results.json --compact-output /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/qwen-summary.json",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/tools/audit_native_gpu_results.py --root ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111 --output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/qwen-results.json --compact-output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/qwen-summary.json",
     "commit": "3036755",
     "cpu": "x86_64",
     "device": "cpu",
@@ -20,7 +20,7 @@
     "torch": "2.11.0"
   },
   "capacity_scope": "Complete serving branch including row-store/common model metadata, separate from base Qwen weights and whole-process RAM. Compression is relative to the same decoded codec; quantization error relative to FP32 is a separate result.",
-  "full_audit_artifact": "/llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/qwen-results.json",
+  "full_audit_artifact": "${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/qwen-results.json",
   "full_audit_sha256": "ba5b3f7b6440d634a7bd7af6790a52c91ed5d59b6c607066f6027c805b2e11a0",
   "gpu_reports": 864,
   "interpretation": "Ratio above one means faster than direct FAISS under the same codec bytes. Bounds are observed pair ranges, not confidence intervals. Source seeds and repeat requests are clustered; no independent-sample, simultaneous or universal dominance claim.",

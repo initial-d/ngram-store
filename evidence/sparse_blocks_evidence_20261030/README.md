@@ -134,7 +134,7 @@ The query manifest is reused byte-for-byte and its hash is recorded.
 Linux 5.4.0-42 x86-64, AMD EPYC 7742, Python 3.11.15, NumPy 2.2.6;
 CPU training provenance uses Torch 2.11.0+cu130, but timed workers import no
 Torch and CUDA visibility is empty. All remote work stays under
-`/llm-align/duyimin/meft-cpu-capacity-20261030`.
+`${REMOTE_WORKDIR}/meft-cpu-capacity-20261030`.
 
 [Build](build.txt), [benchmark log](run.log), [Linux native/structural tests](remote-tests.txt),
 [Linux checkpoint tests](remote-checkpoint-tests.txt),

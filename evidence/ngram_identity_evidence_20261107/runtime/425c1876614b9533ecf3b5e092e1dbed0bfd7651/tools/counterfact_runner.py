@@ -19,7 +19,7 @@ from .counterfact_resume import completed_task
 GPUS=['GPU-805ec4aa-37cf-6d18-f341-da44657c3844','GPU-7c1fe9b0-4b49-e530-ebab-5cb72ec71aa4',
       'GPU-739011e2-6861-76a1-aacc-ec382e95e733','GPU-20d75cd9-0182-957b-65df-9a2d44291c6e',
       'GPU-0e8947d0-b90d-8e5a-06dd-342ef5db3cc8','GPU-0d6f5ec3-1a8c-b91d-cab5-0cf73accebf8']
-MODELS={'qwen06':'/llm-align/open_models/Qwen3/Qwen3-0.6B','qwen35':'/llm-align/open_models/Qwen3.5/Qwen3.5-4B'}
+MODELS={'qwen06':'${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B','qwen35':'${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B'}
 
 
 def main():
@@ -27,7 +27,7 @@ def main():
     parser.add_argument('--root',type=Path,required=True);parser.add_argument('--protocol',type=Path,required=True)
     parser.add_argument('--resume',action='store_true',help='Hash-validate and reuse completed artifacts; preserve previous outcomes')
     args=parser.parse_args();root=args.root.resolve()
-    if not root.is_relative_to('/llm-align/duyimin'):raise ValueError('user directory only')
+    if not root.is_relative_to('${REMOTE_ROOT}/duyimin'):raise ValueError('user directory only')
     protocol=json.loads(args.protocol.read_text());status={'status':'waiting-for-preflight','protocol_sha256':sha(args.protocol),'jobs':[]}
     if (root/'queue.json').exists():
         if not args.resume:raise ValueError('existing queue requires explicit --resume')
@@ -76,7 +76,7 @@ def main():
                 command+=['--output',str(root/'runs'/task['name'])] if action!='cache' else ['--output',str(root/f'cache-{model}-{edits}')]
                 if action=='retrieval':command+=['--data',str(root/'data/multi_counterfact.json'),'--edits',str(edits),'--protocol',str(args.protocol)]
                 else:
-                    command+=['--upstream','/llm-align/duyimin/meft-cuda-20261030/upstream','--prepared',str(root/f'prepared-{model}-{edits}')]
+                    command+=['--upstream','${REMOTE_WORKDIR}/meft-cuda-20261030/upstream','--prepared',str(root/f'prepared-{model}-{edits}')]
                     if action=='cache':command+=['--shard',str(task['shard']),'--shards','6','--suffix',str(protocol['suffix_layers'])]
                     else:command+=['--cache',str(root/f'cache-{model}-{edits}'),'--protocol',str(args.protocol)]
                     if action=='train':command+=['--seed',str(task['seed']),'--variant',task['variant']]

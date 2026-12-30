@@ -10,14 +10,14 @@
       "layout": "raw",
       "lookup": "copy",
       "bytes": 17437938776,
-      "command": "ngram-store pack --input /llm-align/duyimin/ngram-controlled-deployment-20261111/application-frontier/models/dbpedia_14-exact-uniform-s11-lr3/source.raw --dim 128 --output OUTPUT --no-compress --max-block-bytes 131072",
+      "command": "ngram-store pack --input ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/application-frontier/models/dbpedia_14-exact-uniform-s11-lr3/source.raw --dim 128 --output OUTPUT --no-compress --max-block-bytes 131072",
       "saving_vs_source": -0.000244
     },
     {
       "layout": "dedup",
       "lookup": "copy",
       "bytes": 17710340064,
-      "command": "ngram-store pack --input /llm-align/duyimin/ngram-controlled-deployment-20261111/application-frontier/models/dbpedia_14-exact-uniform-s11-lr3/source.raw --dim 128 --output OUTPUT --no-compress --max-block-bytes 131072 --deduplicate",
+      "command": "ngram-store pack --input ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/application-frontier/models/dbpedia_14-exact-uniform-s11-lr3/source.raw --dim 128 --output OUTPUT --no-compress --max-block-bytes 131072 --deduplicate",
       "saving_vs_source": -0.015869
     },
     {

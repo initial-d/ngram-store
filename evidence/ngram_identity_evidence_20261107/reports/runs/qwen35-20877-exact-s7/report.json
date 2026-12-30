@@ -8,7 +8,7 @@
     "os": "Linux-5.4.0-42-generic-x86_64-with-glibc2.35",
     "cuda": "13.0",
     "tf32": false,
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_capacity train --base /llm-align/open_models/Qwen3.5/Qwen3.5-4B --upstream /llm-align/duyimin/meft-cuda-20261030/upstream --prepared /llm-align/duyimin/ngram-identity-vs-hash-20261107/prepared-qwen35-20877 --cache /llm-align/duyimin/ngram-identity-vs-hash-20261107/cache-qwen35-20877 --identity-vocabulary /llm-align/duyimin/ngram-identity-vs-hash-20261107/vocab-qwen35-20877/vocabulary.npz --protocol /llm-align/duyimin/ngram-identity-vs-hash-20261107/source/benchmarks/ngram_identity_v1.json --seed 7 --variant exact --output /llm-align/duyimin/ngram-identity-vs-hash-20261107/runs/qwen35-20877-exact-s7",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python -m tools.counterfact_capacity train --base ${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B --upstream ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --prepared ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/prepared-qwen35-20877 --cache ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/cache-qwen35-20877 --identity-vocabulary ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/vocab-qwen35-20877/vocabulary.npz --protocol ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/source/benchmarks/ngram_identity_v1.json --seed 7 --variant exact --output ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/runs/qwen35-20877-exact-s7",
     "code_sha": "425c1876614b9533ecf3b5e092e1dbed0bfd7651",
     "source_hashes": {
       "counterfact_runner.py": "b5ed6f1c0c13a403601c2bd8b0f2c3a15a4836323c262ddd4e50fa90a64a824a",
@@ -212,7 +212,7 @@
     "mismatched_keys": [],
     "error_msgs": []
   },
-  "base_model": "/llm-align/open_models/Qwen3.5/Qwen3.5-4B",
+  "base_model": "${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B",
   "frozen_weight_sha256": "b88c44fbf4a4cd5a8f83b28df2e6df1f87b6dfc6881874fb1d369d432bcb08e1",
   "frozen_decoder_suffix_sha256": "75b8d99b1b0fae8716eaec509ec7f9fb683e97fc11c7c8bcba976b71d4e6186d",
   "trained_parameter_names": [
@@ -231,27 +231,27 @@
   "physical_rows": 574330,
   "prefix_files": [
     {
-      "file": "/llm-align/duyimin/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-0.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-0.f32",
       "sha256": "434e4b217e35881a1f50116034021c47fc2f4f62656a6c3a1b0f08e71a1bfc0a"
     },
     {
-      "file": "/llm-align/duyimin/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-1.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-1.f32",
       "sha256": "b49de11b6d128b831c80f07de1339d141b0515887204cfeda674ddfde48d267b"
     },
     {
-      "file": "/llm-align/duyimin/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-2.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-2.f32",
       "sha256": "bc5e07870bddd47dfff2af9aa33e1c36a8b704ee35094d1dfa061a7866ca3cff"
     },
     {
-      "file": "/llm-align/duyimin/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-3.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-3.f32",
       "sha256": "0aec9f4653dd6adbdf2872869277eb68084edb74c3f12ca7910e1def05193fb6"
     },
     {
-      "file": "/llm-align/duyimin/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-4.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-4.f32",
       "sha256": "b4ab40bacefdf79af5c2135df1c4479f5dec08073a22b28d79ea0f4f177eb26f"
     },
     {
-      "file": "/llm-align/duyimin/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-5.f32",
+      "file": "${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/cache-qwen35-20877/shard-5.f32",
       "sha256": "6dd9039453dcd45cd63c23bbe1c12cc8319f821d8bfc123126e3797728186e4d"
     }
   ],

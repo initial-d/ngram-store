@@ -1,7 +1,7 @@
 #!/bin/bash
 set -euo pipefail
-TASK_ROOT=/llm-align/duyimin/ngram-news-app-20261105
-PYTHON=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+TASK_ROOT=${REMOTE_WORKDIR}/ngram-news-app-20261105
+PYTHON=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 export CUDA_VISIBLE_DEVICES=''
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 export TMPDIR="$TASK_ROOT/tmp"
@@ -17,7 +17,7 @@ from pathlib import Path
 import hashlib,json,subprocess,sys
 import ngram_store
 from ngram_store import TextClassifier
-root = Path('/llm-align/duyimin/ngram-news-app-20261105')
+root = Path('${REMOTE_WORKDIR}/ngram-news-app-20261105')
 assert Path(ngram_store.__file__).is_relative_to(root/'installed-news')
 assert 'torch' not in sys.modules
 texts = ['The team won the final championship match.','Scientists announced a new computer chip.']

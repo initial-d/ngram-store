@@ -1,6 +1,6 @@
 {
   "audit_environment": {
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python /llm-align/duyimin/ngram-controlled-deployment-20261111/runtime-shared-recovery/tools/audit_large_application_results.py --root /llm-align/duyimin/ngram-controlled-deployment-20261111 --output /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/application-results.json --compact-output /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/application-summary.json --datasets ag_news dbpedia_14",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/runtime-shared-recovery/tools/audit_large_application_results.py --root ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111 --output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/application-results.json --compact-output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/application-summary.json --datasets ag_news dbpedia_14",
     "commit": "2e02a7e",
     "cpu": "x86_64",
     "device": "cpu",

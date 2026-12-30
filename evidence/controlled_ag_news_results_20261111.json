@@ -1,6 +1,6 @@
 {
   "audit_environment": {
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python /llm-align/duyimin/ngram-controlled-deployment-20261111/runtime-shared-recovery/tools/audit_large_application_results.py --root /llm-align/duyimin/ngram-controlled-deployment-20261111 --output /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/ag-news-results.json --compact-output /llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/ag-news-summary.json --datasets ag_news",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/runtime-shared-recovery/tools/audit_large_application_results.py --root ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111 --output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/ag-news-results.json --compact-output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/ag-news-summary.json --datasets ag_news",
     "commit": "2e02a7e",
     "cpu": "x86_64",
     "device": "cpu",
@@ -22,7 +22,7 @@
   "datasets": [
     "ag_news"
   ],
-  "full_audit_artifact": "/llm-align/duyimin/ngram-controlled-deployment-20261111/cpu-audit/ag-news-results.json",
+  "full_audit_artifact": "${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/cpu-audit/ag-news-results.json",
   "full_audit_sha256": "e658119dce36b81f9f008a0b3d0ecef5b7561bddb19ea9c752f84f9f33a696ef",
   "models": [
     {

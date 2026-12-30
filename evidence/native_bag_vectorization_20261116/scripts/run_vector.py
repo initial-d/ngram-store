@@ -1,9 +1,9 @@
 import concurrent.futures, hashlib, json, os, subprocess, sys
 from pathlib import Path
-work=Path('/llm-align/duyimin/ngram-direct-bags-20261116')
-root=Path('/llm-align/duyimin/ngram-controlled-deployment-20261111')
-previous=Path('/llm-align/duyimin/ngram-sparse-xor-20261115')
-bundles=Path('/llm-align/duyimin/ngram-host-profile-20261112/bundles')
+work=Path('${REMOTE_WORKDIR}/ngram-direct-bags-20261116')
+root=Path('${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111')
+previous=Path('${REMOTE_WORKDIR}/ngram-sparse-xor-20261115')
+bundles=Path('${REMOTE_WORKDIR}/ngram-host-profile-20261112/bundles')
 env=dict(os.environ,PYTHONPATH=str(work/'vector-runtime'),OMP_NUM_THREADS='1',OPENBLAS_NUM_THREADS='1')
 models=['ag_news-exact-zero-s3-lr10','ag_news-exact-uniform-s3-lr10','dbpedia_14-exact-zero-s3-lr10','dbpedia_14-exact-uniform-s3-lr3']
 jobs=[]

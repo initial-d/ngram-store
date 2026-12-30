@@ -1,15 +1,15 @@
 {
   "source_commit": "0db92f18eb685d14cafc9a556301b316db41a0a5",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-cross-corpus-20261102/evaluation-source/tools/benchmark_faiss_schedule.py --report /llm-align/duyimin/ngram-faiss-20261101/final-analysis/merged-report.json.gz --roots /llm-align/duyimin/ngram-faiss-20261101/final-results /llm-align/duyimin/ngram-faiss-20261101/rate4-results /llm-align/duyimin/ngram-faiss-20261101/cluster-results --reference-module /llm-align/duyimin/ngram-cross-corpus-20261102/reference-faiss.py --output-dir /llm-align/duyimin/ngram-cross-corpus-20261102/final-frozen-retiming --loss-budget 0.001 --repeat 15 --warmup 2",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/evaluation-source/tools/benchmark_faiss_schedule.py --report ${REMOTE_WORKDIR}/ngram-faiss-20261101/final-analysis/merged-report.json.gz --roots ${REMOTE_WORKDIR}/ngram-faiss-20261101/final-results ${REMOTE_WORKDIR}/ngram-faiss-20261101/rate4-results ${REMOTE_WORKDIR}/ngram-faiss-20261101/cluster-results --reference-module ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/reference-faiss.py --output-dir ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/final-frozen-retiming --loss-budget 0.001 --repeat 15 --warmup 2",
   "settings": {
-    "report": "/llm-align/duyimin/ngram-faiss-20261101/final-analysis/merged-report.json.gz",
+    "report": "${REMOTE_WORKDIR}/ngram-faiss-20261101/final-analysis/merged-report.json.gz",
     "roots": [
-      "/llm-align/duyimin/ngram-faiss-20261101/final-results",
-      "/llm-align/duyimin/ngram-faiss-20261101/rate4-results",
-      "/llm-align/duyimin/ngram-faiss-20261101/cluster-results"
+      "${REMOTE_WORKDIR}/ngram-faiss-20261101/final-results",
+      "${REMOTE_WORKDIR}/ngram-faiss-20261101/rate4-results",
+      "${REMOTE_WORKDIR}/ngram-faiss-20261101/cluster-results"
     ],
-    "reference_module": "/llm-align/duyimin/ngram-cross-corpus-20261102/reference-faiss.py",
-    "output_dir": "/llm-align/duyimin/ngram-cross-corpus-20261102/final-frozen-retiming",
+    "reference_module": "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/reference-faiss.py",
+    "output_dir": "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/final-frozen-retiming",
     "loss_budget": "0.001",
     "repeat": 15,
     "warmup": 2,
@@ -23,7 +23,7 @@
   },
   "reference_module_sha256": "778bb62ea84ba50320fc44a303eea9dd49a941ce97a31922c87b37f1a84fa439",
   "reference_schedule_sha256": "74cd1df665929167f4ac06bf2492bb916a39a02c50ff3226c6017f6cdda74b88",
-  "frozen_report_sha256": "bca3473b59327e6c141e70dfd7bfe5365310766b014b0b179e19ad4f9037a680",
+  "frozen_report_sha256": "56c72dd5ae1359f7a0cff4e8163828857c9cd5325ad3c6c7fa47011a420b7321",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "numpy": "2.2.6",
   "faiss": "1.15.0",

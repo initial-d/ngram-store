@@ -2,7 +2,7 @@
   "accuracy": 0.8176428571428571,
   "documents": 56000,
   "environment": {
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python /llm-align/duyimin/ngram-controlled-deployment-20261111/runtime-ed09b5d/tools/large_application_frontier.py evaluate --job /llm-align/duyimin/ngram-controlled-deployment-20261111/participation-sensitivity/jobs/dbpedia_14-exact-uniform-s7-lr1.json --split calibration --output /llm-align/duyimin/ngram-controlled-deployment-20261111/participation-sensitivity/quality/dbpedia_14-exact-uniform-s7-lr1-calibration.json",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/runtime-ed09b5d/tools/large_application_frontier.py evaluate --job ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/participation-sensitivity/jobs/dbpedia_14-exact-uniform-s7-lr1.json --split calibration --output ${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111/participation-sensitivity/quality/dbpedia_14-exact-uniform-s7-lr1-calibration.json",
     "commit": "ed09b5d",
     "cpu": "x86_64",
     "device": "cpu",

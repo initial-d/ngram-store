@@ -1,7 +1,7 @@
 set -u
-ROOT=/llm-align/duyimin/ngram-qwen-codecs-20261106
-GRID=/llm-align/duyimin/ngram-qwen-gpu-grid-20261106
-PY=/llm-align/duyimin/meft-cuda-20261030/compat/bin/python
+ROOT=${REMOTE_WORKDIR}/ngram-qwen-codecs-20261106
+GRID=${REMOTE_WORKDIR}/ngram-qwen-gpu-grid-20261106
+PY=${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python
 cd "$ROOT/perf-source"
 export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 CUBLAS_WORKSPACE_CONFIG=:4096:8
 "$PY" "$ROOT/release-occupiers.py" &
@@ -25,7 +25,7 @@ one(){
    if test -n "$codec"; then extra=(--codec-directory "$codec"); fi
    env CUDA_VISIBLE_DEVICES="$uuid" "$PY" -m tools.benchmark_tinyengram_cuda \
     --checkpoint "$GRID/order$order-seed$seed/seed-$seed/checkpoint" --bundle "$GRID/order$order-seed$seed/seed-$seed/bundle" \
-    --corpus /llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt --upstream-dir /llm-align/duyimin/meft-cuda-20261030/upstream \
+    --corpus ${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt --upstream-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream \
     --native-library "$GRID/libmeft_rows.so" --output-dir "$output" --mode "$mode" --report-name "$name" \
     --tokens 32,128 --decode-tokens 16 --staging-rows 4096 --warmup 2 --repeat 7 "${extra[@]}" > "$output/$name-attempt$attempt.log" 2>&1 || rc=$?
    printf '%s\n' "$rc" > "$output/$name-attempt$attempt.exit-code"

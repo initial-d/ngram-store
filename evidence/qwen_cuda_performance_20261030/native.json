@@ -548,7 +548,7 @@
       "tokens_per_second": 12.434727792131216
     }
   ],
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python -m tools.benchmark_tinyengram_cuda --mode native --checkpoint /llm-align/duyimin/meft-cuda-20261030/checkpoint --bundle /llm-align/duyimin/meft-cuda-20261030/bundle --corpus /llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt --upstream-dir /llm-align/duyimin/meft-cuda-20261030/upstream --native-library build/libmeft_rows.so --output-dir /llm-align/duyimin/meft-cuda-20261030/preparation/qwen-cuda-native-retry-20261030T083024Z --tokens 32,128 --decode-tokens 16 --warmup 2 --repeat 5",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python -m tools.benchmark_tinyengram_cuda --mode native --checkpoint ${REMOTE_WORKDIR}/meft-cuda-20261030/checkpoint --bundle ${REMOTE_WORKDIR}/meft-cuda-20261030/bundle --corpus ${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt --upstream-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --native-library build/libmeft_rows.so --output-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/qwen-cuda-native-retry-20261030T083024Z --tokens 32,128 --decode-tokens 16 --warmup 2 --repeat 5",
   "commit": "89e09f47679f5594ac464a21353aae32f7d134d1",
   "gpu_before": {
     "compute_pids": [],

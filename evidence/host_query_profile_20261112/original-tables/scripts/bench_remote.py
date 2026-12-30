@@ -4,15 +4,15 @@ fetch rows, FP64 sum. Usage: bench_remote.py MODEL_NAME OUT.json"""
 import sys, time, json, os, platform, hashlib
 from pathlib import Path
 import numpy as np
-REPO = Path('/llm-align/duyimin/ngram-host-profile-20261112/repo'); sys.path.insert(0, str(REPO))
+REPO = Path('${REMOTE_WORKDIR}/ngram-host-profile-20261112/repo'); sys.path.insert(0, str(REPO))
 from tools.native_row_store import NativeRows, pack_native
-W = Path('/llm-align/duyimin/ngram-controlled-deployment-20261111')
+W = Path('${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111')
 NEW_LIB = REPO / 'build/librows-zstd.so'; OLD_LIB = W / 'runtime-7fe4b6f/build/librows-allcodecs.so'
 name, out = sys.argv[1], Path(sys.argv[2]); dataset = name.split('-')[0]
 M = W / 'application-frontier/models' / name; D = W / 'data' / dataset
 src = np.load(W / 'training-registered' / name / 'rows.npy', mmap_mode='r'); dim = src.shape[1]
 selected = 'byte-dedup-zstd' if '-zero-' in name else 'generic-zstd'
-own = Path('/llm-align/duyimin/ngram-host-profile-20261112/bundles') / name / 'dedup-raw' / 'rows.meft'
+own = Path('${REMOTE_WORKDIR}/ngram-host-profile-20261112/bundles') / name / 'dedup-raw' / 'rows.meft'
 if not own.exists():
     own.parent.mkdir(parents=True, exist_ok=True); t = time.perf_counter()
     pack_native(M / 'source.raw', own, dim * 4, 256, deduplicate=True, compress=False)

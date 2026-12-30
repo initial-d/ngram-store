@@ -1,7 +1,7 @@
 {
   "numeric_analysis_source_commit": "e6d287014c2f5c2914ab255645cbfd48f05ed9a5",
   "numeric_analyzer_sha256": "491dcc8fa1747c9e97eedf1730fd2378bc8793038c2f92a5ca0e5616371f825c",
-  "numeric_report_uncompressed_sha256": "bca3473b59327e6c141e70dfd7bfe5365310766b014b0b179e19ad4f9037a680",
+  "numeric_report_uncompressed_sha256": "56c72dd5ae1359f7a0cff4e8163828857c9cd5325ad3c6c7fa47011a420b7321",
   "figure_renderer_source_sha256": "5e7aad68123db7969ecca382544f154dc13b4d46c68edf87e0807615b409c4f0",
   "figure_note": "Redrawn from identical numeric analysis; layout and annotation changes only.",
   "full_tests_source_commit": "e6d287014c2f5c2914ab255645cbfd48f05ed9a5",
@@ -17,7 +17,7 @@
     "commands.md": "bf607f89ff6141db6a869dc6dad7b04a1ad1f7547cbcbe5cbc320c53abe66a1a",
     "final-run.log.gz": "dba396a6ac58e1c032fea224116b7c9ba999ba209ae165add33767a0c0cb48a1",
     "latest-full-tests.txt": "a619cbfe5b84731c51ba647e1fd1fea3ea5b648baaee11a25ae77213d0f894c5",
-    "merged-report.json.gz": "b914c52aa6847ffc90d6771fd607f49e80db10b886b6f4c3a518427bf6c3ac61",
+    "merged-report.json.gz": "b5359702121eeff1db4ecefbe7ec02c68a2fd143ce83ad03275785b87cdf20e4",
     "phase-provenance.json": "70e3379eb5358cfd5e66f5b7f19fb38cfc4efd1047928451ca6f844fd35e37be",
     "rate-grid.log.gz": "3b93f141fc6cc0db17a0598b3c084d273cd8aac58f4dd8b38eaad52eaa349d9a",
     "rate4-run.log.gz": "aeb9a2029862ea3a091ce2bed67330bfe1937035facfcf3c40f1d06bbcacfc67",

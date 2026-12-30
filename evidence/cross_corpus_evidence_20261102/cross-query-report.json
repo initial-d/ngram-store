@@ -1,14 +1,14 @@
 {
   "source_commit": "a472c23b4b42cdc43d06cd1f990f8e923216c7c8",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-cross-corpus-20261102/grid-source/tools/benchmark_faiss_schedule.py --report /llm-align/duyimin/ngram-cross-corpus-20261102/complete-analysis/merged-report.json.gz --roots /llm-align/duyimin/ngram-cross-corpus-20261102/complete-grid /llm-align/duyimin/ngram-cross-corpus-20261102/complete-code-dedup --reference-module /llm-align/duyimin/ngram-cross-corpus-20261102/reference-faiss.py --output-dir /llm-align/duyimin/ngram-cross-corpus-20261102/complete-cross-retiming --loss-budget 0.001 --repeat 15 --warmup 2",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/grid-source/tools/benchmark_faiss_schedule.py --report ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-analysis/merged-report.json.gz --roots ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-grid ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-code-dedup --reference-module ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/reference-faiss.py --output-dir ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-cross-retiming --loss-budget 0.001 --repeat 15 --warmup 2",
   "settings": {
-    "report": "/llm-align/duyimin/ngram-cross-corpus-20261102/complete-analysis/merged-report.json.gz",
+    "report": "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-analysis/merged-report.json.gz",
     "roots": [
-      "/llm-align/duyimin/ngram-cross-corpus-20261102/complete-grid",
-      "/llm-align/duyimin/ngram-cross-corpus-20261102/complete-code-dedup"
+      "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-grid",
+      "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-code-dedup"
     ],
-    "reference_module": "/llm-align/duyimin/ngram-cross-corpus-20261102/reference-faiss.py",
-    "output_dir": "/llm-align/duyimin/ngram-cross-corpus-20261102/complete-cross-retiming",
+    "reference_module": "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/reference-faiss.py",
+    "output_dir": "${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-cross-retiming",
     "loss_budget": "0.001",
     "repeat": 15,
     "warmup": 2,
@@ -22,7 +22,7 @@
   },
   "reference_module_sha256": "778bb62ea84ba50320fc44a303eea9dd49a941ce97a31922c87b37f1a84fa439",
   "reference_schedule_sha256": "74cd1df665929167f4ac06bf2492bb916a39a02c50ff3226c6017f6cdda74b88",
-  "frozen_report_sha256": "a5b45e24c665f33bbdd9ded2d52d61213c03e199bf84b34c592c08b63e4e5098",
+  "frozen_report_sha256": "28c1acdac1ba3d7b9e120852a3dc876acf3054c4641d1bf026a31846f1ba81d4",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "numpy": "2.2.6",
   "faiss": "1.15.0",

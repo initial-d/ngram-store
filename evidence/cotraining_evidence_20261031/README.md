@@ -1,7 +1,7 @@
 # Co-training groups: parameterization, capacity and query evidence
 
 Started 2026-10-31; follow-up construction/install checks continued on 2026-11-01.
-All remote work used CPU under `/llm-align/duyimin/ngram-cotraining-20261031`.
+All remote work used CPU under `${REMOTE_WORKDIR}/ngram-cotraining-20261031`.
 `CUDA_VISIBLE_DEVICES=''`; no GPU program was inspected or stopped.
 
 The stronger result is **certified aggregate equivalence**, not a universal

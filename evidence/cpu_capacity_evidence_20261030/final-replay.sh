@@ -1,6 +1,6 @@
 set -eu
-ROOT=/llm-align/duyimin/meft-cpu-capacity-20261030
-PY=/llm-align/duyimin/meft-cuda-20261030/compat/bin/python
+ROOT=${REMOTE_WORKDIR}/meft-cpu-capacity-20261030
+PY=${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python
 test "$(cat "$ROOT/worker2.status")" = completed
 cd "$ROOT/source-final"
 export CUDA_VISIBLE_DEVICES=""
@@ -39,7 +39,7 @@ for variant in ('resident','raw-mmap','native-ordinary','native-exact','native-j
     assert value['status']=='passed'
     old['workers'][variant]={'returncode':0,'result':value}
 old['source_commit']=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip()
-old['command']='bash /llm-align/duyimin/meft-cpu-capacity-20261030/final-replay.sh'
+old['command']='bash ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/final-replay.sh'
 old['replay_note']='Final-source fresh resident/raw-mmap workers use NumPy take directly into the preallocated output. Existing native workers already used direct gather_into, whose query loop/cache/library are unchanged. Each worker retains its actual source commit; prepared source/timings and original preliminary double-copy NumPy controls are preserved separately.'
 old['limitations'].append('Some registered training rows never changed; 5014/1860921 are explicitly excluded, with source-ID provenance. Updated does not mean converged.')
 files=['enwik8.zip','training2/trained.f32','training2/keys.json','training2/trained-source-ids.u64',

@@ -22,11 +22,11 @@
 Traceback (most recent call last):
   File "<frozen runpy>", line 198, in _run_module_as_main
   File "<frozen runpy>", line 88, in _run_code
-  File "/llm-align/duyimin/ngram-news-app-20261105/final-source/tools/benchmark_news_classifier.py", line 196, in <module>
+  File "${REMOTE_WORKDIR}/ngram-news-app-20261105/final-source/tools/benchmark_news_classifier.py", line 196, in <module>
     main()
-  File "/llm-align/duyimin/ngram-news-app-20261105/final-source/tools/benchmark_news_classifier.py", line 192, in main
+  File "${REMOTE_WORKDIR}/ngram-news-app-20261105/final-source/tools/benchmark_news_classifier.py", line 192, in main
     else:run(cfg)
          ^^^^^^^^
-  File "/llm-align/duyimin/ngram-news-app-20261105/final-source/tools/benchmark_news_classifier.py", line 155, in run
+  File "${REMOTE_WORKDIR}/ngram-news-app-20261105/final-source/tools/benchmark_news_classifier.py", line 155, in run
     raise ValueError('isolated task worker failed: '+backend)
 ValueError: isolated task worker failed: ngram-bounded

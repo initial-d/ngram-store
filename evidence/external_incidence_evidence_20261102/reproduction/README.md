@@ -15,14 +15,14 @@ export CUDA_VISIBLE_DEVICES=''
 export OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
 
 python -m tools.prepare_external_bags \
-  --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 \
-  --words /llm-align/duyimin/ngram-cotraining-20261031/large-results/precomputed-known-words/words.json \
-  --reference-report /llm-align/duyimin/ngram-cotraining-20261031/large-results/report.json \
-  --output-dir /llm-align/duyimin/ngram-external-build-20261102/inputs
+  --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 \
+  --words ${REMOTE_WORKDIR}/ngram-cotraining-20261031/large-results/precomputed-known-words/words.json \
+  --reference-report ${REMOTE_WORKDIR}/ngram-cotraining-20261031/large-results/report.json \
+  --output-dir ${REMOTE_WORKDIR}/ngram-external-build-20261102/inputs
 
 python -m tools.benchmark_external_incidence \
-  --inputs /llm-align/duyimin/ngram-external-build-20261102/inputs \
-  --output-dir /llm-align/duyimin/ngram-external-build-20261102/results2
+  --inputs ${REMOTE_WORKDIR}/ngram-external-build-20261102/inputs \
+  --output-dir ${REMOTE_WORKDIR}/ngram-external-build-20261102/results2
 ```
 
 The controller launches each worker with `python -m
@@ -31,7 +31,7 @@ in [jobs](../jobs/). The reports retain Python's `sys.argv` representation,
 whose first argument is the resolved module file; replay with `-m` so relative
 imports work. [Actual launcher](run-remote.sh) and
 [separate verifier invocation](verify-remote.sh) preserve the executed commands.
-The remote interpreter was `/llm-align/duyimin/miniconda3/envs/gemma4/bin/python`.
+The remote interpreter was `${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python`.
 
 Every declared scale/budget, all byte comparisons and the successful full
 native verifier are required before deriving a success summary. From a checkout

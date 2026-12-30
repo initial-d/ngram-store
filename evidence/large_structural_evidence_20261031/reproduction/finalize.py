@@ -1,6 +1,6 @@
 import json,os,signal,subprocess,time
 from pathlib import Path
-root=Path('/llm-align/duyimin/ngram-structure-20261031')
+root=Path('${REMOTE_WORKDIR}/ngram-structure-20261031')
 primary=root/'results/report.json'
 while True:
     if primary.exists():
@@ -38,7 +38,7 @@ if watcher.exists():
 for encoding in ['fp16','int8']:
     while (root/('status-'+encoding)).read_text().strip()=='running':time.sleep(10)
     if (root/('status-'+encoding)).read_text().strip()!='completed':raise RuntimeError(encoding+' failed')
-python='/llm-align/duyimin/miniconda3/envs/gemma4/bin/python'
+python='${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python'
 subprocess.run([python,'-m','tools.merge_large_structure_reports',
     '--part','fp32='+str(primary),
     '--part','fp16='+str(root/'results-fp16/report.json'),

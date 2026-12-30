@@ -1,6 +1,6 @@
 set -euo pipefail
-TASK=/llm-align/duyimin/ngram-cotraining-20261031
-PY=/llm-align/duyimin/miniconda3/envs/gemma4/bin/python
+TASK=${REMOTE_WORKDIR}/ngram-cotraining-20261031
+PY=${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python
 git -c advice.detachedHead=false clone --quiet --shared "$TASK/map-source" "$TASK/lifecycle-source"
 git -C "$TASK/lifecycle-source" fetch --quiet "$TASK/lifecycle.bundle" HEAD
 git -C "$TASK/lifecycle-source" checkout --quiet --detach FETCH_HEAD
@@ -19,7 +19,7 @@ PYTHONPATH="$TASK/final-installed" "$PY" "$TASK/lifecycle-source/examples/cotrai
 "$PY" - <<'PY' > "$TASK/environment.json"
 import hashlib,json,os,platform,subprocess,sys,torch,numpy
 from pathlib import Path
-root=Path('/llm-align/duyimin/ngram-cotraining-20261031')
+root=Path('${REMOTE_WORKDIR}/ngram-cotraining-20261031')
 def digest(path):
  h=hashlib.sha256()
  with path.open('rb') as f:

@@ -583,7 +583,7 @@
     "affinity": [
       0
     ],
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python /llm-align/duyimin/ngram-implicit-format-20261109/source/tools/benchmark_identity_format.py --fixture /llm-align/duyimin/ngram-native-real-20261109/results/qwen35-20877-exact-s11 --output /llm-align/duyimin/ngram-implicit-format-20261109/results/qwen35-20877-exact-s11 --native-library /llm-align/duyimin/ngram-implicit-format-20261109/source/build/libmeft_rows.so --old-library /llm-align/duyimin/ngram-native-real-20261109/source/build/libmeft_rows.so --block-sizes 32 --cache-sizes 0,1048576 --warmup 3 --repeat 20",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python ${REMOTE_WORKDIR}/ngram-implicit-format-20261109/source/tools/benchmark_identity_format.py --fixture ${REMOTE_WORKDIR}/ngram-native-real-20261109/results/qwen35-20877-exact-s11 --output ${REMOTE_WORKDIR}/ngram-implicit-format-20261109/results/qwen35-20877-exact-s11 --native-library ${REMOTE_WORKDIR}/ngram-implicit-format-20261109/source/build/libmeft_rows.so --old-library ${REMOTE_WORKDIR}/ngram-native-real-20261109/source/build/libmeft_rows.so --block-sizes 32 --cache-sizes 0,1048576 --warmup 3 --repeat 20",
     "commit": "3498f99b3aea998df67c7ac9cc446bc0cf7eba51",
     "cpu": "AMD EPYC 7742 64-Core Processor",
     "device": "cpu",

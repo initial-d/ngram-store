@@ -582,7 +582,7 @@
     "affinity": [
       121
     ],
-    "command": "/llm-align/duyimin/ngram-counterfact-capacity-20261106/env/bin/python /llm-align/duyimin/ngram-native-real-20261109/source/tools/benchmark_counterfact_storage.py prepare --run /llm-align/duyimin/ngram-identity-vs-hash-20261107/runs/qwen35-20877-exact-s7 --base /llm-align/open_models/Qwen3.5/Qwen3.5-4B --upstream /llm-align/duyimin/ngram-native-real-20261109/upstream --prepared /llm-align/duyimin/ngram-identity-vs-hash-20261107/prepared-qwen35-20877 --output /llm-align/duyimin/ngram-native-real-20261109/results/qwen35-20877-exact-s7 --native-library /llm-align/duyimin/ngram-native-real-20261109/source/build/libmeft_rows.so --structural-library /llm-align/duyimin/ngram-native-real-20261109/source/build/libmeft_structural.so --requests 64",
+    "command": "${REMOTE_WORKDIR}/ngram-counterfact-capacity-20261106/env/bin/python ${REMOTE_WORKDIR}/ngram-native-real-20261109/source/tools/benchmark_counterfact_storage.py prepare --run ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/runs/qwen35-20877-exact-s7 --base ${REMOTE_ROOT}/open_models/Qwen3.5/Qwen3.5-4B --upstream ${REMOTE_WORKDIR}/ngram-native-real-20261109/upstream --prepared ${REMOTE_WORKDIR}/ngram-identity-vs-hash-20261107/prepared-qwen35-20877 --output ${REMOTE_WORKDIR}/ngram-native-real-20261109/results/qwen35-20877-exact-s7 --native-library ${REMOTE_WORKDIR}/ngram-native-real-20261109/source/build/libmeft_rows.so --structural-library ${REMOTE_WORKDIR}/ngram-native-real-20261109/source/build/libmeft_structural.so --requests 64",
     "commit": "c630ee83e36136d74c2e03cb9f8e412911212c38",
     "cpu": "AMD EPYC 7742 64-Core Processor",
     "device": "cpu",

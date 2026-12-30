@@ -11,8 +11,8 @@ from pathlib import Path
 import subprocess
 import sys
 
-WORK = Path('/llm-align/duyimin/ngram-half-bags-20261117')
-PRIOR = Path('/llm-align/duyimin/ngram-sparse-xor-20261115')
+WORK = Path('${REMOTE_WORKDIR}/ngram-half-bags-20261117')
+PRIOR = Path('${REMOTE_WORKDIR}/ngram-sparse-xor-20261115')
 COMMIT = 'd80f44c6b597a78d29215f12bb284175c1c94c45'
 
 

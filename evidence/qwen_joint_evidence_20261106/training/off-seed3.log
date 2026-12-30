@@ -1,6 +1,6 @@
 Token indices sequence length is longer than the specified maximum sequence length for this model (239995 > 131072). Running this sequence through the model will result in indexing errors
 `torch_dtype` is deprecated! Use `dtype` instead!
-Some weights of EngramQwenForCausalLM were not initialized from the model checkpoint at /llm-align/open_models/Qwen3/Qwen3-0.6B and are newly initialized: ['model.engram_layers.26.key_projs.0.bias', 'model.engram_layers.26.key_projs.0.weight', 'model.engram_layers.26.multi_head_embedding.embedding.weight', 'model.engram_layers.26.multi_head_embedding.offsets', 'model.engram_layers.26.norm1.0.weight', 'model.engram_layers.26.norm2.0.weight', 'model.engram_layers.26.short_conv.conv.weight', 'model.engram_layers.26.short_conv.norms.0.weight', 'model.engram_layers.26.value_proj.bias', 'model.engram_layers.26.value_proj.weight']
+Some weights of EngramQwenForCausalLM were not initialized from the model checkpoint at ${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B and are newly initialized: ['model.engram_layers.26.key_projs.0.bias', 'model.engram_layers.26.key_projs.0.weight', 'model.engram_layers.26.multi_head_embedding.embedding.weight', 'model.engram_layers.26.multi_head_embedding.offsets', 'model.engram_layers.26.norm1.0.weight', 'model.engram_layers.26.norm2.0.weight', 'model.engram_layers.26.short_conv.conv.weight', 'model.engram_layers.26.short_conv.norms.0.weight', 'model.engram_layers.26.value_proj.bias', 'model.engram_layers.26.value_proj.weight']
 You should probably TRAIN this model on a down-stream task to be able to use it for predictions and inference.
 off 3 1 32 4.455018520355225
 off 3 1 64 4.358316421508789
@@ -34,4 +34,4 @@ off 3 4 928 3.9012868404388428
 off 3 4 960 4.078610420227051
 off 3 4 992 3.953516960144043
 off 3 4 1024 3.955742359161377
-Report: /llm-align/duyimin/ngram-qwen-joint-20261106/off-seed3/report.json
+Report: ${REMOTE_WORKDIR}/ngram-qwen-joint-20261106/off-seed3/report.json

@@ -3,7 +3,7 @@ import json, sys, time
 from pathlib import Path
 import numpy as np, torch
 from torch import nn
-sys.path.insert(0, '/Users/duyimin/paper_work/ngram-store')
+sys.path.insert(0, '${LOCAL_WORKDIR}/paper_work/ngram-store')
 from tools.large_ngram_application import batch_csr
 
 data, out = Path(sys.argv[1]), Path(sys.argv[2]); lr0 = float(sys.argv[3]); seed = 3; INIT = sys.argv[4] if len(sys.argv) > 4 else 'zero'

@@ -1,6 +1,6 @@
 {
   "source_commit": "6d385ca531d4e1682e5fc202297f406399d6e7a7",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-cotraining-20261031/raw-source/tools/benchmark_cotraining_raw.py --task-dir /llm-align/duyimin/ngram-cotraining-20261031 --training-dir /llm-align/duyimin/meft-cpu-capacity-20261030/training2 --native-library /llm-align/duyimin/ngram-cotraining-20261031/source/build/librows.so",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-cotraining-20261031/raw-source/tools/benchmark_cotraining_raw.py --task-dir ${REMOTE_WORKDIR}/ngram-cotraining-20261031 --training-dir ${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/training2 --native-library ${REMOTE_WORKDIR}/ngram-cotraining-20261031/source/build/librows.so",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",
   "torch": "2.11.0+cu130",
   "numpy": "2.2.6",

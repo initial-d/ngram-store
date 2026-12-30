@@ -1,6 +1,6 @@
 {
   "category": "CPU protocol validation",
-  "command": "/tmp/projects-push-20261028-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_device_gather.py --fixture artifacts/device-gather-final-20261030/order-12-seed-3 --native-library build/libmeft_rows.dylib --device cpu --output-dir artifacts/device-gather-final-20261030/cpu-order-12-seed-3 --warmup 1 --repeat 2",
+  "command": "/tmp/projects-push-20261028-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_device_gather.py --fixture artifacts/device-gather-final-20261030/order-12-seed-3 --native-library build/libmeft_rows.dylib --device cpu --output-dir artifacts/device-gather-final-20261030/cpu-order-12-seed-3 --warmup 1 --repeat 2",
   "commit": "8f6ae4e563c9c0bf462e40a4e93cc6c2c76f608a",
   "limitations": [
     "Small trained character-GRU tables; no TinyEngram/DeepSeek compatibility or model throughput conclusion.",
@@ -231,7 +231,7 @@
           "staging": null
         }
       ],
-      "command": "/tmp/projects-push-20261028-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_device_gather.py --worker resident --worker-report artifacts/device-gather-final-20261030/cpu-order-12-seed-3/resident.json --fixture artifacts/device-gather-final-20261030/order-12-seed-3 --native-library build/libmeft_rows.dylib --device cpu --output-dir artifacts/device-gather-final-20261030/cpu-order-12-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
+      "command": "/tmp/projects-push-20261028-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_device_gather.py --worker resident --worker-report artifacts/device-gather-final-20261030/cpu-order-12-seed-3/resident.json --fixture artifacts/device-gather-final-20261030/order-12-seed-3 --native-library build/libmeft_rows.dylib --device cpu --output-dir artifacts/device-gather-final-20261030/cpu-order-12-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
       "cpu": "arm",
       "device": "cpu",
       "dtype": "torch.float32",
@@ -495,7 +495,7 @@
           }
         }
       ],
-      "command": "/tmp/projects-push-20261028-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_device_gather.py --worker dense-offload --worker-report artifacts/device-gather-final-20261030/cpu-order-12-seed-3/dense-offload.json --fixture artifacts/device-gather-final-20261030/order-12-seed-3 --native-library build/libmeft_rows.dylib --device cpu --output-dir artifacts/device-gather-final-20261030/cpu-order-12-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
+      "command": "/tmp/projects-push-20261028-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_device_gather.py --worker dense-offload --worker-report artifacts/device-gather-final-20261030/cpu-order-12-seed-3/dense-offload.json --fixture artifacts/device-gather-final-20261030/order-12-seed-3 --native-library build/libmeft_rows.dylib --device cpu --output-dir artifacts/device-gather-final-20261030/cpu-order-12-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
       "cpu": "arm",
       "device": "cpu",
       "dtype": "torch.float32",
@@ -759,7 +759,7 @@
           }
         }
       ],
-      "command": "/tmp/projects-push-20261028-venv/bin/python /Users/duyimin/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_device_gather.py --worker native --worker-report artifacts/device-gather-final-20261030/cpu-order-12-seed-3/native.json --fixture artifacts/device-gather-final-20261030/order-12-seed-3 --native-library build/libmeft_rows.dylib --device cpu --output-dir artifacts/device-gather-final-20261030/cpu-order-12-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
+      "command": "/tmp/projects-push-20261028-venv/bin/python ${LOCAL_WORKDIR}/Documents/Codex/2026-09-12/github/work/me_fasttext/tools/benchmark_device_gather.py --worker native --worker-report artifacts/device-gather-final-20261030/cpu-order-12-seed-3/native.json --fixture artifacts/device-gather-final-20261030/order-12-seed-3 --native-library build/libmeft_rows.dylib --device cpu --output-dir artifacts/device-gather-final-20261030/cpu-order-12-seed-3 --staging-rows 256 --staging-slots 2 --query-chunk-rows 65536 --cache-bytes 4194304 --warmup 1 --repeat 2 --timeout 300 --allocator-fraction 0.04 --reserve-bytes 2147483648",
       "cpu": "arm",
       "device": "cpu",
       "dtype": "torch.float32",

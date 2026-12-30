@@ -1,7 +1,7 @@
 {
   "status": "prepared",
   "data_sha256": "977a6acce4705507b5fd6bfcea8f61cd78f9ed0f9cd9c9a6bcd6c8a3ed61c833",
-  "base": "/llm-align/open_models/Qwen3/Qwen3-0.6B",
+  "base": "${REMOTE_ROOT}/open_models/Qwen3/Qwen3-0.6B",
   "edits": 20877,
   "batch_size": 8,
   "unique_sequences": 374921,

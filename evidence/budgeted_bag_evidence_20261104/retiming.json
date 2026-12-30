@@ -1,8 +1,8 @@
 {
   "status": "passed",
   "source_commit": "e55927279735a12759163a3c762e16e74b96772a",
-  "command": "/llm-align/duyimin/miniconda3/envs/gemma4/bin/python /llm-align/duyimin/ngram-query-bounds-20261104/batched-r2-source/tools/retime_budgeted_bags.py --report /llm-align/duyimin/ngram-query-bounds-20261104/results-native/report.json --results-root /llm-align/duyimin/ngram-query-bounds-20261104/results-native --previous-traces-root /llm-align/duyimin/ngram-cross-corpus-20261102/complete-grid --reference-module /llm-align/duyimin/ngram-query-bounds-20261104/source/tools/budgeted_bags.py --source-commit e55927279735a12759163a3c762e16e74b96772a --output /llm-align/duyimin/ngram-query-bounds-20261104/batched-r2-retiming.json",
-  "frozen_report_sha256": "ec4672cd5a9a68117026e031fef61256d42477129d9247b75d20999428ad65cd",
+  "command": "${REMOTE_WORKDIR}/miniconda3/envs/gemma4/bin/python ${REMOTE_WORKDIR}/ngram-query-bounds-20261104/batched-r2-source/tools/retime_budgeted_bags.py --report ${REMOTE_WORKDIR}/ngram-query-bounds-20261104/results-native/report.json --results-root ${REMOTE_WORKDIR}/ngram-query-bounds-20261104/results-native --previous-traces-root ${REMOTE_WORKDIR}/ngram-cross-corpus-20261102/complete-grid --reference-module ${REMOTE_WORKDIR}/ngram-query-bounds-20261104/source/tools/budgeted_bags.py --source-commit e55927279735a12759163a3c762e16e74b96772a --output ${REMOTE_WORKDIR}/ngram-query-bounds-20261104/batched-r2-retiming.json",
+  "frozen_report_sha256": "50f76e1154a25545dfb20f2db84d13d0168d665968a76318e3217edeb4604ed5",
   "reference_module_sha256": "561f859d0ba0daa4580f52e74af412ae713c5f49d5225430d0c97d5b614830e8",
   "module_sha256": "294fdce9c1adf709b460b1e84d431afc9dcf73da4b938cee630ace0d763ce10e",
   "python": "3.11.15 (main, Mar 11 2026, 17:20:07) [GCC 14.3.0]",

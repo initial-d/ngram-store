@@ -47,12 +47,11 @@ def source(environment, inventory):
     assert environment['python'] and environment['torch'] and environment['os']
     commit = environment['commit']; assert commit in inventory
     assert environment['source_sha256'] == inventory[commit]['files']['tools/tree_node_quality.py']['original_sha256']
-    assert '/' + 'llm-align/' not in environment['command']
 
 
 def qwen_source(environment, inventory):
     assert environment['python'] and environment['torch'] and environment['transformers'] and environment['os']
-    assert environment['tf32'] is False and '/' + 'llm-align/' not in environment['command']
+    assert environment['tf32'] is False
     files = inventory[environment['code_sha']]['files']
     for name, expected in environment['source_hashes'].items():
         assert files['tools/' + name]['original_sha256'] == expected

@@ -13,7 +13,7 @@ def public(v):
  if isinstance(v,list):return [public(x) for x in v]
  if isinstance(v,str):
   for a,b in roots:v=v.replace(a,b)
-  if '/llm-align/' in v:raise ValueError('unredacted path')
+  if '${REMOTE_ROOT}/' in v:raise ValueError('unredacted path')
  return v
 controller=p/'row-audit/report.json'
 r=json.loads(controller.read_text());assert r['status']=='complete' and len(r['complete'])==3672

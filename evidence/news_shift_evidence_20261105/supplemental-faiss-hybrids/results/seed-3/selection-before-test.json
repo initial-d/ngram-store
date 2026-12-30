@@ -1,6 +1,6 @@
 {
   "seed": 3,
-  "primary_report_sha256": "f249179e4c6d79ce4129834b9cf61dbb57c8b6ac4dd9dfb7228aeb73be975bf2",
+  "primary_report_sha256": "556f2bdf716b02d731a5d278442bae4d58420612e7b9b793eb09b3b77e9bada6",
   "selections": [
     {
       "budget_kind": "artifact",
@@ -174,8 +174,8 @@
     }
   ],
   "validation_report_sha256": {
-    "precomputed-hybrid-faiss-sq8": "9029d531a128a71d391ccde603f24c3dd5ed72d971489476386dff35192adb45",
-    "precomputed-hybrid-faiss-pq-8x8": "6ab0c37a2dce87e3961e91c75da396f5e1b1bb40295f1624c0731f5da7c0d01c",
-    "precomputed-hybrid-faiss-cluster-8": "0ff99fabbad854f4f228fcd61b4f62e1d1652547bf970317b5bd4fb6a38d4d7d"
+    "precomputed-hybrid-faiss-sq8": "fedf5bb52a97c132615460252b9031148b6259294782b545d10d7bd527bac80e",
+    "precomputed-hybrid-faiss-pq-8x8": "1d9ba6c920eb29241b1d66225b98f3682c60df2862553b848b3dddd0601e8c7c",
+    "precomputed-hybrid-faiss-cluster-8": "87f7799db098dcd456631645abed4d9536eff37a6cb1b9a715cf7e574e5159e4"
   }
 }

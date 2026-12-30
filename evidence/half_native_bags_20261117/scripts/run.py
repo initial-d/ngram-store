@@ -19,9 +19,9 @@ import time
 
 import numpy as np
 
-WORK = Path('/llm-align/duyimin/ngram-half-bags-20261117')
-ROOT = Path('/llm-align/duyimin/ngram-controlled-deployment-20261111')
-PRIOR = Path('/llm-align/duyimin/ngram-sparse-xor-20261115')
+WORK = Path('${REMOTE_WORKDIR}/ngram-half-bags-20261117')
+ROOT = Path('${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111')
+PRIOR = Path('${REMOTE_WORKDIR}/ngram-sparse-xor-20261115')
 MODELS = ['ag_news-exact-zero-s3-lr10', 'dbpedia_14-exact-uniform-s3-lr3']
 COMMIT = '5f22b912cbab97081099ac08a2de15b1456122db'
 sys.path.insert(0, str(WORK / 'runtime'))

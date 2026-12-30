@@ -1,6 +1,6 @@
 {
   "code_sha": "11cad573441918bec7a1a78b2ac5db311dcbb0c0",
-  "command": "/llm-align/duyimin/meft-cuda-20261030/compat/bin/python -u -m tools.verify_tinyengram_shared_cuda --phase resident --checkpoint /llm-align/duyimin/meft-cuda-20261030/checkpoint --bundle /llm-align/duyimin/meft-cuda-20261030/bundle --corpus /llm-align/duyimin/meft-cuda-20261030/delta/corpus.txt --upstream-dir /llm-align/duyimin/meft-cuda-20261030/upstream --output-dir /llm-align/duyimin/meft-cuda-20261030/results/sequential --native-library build/libmeft_rows.so",
+  "command": "${REMOTE_WORKDIR}/meft-cuda-20261030/compat/bin/python -u -m tools.verify_tinyengram_shared_cuda --phase resident --checkpoint ${REMOTE_WORKDIR}/meft-cuda-20261030/checkpoint --bundle ${REMOTE_WORKDIR}/meft-cuda-20261030/bundle --corpus ${REMOTE_WORKDIR}/meft-cuda-20261030/delta/corpus.txt --upstream-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/upstream --output-dir ${REMOTE_WORKDIR}/meft-cuda-20261030/results/sequential --native-library build/libmeft_rows.so",
   "elapsed_seconds": 19.62858017999679,
   "environment": {
     "allocator_limit_bytes": 3399509606,

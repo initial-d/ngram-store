@@ -1,5 +1,5 @@
 set -euo pipefail
-MEFT_GPU_WORK=/llm-align/duyimin/meft-cuda-20261030
+MEFT_GPU_WORK=${REMOTE_WORKDIR}/meft-cuda-20261030
 cd "$MEFT_GPU_WORK/source"
 export CUDA_VISIBLE_DEVICES=3
 export OMP_NUM_THREADS=1

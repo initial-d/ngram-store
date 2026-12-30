@@ -1,7 +1,7 @@
 {
   "category": "offline trained-row lossless prediction/layout experiment; no native gather codec",
   "commit": "62fa3907c81df69a68e760a54c67867d481708f7",
-  "exact_command": "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_trained_residuals.py --training-dir artifacts/native-ngram-20261018/trained-reference --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output artifacts/native-ngram-20261018/trained-residuals.json",
+  "exact_command": "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_trained_residuals.py --training-dir artifacts/native-ngram-20261018/trained-reference --corpus artifacts/native-ngram-20261018/corpus/tinyshakespeare.txt --output artifacts/native-ngram-20261018/trained-residuals.json",
   "training_report_sha256": "d555aa72c2e761488e41b50b472cdfc88fd32fc29b73136e9effa522be050f02",
   "training_commit": "ba564539489c44ff2582a7d83039a57c7dde7b9e",
   "corpus_sha256": "86c4e6aa9db7c042ec79f339dcb96d42b0075e16b8fc2e86bf0ca57e2dc565ed",

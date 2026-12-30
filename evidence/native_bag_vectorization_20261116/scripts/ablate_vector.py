@@ -1,7 +1,7 @@
 import hashlib,json,math,os,statistics,sys,time
 from pathlib import Path
 import numpy as np
-work=Path('/llm-align/duyimin/ngram-direct-bags-20261116');sys.path.insert(0,str(work/'vector-runtime'))
+work=Path('${REMOTE_WORKDIR}/ngram-direct-bags-20261116');sys.path.insert(0,str(work/'vector-runtime'))
 from tools.native_row_store import NativeRows
 os.sched_setaffinity(0,{112})
 reports=[]

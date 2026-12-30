@@ -4,7 +4,7 @@
     {
       "archive": "auxiliary/final-native-test-source.tar.gz",
       "original_archive_sha256": "ef404fb742e9e1d2e41dc6731afbbe41d6a356b27966c93aabd3abf0f2031c49",
-      "published_archive_sha256": "047a5a8ba3122427f5160a983233594c8a683287bffc1d556121c320b8afb69a",
+      "published_archive_sha256": "77d7feac092546db77c2746c2cdb8a28014efc64a6104f5dd1a31a3017dbdc73",
       "files": [
         {
           "file": "tools/counterfact_identity_runner.py",
@@ -26,7 +26,7 @@
     {
       "archive": "runtime/04b644f002e4dbcfd0791084f9cb1a65505fb688.tar.gz",
       "original_archive_sha256": "906037d37a0aeadfb27ebbfaf48d1974d6db4ded71fecfae9e1c17fdc68c9dfa",
-      "published_archive_sha256": "cece7eaa42d536beb0fcf6acf54d66a6c17ec1f0280d8108ef2b7296024386da",
+      "published_archive_sha256": "6cae9d572f1022a3b3510742471132207d8ee813fcef32bab13cc8e45da814e7",
       "files": [
         {
           "file": "docs/tree_node_quality_protocol_20261109.md",
@@ -75,7 +75,7 @@
     {
       "archive": "runtime/0fd0f447915f111952c42de392830584123e83c5.tar.gz",
       "original_archive_sha256": "ac3ee0438acc2cf483f6eadff6a0ba1673de01620c194d40d7a9dc360894dc9b",
-      "published_archive_sha256": "633433ce1f8b875fa2234467ce6dfd0bcff4651d4d71ad6a69cc26ee712066ea",
+      "published_archive_sha256": "42817f23693ef73add14ee9a2644a0f286ab94b20c451001b49c529d9067d84c",
       "files": [
         {
           "file": "docs/tree_node_quality_protocol_20261109.md",
@@ -102,7 +102,7 @@
     {
       "archive": "runtime/28cc3fe6a567abbe7b0d0fa585517bb1a7555081.tar.gz",
       "original_archive_sha256": "0961016b6c01ebe58ce064bdb5f6eacbe0b010943a9eb8477e216a37426062b4",
-      "published_archive_sha256": "7318bded4321e8f854df92d9261635a834de2a99b3b334b8857018e3826c7eb0",
+      "published_archive_sha256": "3ad2c69d09d0799972ec426ba04a9cd86f81a897beea9b2946d75724c0220550",
       "files": [
         {
           "file": "docs/tree_node_quality_protocol_20261109.md",
@@ -129,7 +129,7 @@
     {
       "archive": "runtime/4a94b974df3f06f2baef705bece68450f285ea35.tar.gz",
       "original_archive_sha256": "27c308e45dcdc904138e92a686c39238a43e083ebe239edfa5d7d753a0122ae6",
-      "published_archive_sha256": "70730d02a2b74c51f87f6a186e02dac86a5d3c2e169f8d166c40b6f4de5d866b",
+      "published_archive_sha256": "647512718fbadeffd331f2dd2f1f16418ab093aa981ce9a75bdef8d95fa33dcc",
       "files": [
         {
           "file": "docs/tree_node_quality_protocol_20261109.md",
@@ -156,7 +156,7 @@
     {
       "archive": "runtime/76901984cc55dfed36715228529fec89b1270179.tar.gz",
       "original_archive_sha256": "d615482e1e636797f1acc73a4dc98277f30e433aaebdaced26ae59275859cae3",
-      "published_archive_sha256": "da5ab7713c5c65507b86c8693bac5de105a82b9fa0ac330eb92a7d72411753cb",
+      "published_archive_sha256": "32dc4698d268c4d7e58d0399f30b82e2d2b63d389d61e14a06aee1ec5fb3153d",
       "files": [
         {
           "file": "docs/tree_node_quality_protocol_20261109.md",
@@ -205,7 +205,7 @@
     {
       "archive": "runtime/ef065dc9da1b9bfb583613b8bcd3ab9c59c58d22.tar.gz",
       "original_archive_sha256": "1a03861a47248923c49a2bc01aac6275a2ba1a496402b5e78ab61cd45b96989d",
-      "published_archive_sha256": "5c66a16e23aeb615c8a4d7004d1bdc95d3d2edbe3290e15bc585d9bedb67ab92",
+      "published_archive_sha256": "8adc994148b7ce86b03431108dc8dfb6f8b18e5370e08063b48f02ee6ffbf1a7",
       "files": [
         {
           "file": "docs/tree_node_quality_protocol_20261109.md",

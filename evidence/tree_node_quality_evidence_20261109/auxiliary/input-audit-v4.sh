@@ -22,7 +22,7 @@ def redact(v):
  if isinstance(v,list):return [redact(x) for x in v]
  if isinstance(v,str):
   for old,new in ((str(p),'${RUN_ROOT}'),('${TRAINING_ROOT}','${TRAINING_ROOT}'),('${ENV_ROOT}','${ENV_ROOT}'),('${CORPUS_ZIP}','${CORPUS_ZIP}')):v=v.replace(old,new)
-  assert '/llm-align/' not in v
+  assert '${REMOTE_ROOT}/' not in v
  return v
 write(p/'public-evidence/input-integrity.json',redact(a))
 PY

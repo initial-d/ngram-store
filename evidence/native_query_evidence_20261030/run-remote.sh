@@ -1,5 +1,5 @@
 set -euo pipefail
-MEFT_WORK=/llm-align/duyimin/meft-cuda-20261030
+MEFT_WORK=${REMOTE_WORKDIR}/meft-cuda-20261030
 cd "$MEFT_WORK/source"
 export OMP_NUM_THREADS=1 USE_TF=0 CUDA_VISIBLE_DEVICES=
 for order in 4 8 12; do
@@ -16,7 +16,7 @@ export CUDA_VISIBLE_DEVICES=7 MEFT_TINYENGRAM_SOURCE="$MEFT_WORK/upstream"
 import json,os,platform,sys,subprocess,unittest
 from pathlib import Path
 import torch
-out=Path('/llm-align/duyimin/meft-cuda-20261030/preparation/native-query')
+out=Path('${REMOTE_WORKDIR}/meft-cuda-20261030/preparation/native-query')
 report={'category':'CUDA correctness under shared GPU load, no performance claim', 'python':sys.version,'torch':torch.__version__,'cuda':torch.version.cuda,'os':platform.platform(),'visible_devices':os.environ['CUDA_VISIBLE_DEVICES'],'command':'selected GPU7, allocator fraction .01; unittest device-row + TinyEngram checkpoint suites', 'gpu_before':subprocess.check_output(['nvidia-smi','--id=7','--query-gpu=uuid,memory.free,utilization.gpu','--format=csv,noheader,nounits'],text=True).strip()}
 if int(report['gpu_before'].split(',')[1]) < 2048:
  report['status']='blocked';report['reason']='less than 2GiB free for small correctness fixtures'

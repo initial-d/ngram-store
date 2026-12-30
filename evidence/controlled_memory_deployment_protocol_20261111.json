@@ -2,7 +2,7 @@
   "schema_version": 1,
   "status": "registered-before-outcomes",
   "previous_evidence_commit": "70322caad95534c569e8c4f3ff0d09c8ceb76304",
-  "compute": {"host": "10.178.155.22", "gpus": 8, "gpu_model": "A800-SXM4-80GB", "work_root": "/llm-align/duyimin/ngram-controlled-deployment-20261111"},
+  "compute": {"host": "10.178.155.22", "gpus": 8, "gpu_model": "A800-SXM4-80GB", "work_root": "${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111"},
   "native_query": {
     "sources": "All six existing trained full-key Qwen branches, seeds 3/7/11, Qwen3-0.6B and Qwen3.5-4B",
     "controls": ["direct standalone FAISS", "prior native reader", "request-scratch/sorted-query optimization with zlib", "same optimization with libdeflate"],

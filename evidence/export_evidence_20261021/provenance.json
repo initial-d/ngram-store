@@ -27,10 +27,10 @@
   "date": "2026-10-21",
   "native_library_note": "C reader unchanged from baseline; existing compiled library hash recorded.",
   "commands": [
-    "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_export.py --training-dir artifacts/native-ngram-20261018/trained-reference --native-library build/libmeft_rows.dylib --output-dir artifacts/export-20261021 --repeat 3 --memory-rows 131072",
-    "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_full_adapter.py --official-source /tmp/me-fasttext-engram-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/engram-stream-full-20261021",
-    "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_factory.py --proposal-source /tmp/engram-meft-upstream-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/engram-stream-factory-20261021",
-    "/Users/duyimin/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python -m unittest discover -s tests",
+    "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/benchmark_export.py --training-dir artifacts/native-ngram-20261018/trained-reference --native-library build/libmeft_rows.dylib --output-dir artifacts/export-20261021 --repeat 3 --memory-rows 131072",
+    "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_full_adapter.py --official-source /tmp/me-fasttext-engram-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/engram-stream-full-20261021",
+    "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python tools/demo_engram_factory.py --proposal-source /tmp/engram-meft-upstream-20261018/engram_demo_v1.py --native-library build/libmeft_rows.dylib --output-dir artifacts/engram-stream-factory-20261021",
+    "${LOCAL_WORKDIR}/.codex/worktrees/visibility-refresh/ml-quant-trading/.venv/bin/python -m unittest discover -s tests",
     "python3 -m unittest discover -s tests"
   ],
   "raw_file_sha256": {

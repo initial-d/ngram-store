@@ -6,8 +6,8 @@ parser=argparse.ArgumentParser()
 parser.add_argument('--work', type=Path, required=True)
 parser.add_argument('--commit', required=True)
 args=parser.parse_args(); work=args.work
-root=Path('/llm-align/duyimin/ngram-controlled-deployment-20261111')
-bundles=Path('/llm-align/duyimin/ngram-host-profile-20261112/bundles')
+root=Path('${REMOTE_WORKDIR}/ngram-controlled-deployment-20261111')
+bundles=Path('${REMOTE_WORKDIR}/ngram-host-profile-20261112/bundles')
 (work/'traces').mkdir(exist_ok=True)
 env=dict(os.environ, PYTHONPATH=str(work/'runtime'), OPENBLAS_NUM_THREADS='1', OMP_NUM_THREADS='1')
 traces={}

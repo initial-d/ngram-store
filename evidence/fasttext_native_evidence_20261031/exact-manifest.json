@@ -12,10 +12,10 @@
   "reconstructed_rows_sha256": "88f2a1a9609eff9b09d0fe7f20cf2bae328511de10684112a118eb521000eaa9",
   "original_bytes_preserved": true,
   "extraction_command": [
-    "/llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/source/build/fasttext-native",
+    "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/source/build/fasttext-native",
     "dump-native",
-    "/llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/trained.bin",
-    "/llm-align/duyimin/meft-cpu-capacity-20261030/fusion-20261031/reproduction/.meft-fasttext-4yeh63_c/extracted"
+    "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/trained.bin",
+    "${REMOTE_WORKDIR}/meft-cpu-capacity-20261030/fusion-20261031/reproduction/.meft-fasttext-4yeh63_c/extracted"
   ],
   "storage": {
     "format": "MEFTNAT1",
