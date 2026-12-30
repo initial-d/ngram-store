@@ -1,6 +1,6 @@
 # Incidence-grouped training evidence
 
-This directory contains the reproducibility materials for the paper's
+This directory contains reproducibility materials for the
 incidence-grouped training audits. It is intentionally separate from model
 checkpoints and datasets. The source scripts, compact result JSON files, and
 raw training logs are versioned here.
@@ -17,10 +17,9 @@ raw training logs are versioned here.
 - `results/agnews_full/` contains the full-scale AG News LR=10 exact and
   grouped result JSON files.
 - `results/dbpedia/` contains the remeasured DBpedia exact and grouped result
-  JSON files used in the paper.
+  JSON files.
 - `logs/` contains the original audit logs and the corrected remeasurement
-  logs. The `*_remeasure.log` files are the values reported in the current
-  paper.
+  logs. The `*_remeasure.log` files contain the corrected measurements.
 
 ## DBpedia reproduction
 
@@ -48,9 +47,8 @@ supports the controlled pruning and grouped modes described in its `--help`
 output. The full-scale AG News JSON files are retained here as compact audit
 artifacts. Large intermediate arrays and checkpoints are omitted.
 
-## Paper mapping
+## Measurement scope
 
-The files support the full-scale AG News and DBpedia grouped-training results
-reported in the paper's incidence-grouped training section and tables. They
-also preserve the corrected memory-measurement implementation that excludes a
-transient GPU checkpoint reload.
+The files support the full-scale AG News and DBpedia grouped-training
+measurements. They also preserve the corrected memory-measurement
+implementation that excludes a transient GPU checkpoint reload.

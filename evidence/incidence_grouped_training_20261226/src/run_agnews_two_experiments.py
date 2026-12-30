@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """AG News ablations for incidence sharing and low-frequency pruning.
 
-This is a paper-side experiment driver. It keeps the split, tokenizer, optimizer,
+This is a controlled experiment driver. It keeps the split, tokenizer, optimizer,
 and evaluation protocol fixed across variants. It supports an exact row model and
 an incidence-grouped model whose representative gradient is divided by group size.
 """
